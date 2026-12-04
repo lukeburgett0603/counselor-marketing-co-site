@@ -19,6 +19,14 @@ import { withBase } from '../lib/url';
 
 const faqs = [
   {
+    q: "I've been burned by a marketing company before. Why would this be different?",
+    a: "Fair question, and a common one. You see every inquiry and every new client in your own dashboard, so you never pay for work you can't see. There's no contract, so we keep you only by being worth it. And if you leave, your website, your domain, and your data go with you. Start with the free audit: it's yours to use whether or not you ever work with us.",
+  },
+  {
+    q: 'Do I have to post on social media?',
+    a: "No. No Reels, no TikTok, no daily posting. Most counselors' new clients come from referrals, a search on Google, and their own website, so that's where the system puts its work.",
+  },
+  {
     q: 'Why not just use a $99 website builder?',
     a: "If your caseload is full and you just want a nicer site, that might be enough. If you have open spots, a website alone won't fill them. You also need referrals, fast follow-up, and a way to see what's working.",
   },
@@ -70,7 +78,8 @@ const trust = [
     text: 'Download everything, any time. If you ever leave, your website, your domain, and your data go with you.',
     link: { label: 'Your Data Is Yours', href: '/your-data' },
   },
-  { icon: 'calendar-check', title: 'Month-to-month.', text: 'No long contracts. We keep you by being worth it.' },
+  { icon: 'eye', title: 'Nothing you can\'t see.', text: 'Every inquiry, every new client, and where each one came from, in your own dashboard. You never pay for work you can\'t check.' },
+  { icon: 'calendar-check', title: 'Month-to-month.', text: 'No long contracts, no "only 3 spots left," no promises we can\'t keep. We keep you by being worth it.' },
 ];
 ---
 
@@ -87,7 +96,10 @@ const trust = [
         <h1 class="text-[clamp(38px,4.4vw,56px)] font-semibold leading-[1.04] tracking-[-0.035em] text-ink">
           Stop wondering where your next client will come from.
         </h1>
-        <p class="lede mt-6 max-w-[36ch]">We build your website and run the system that fills your caseload. Built by a licensed counselor.</p>
+        <p class="lede mt-6 max-w-[40ch]">
+          We build your website and run the system that fills your caseload: referrals, your Google profile, and a fast reply to
+          every inquiry. No Reels, no daily posting. Built by a licensed counselor.
+        </p>
         <div class="mt-9 flex items-center gap-3 text-[15px] text-muted">
           <Image src={headshot} alt="Luke Burgett, LPCA" widths={[44, 88]} sizes="44px" class="size-11 rounded-full object-cover" />
           <span><strong class="block font-medium text-ink">Luke Burgett, LPCA</strong>Licensed Professional Counselor Associate, Kentucky</span>
@@ -105,17 +117,18 @@ const trust = [
   <section class="wrap py-16 lg:py-24">
     <div class="grid gap-12 lg:grid-cols-2 lg:gap-20">
       <div>
-        <h2 class="h2">Open spots cost more than a quiet afternoon.</h2>
+        <h2 class="h2">If referrals have slowed, it's not just you.</h2>
         <div class="mt-5 space-y-4 text-[17px] text-muted">
           <p>
-            When referrals slow down, it rarely stays small. Revenue dips. You cover the gap from savings, or you borrow. Good
-            practices start asking hard questions: cut hours, let an associate go, move somewhere cheaper.
+            The way clients find counselors has changed. Directory listings that used to fill a calendar now bring a trickle.
+            Big therapy platforms outspend solo and group practices on search. Insurance rates keep moving. So you open another
+            day, and it stays empty.
           </p>
           <p>
             None of that means you're doing something wrong as a clinician. You were trained to help people, not to market a
-            practice. Most counselors are never taught how clients actually find them.
+            practice, and the market moved under everyone at once.
           </p>
-          <p class="font-medium text-ink">That's the part we take off your plate.</p>
+          <p class="font-medium text-ink">Catching up with it is the part we take off your plate.</p>
         </div>
       </div>
       <div class="lg:border-l lg:border-line lg:pl-20">
@@ -128,7 +141,8 @@ const trust = [
           </p>
           <p>
             That's what <strong class="font-medium text-ink">therapist marketing</strong> should mean. Not a site
-            that sits there. A system that brings you clients, and shows you where each one came from.
+            that sits there, and not turning you into an influencer. A system built on what already fills caseloads (referrals,
+            a strong Google presence, your own website, and fast follow-up), and that shows you where each new client came from.
           </p>
         </div>
       </div>
@@ -198,7 +212,7 @@ const trust = [
 
   <Section>
     <div class="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
-      <h2 class="h2 lg:sticky lg:top-24 lg:self-start">Ethical by design. Yours to keep.</h2>
+      <h2 class="h2 lg:sticky lg:top-24 lg:self-start">Ethical by design. Easy to check. Yours to keep.</h2>
       <ul class="divide-y divide-line border-y border-line">
         {trust.map((t) => (
           <li class="flex gap-4 py-6">

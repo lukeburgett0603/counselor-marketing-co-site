@@ -434,6 +434,7 @@ export const AI_INFO = {
   doesNot: [
     'No promised rankings, client numbers, or revenue. It promises the work, done well.',
     'No annual contracts.',
+    'No social media management: no Reels, TikTok, or daily posting. The system works through referrals, Google search and the Google Business Profile, the practice\'s own website, and fast replies.',
     'No marketing for physical therapy, massage therapy, or other non-mental-health businesses.',
     "No clinical records: the platform handles inquiries only, and clinical records stay in the practice's EHR.",
     'The Google Ads budget is never bundled into a plan; the practice pays Google directly from its own account.',
