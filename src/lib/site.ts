@@ -98,7 +98,7 @@ export const STEPS = [
     key: 'booked',
     name: 'Get Booked',
     icon: 'lightning',
-    short: 'Instant replies, instant alerts, and reminders until every lead hears back.',
+    short: 'Instant replies, instant alerts, and reminders until everyone who reaches out hears back.',
     links: [{ label: 'The Platform', href: '/platform' }],
   },
   {
@@ -290,7 +290,7 @@ export const TIERS: Tier[] = [
       '4 articles a month.',
       'A page for each clinician and specialty.',
       'A caseload meter for each clinician.',
-      'Lead routing.',
+      'Inquiries routed to the right clinician.',
       'Intake-team training.',
       'Ranking tracking for 60 searches.',
     ],
@@ -367,9 +367,9 @@ export const TIER_MATRIX: { step: string; cells: [string, string, string] }[] = 
   {
     step: 'Get Booked',
     cells: [
-      'Instant lead alerts, CRM with follow-up reminders, automatic reply, speed-to-lead tracking.',
+      'Instant inquiry alerts, CRM with follow-up reminders, automatic reply, response-time tracking.',
       'Same, plus we review your response times monthly.',
-      'Same, plus lead routing to the right clinician and intake-team training.',
+      'Same, plus inquiries routed to the right clinician and intake-team training.',
     ],
   },
   {

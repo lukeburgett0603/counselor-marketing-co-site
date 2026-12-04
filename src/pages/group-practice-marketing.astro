@@ -14,7 +14,7 @@ import { rootUrl, service } from '../lib/siteSchema';
 
 const path = '/group-practice-marketing';
 const description =
-  "Group practice marketing that fills every clinician's caseload: per-clinician pages, lead routing, a caseload meter for each counselor, and one dashboard for the whole practice.";
+  "Group practice marketing that fills every clinician's caseload: per-clinician pages, inquiries routed to the right counselor, a caseload meter for each counselor, and one dashboard for the whole practice.";
 const crumbs = [{ name: 'Who We Serve', path: '/who-we-serve' }, { name: 'Group Practices', path }];
 const faqs = [
   { q: 'Can each counselor see their own numbers?', a: 'Yes. Counselors manage their own caseload settings; owners see the whole practice.' },
@@ -57,7 +57,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
         cols={1}
         items={[
           { t: 'A page for each clinician and specialty', d: 'So the right clients find the right counselor.', icon: 'user' },
-          { t: 'Lead routing', d: 'Each inquiry goes to the counselor it\'s meant for, with a "due this week" list for your intake team.', icon: 'arrows-split' },
+          { t: 'Inquiries routed to the right counselor', d: 'Each inquiry goes to the counselor it\'s meant for, with a "due this week" list for your intake team.', icon: 'arrows-split' },
           { t: 'A caseload meter for each counselor', d: "See who's full, who has room, and where to send the next referral.", icon: 'gauge' },
           { t: 'New clients by source and by counselor', d: 'Know which marketing fills which caseload.', icon: 'chart-line-up' },
           { t: 'Intake-team training', d: 'Your front desk learns the CRM and the fastest-reply habits.', icon: 'chalkboard-teacher' },

@@ -16,7 +16,7 @@ const crumbs = [{ name: 'Services', path: '/services' }, { name: 'Google Ads', p
 const faqs = [
   { q: 'How much should I spend on ads?', a: 'It depends on how competitive your area is. Your audit includes a suggested starting budget.' },
   { q: 'Do you mark up my ad spend?', a: 'No. You pay Google directly from your own account.' },
-  { q: 'Will I know if ads are working?', a: 'Yes. Your dashboard shows leads and clients from ads, by campaign and keyword.' },
+  { q: 'Will I know if ads are working?', a: 'Yes. Your dashboard shows the inquiries and new clients ads bring, by campaign and keyword.' },
   { q: 'Can I stop anytime?', a: "Yes. It's month-to-month." },
 ];
 const siteUrl = rootUrl(Astro.site, Astro.url);
@@ -59,7 +59,7 @@ svc.offers = {
     <FeatureList
       items={[
         { t: 'Campaign setup and management', d: 'The searches worth paying for, ads that speak to someone nervous about reaching out, and landing on the right page of your site.' },
-        { t: 'Tracking through to booked clients', d: 'Your dashboard shows leads and clients from each campaign and keyword, not just clicks.' },
+        { t: 'Tracking through to booked clients', d: 'Your dashboard shows the inquiries and new clients from each campaign and keyword, not just clicks.' },
         { t: 'Ethical by design', d: "No ad-tracking scripts on your site. Clicks are remembered only in the visitor's own browser, and nothing about your clients goes to Google unless you choose to send it." },
         { t: 'You own the account', d: 'Your ad budget is paid directly to Google from your own account, so there are no markups on spend, and your data stays yours.' },
       ]}

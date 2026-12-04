@@ -16,7 +16,7 @@ import { rootUrl, service } from '../lib/siteSchema';
 
 const path = '/platform';
 const description =
-  "Instant lead alerts, automatic replies, a CRM that won't let a lead slip, and one dashboard showing new clients, their sources, and how full your caseload is. Included on every plan.";
+  "Instant inquiry alerts, automatic replies, a CRM that won't let anyone slip through, and one dashboard showing new clients, their sources, and how full your caseload is. Included on every plan.";
 const crumbs = [{ name: 'Services', path: '/services' }, { name: 'The Platform', path }];
 const faqs = [
   { q: 'Is the platform included?', a: 'Yes, on every plan, from Self-Guided at $149/mo.' },
@@ -33,7 +33,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
   path={path}
   crumbs={crumbs}
   faqs={faqs}
-  schema={[service(siteUrl, { name: 'The Therapy Marketing Co. Platform', description, path, serviceType: 'Lead management and reporting for counseling practices' })]}
+  schema={[service(siteUrl, { name: 'The Therapy Marketing Co. Platform', description, path, serviceType: 'Inquiry management and reporting for counseling practices' })]}
 >
   <PageHero
     eyebrow="Steps 4 and 5 of the Full Caseload System: Get Booked, Watch It Work"
@@ -59,8 +59,8 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
         items={[
           { t: 'An instant confirmation', d: 'To every person who reaches out, with what happens next (never repeating what they wrote, for their privacy).', icon: 'envelope-simple' },
           { t: 'An instant alert', d: 'To you or your front desk.', icon: 'bell' },
-          { t: 'A CRM with a "due this week" list', d: 'So every lead gets a reply and a follow-up.', icon: 'calendar-check' },
-          { t: 'Speed to lead, measured', d: 'Your median response time and how many leads you reach within 24 hours.', icon: 'clock' },
+          { t: 'A CRM with a "due this week" list', d: 'So everyone who reaches out gets a reply and a follow-up.', icon: 'calendar-check' },
+          { t: 'How fast you reply, measured', d: 'Your median response time and how many inquiries you answer within 24 hours.', icon: 'clock' },
         ]}
       />
     </div>
@@ -76,7 +76,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
           { t: 'New clients this month', d: 'And where they came from: search, Maps, referrals, or ads.', icon: 'users-three' },
           { t: 'Your caseload meter', d: 'Current clients against a full caseload, for the practice and for each counselor.', icon: 'gauge' },
           { t: 'Every step at a glance', d: 'Visits, rankings, reviews, referral partners, and response times.', icon: 'squares-four' },
-          { t: 'Needs attention', d: 'Leads waiting too long, follow-ups overdue, and anything else to act on this week.', icon: 'warning-circle' },
+          { t: 'Needs attention', d: 'Inquiries waiting too long, follow-ups overdue, and anything else to act on this week.', icon: 'warning-circle' },
           { t: 'A printable monthly report', d: "So you never wait on an agency's summary.", icon: 'printer' },
         ]}
       />
@@ -93,7 +93,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
       <div>
         <h2 class="h3">Your data, always yours</h2>
         <p class="mt-2 text-muted">
-          Download everything any time: leads, notes, partners, reviews, all of it. If you ever leave, your website and your data go
+          Download everything any time: inquiries, notes, partners, reviews, all of it. If you ever leave, your website and your data go
           with you. The platform stays with us.
         </p>
         <a href={withBase('/your-data')} class="link-arrow mt-3 text-[15px]">Your Data Is Yours <Ph name="arrow-right" class="size-3.5" /></a>

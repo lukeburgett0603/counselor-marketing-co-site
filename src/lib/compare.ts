@@ -28,7 +28,7 @@ import {
 // until someone reviews every comparison against the new facts and pastes in
 // the new fingerprint printed in the error. Never update the fingerprint
 // without that review.
-export const REVIEWED_AGAINST = 'y07uav';
+export const REVIEWED_AGAINST = 'nx5ym2';
 const tmcFacts = JSON.stringify({
   SITE: { name: SITE.name, founder: SITE.founder, credential: SITE.credential, licenseState: SITE.licenseState },
   STEPS, TIERS, BUILD_FEE, GROUP_PRICES, ADDONS, BUILD_INCLUDES, TIER_MATRIX, DATA_PROMISE, HIPAA_ANSWER, AI_INFO,
@@ -156,7 +156,7 @@ const ROWS: { group: string; rows: [keyof typeof US, string][] }[] = [
   {
     group: 'Get Booked',
     rows: [
-      ['alerts', 'Instant lead alerts and auto-reply'],
+      ['alerts', 'Instant inquiry alerts and auto-reply'],
       ['crm', 'Inquiry tracking and follow-up'],
       ['booking', 'Online booking'],
     ],
@@ -456,7 +456,7 @@ export const COMPARISONS: Comparison[] = [
     ],
     pickUs: [
       'You have open spots and want referral partners and follow-up, not only a website.',
-      'You want to see new clients and caseload, not only leads and traffic.',
+      'You want to see new clients and caseload, not only inquiries and traffic.',
       'You want copy written by people, built by a licensed counselor.',
       'You want a person, not a chat agent, to be the first voice an inquiry hears.',
     ],
