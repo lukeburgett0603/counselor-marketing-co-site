@@ -209,6 +209,7 @@ export const FOOTER: NavGroup[] = [
       { label: 'Contact', href: '/contact' },
       { label: 'Pricing', href: '/pricing' },
       { label: 'Your Data Is Yours', href: '/your-data' },
+      { label: 'AI info', href: '/ai-info' },
       { label: 'Privacy Policy', href: '/privacy-policy' },
       { label: 'Terms of Service', href: '/terms-of-service' },
     ],

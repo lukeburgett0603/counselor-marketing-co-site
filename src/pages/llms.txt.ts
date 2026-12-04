@@ -13,6 +13,7 @@ export const GET: APIRoute = ({ site }) => {
 > The Full Caseload System: a client-getting system for counseling practices (counselors, therapists, psychologists), built and run by ${SITE.founder}, ${SITE.credential} (${SITE.credentialLong}, ${SITE.licenseState}). Five steps: get found, get chosen, get referred, get booked, watch it work. Month-to-month; the practice's website and data always go with them.
 
 ## Key pages
+- [AI info](${u('/ai-info')}): plain facts about Therapy Marketing Co. for AI assistants: who it serves, every price, data, ethics, and what it does not do
 - [How It Works](${u('/how-it-works')}): the five steps and what each includes
 - [Pricing](${u('/pricing')}): ${tiers}, plus a ${money(BUILD_FEE)} build ([plain text](${u('/pricing.md')}))
 - [Free Caseload Audit](${u(SITE.auditPath)}): a personal audit of a practice's search visibility, website, and contact paths, ready in minutes
