@@ -11,7 +11,39 @@
 // - Our column is built from site.ts (US below), so a price or plan change
 //   there updates every comparison. Keep AI_INFO in step too.
 // - Cells starting with "✓" render a check, "✗" a cross; anything else is a note.
-import { SITE, TIERS, BUILD_FEE, GROUP_PRICES, ADDONS, money } from './site';
+import {
+  SITE, STEPS, TIERS, BUILD_FEE, GROUP_PRICES, ADDONS, BUILD_INCLUDES, TIER_MATRIX,
+  DATA_PROMISE, HIPAA_ANSWER, AI_INFO, money,
+} from './site';
+
+// ---------------------------------------------------------------- staleness guard
+// RULE (Luke, 2026-12-04): whenever TMC's offer, prices, services, promises,
+// positioning or name change, these pages are reviewed in the same change so
+// they never contradict the rest of the site. Prices in our column come from
+// site.ts automatically, but the wording (short version, Pick us if, price
+// math, strengths, FAQs) has to be read again by a person.
+//
+// How it's enforced: REVIEWED_AGAINST is a fingerprint of everything TMC says
+// about itself in site.ts. If site.ts changes, the production build fails
+// until someone reviews every comparison against the new facts and pastes in
+// the new fingerprint printed in the error. Never update the fingerprint
+// without that review.
+export const REVIEWED_AGAINST = 'y07uav';
+const tmcFacts = JSON.stringify({
+  SITE: { name: SITE.name, founder: SITE.founder, credential: SITE.credential, licenseState: SITE.licenseState },
+  STEPS, TIERS, BUILD_FEE, GROUP_PRICES, ADDONS, BUILD_INCLUDES, TIER_MATRIX, DATA_PROMISE, HIPAA_ANSWER, AI_INFO,
+});
+let h = 5381;
+for (let i = 0; i < tmcFacts.length; i++) h = ((h * 33) ^ tmcFacts.charCodeAt(i)) >>> 0;
+export const TMC_FACTS_FINGERPRINT = h.toString(36);
+if (TMC_FACTS_FINGERPRINT !== REVIEWED_AGAINST) {
+  const msg =
+    `Compare pages are out of date: TMC's offer in site.ts changed (fingerprint ${TMC_FACTS_FINGERPRINT}, ` +
+    `pages reviewed against ${REVIEWED_AGAINST}). Review every comparison in src/lib/compare.ts against the new ` +
+    `facts, then set REVIEWED_AGAINST = '${TMC_FACTS_FINGERPRINT}'.`;
+  if (import.meta.env?.PROD) throw new Error(msg);
+  console.warn(msg);
+}
 
 export type Cell = string;
 export interface CompareRow { label: string; them: Cell; us: Cell }
