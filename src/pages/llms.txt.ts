@@ -6,7 +6,8 @@ import { withBase } from '../lib/url';
 
 export const GET: APIRoute = ({ site }) => {
   const root = new URL(withBase('/'), site).toString().replace(/\/$/, '');
-  const u = (p: string) => `${root}${p}`;
+  // Page addresses end in a slash (what GitHub Pages serves); files like /pricing.md do not.
+  const u = (p: string) => `${root}${p}${/\.[a-z]+$/.test(p) || p.endsWith("/") ? "" : "/"}`;
   const tiers = TIERS.map((t) => `${t.name} ${t.key === 'group' ? '$1,200-$1,500/mo' : `${t.priceLabel}/mo`}`).join(', ');
   const body = `# ${SITE.name}
 

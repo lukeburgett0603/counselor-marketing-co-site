@@ -16,7 +16,7 @@ ${t.lead ? `- ${t.lead}\n` : ''}${t.features.map((f) => `  - ${f}`).join('\n')}`
   const matrix = TIER_MATRIX.map((r) => `| ${r.step} | ${r.cells.join(' | ')} |`).join('\n');
   const body = `# ${SITE.name} pricing
 
-Source: ${root}/pricing. Month-to-month on every plan; no contracts. Every plan includes the whole Full Caseload System; the plans differ in who runs it.
+Source: ${root}/pricing/. Month-to-month on every plan; no contracts. Every plan includes the whole Full Caseload System; the plans differ in who runs it.
 
 ## Plans
 
@@ -39,7 +39,7 @@ ${ADDONS.map((a) => `- ${a.name}: ${a.priceLabel}. ${a.text}`).join('\n')}
 - HIPAA: ${HIPAA_ANSWER}
 
 ## Next step
-Free Caseload Audit, ready in minutes: ${root}${SITE.auditPath}
+Free Caseload Audit, ready in minutes: ${root}${SITE.auditPath}/
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
 };
