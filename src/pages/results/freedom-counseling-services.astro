@@ -14,11 +14,11 @@ import DataTable from '../../components/site/DataTable.astro';
 import TestimonialSlot from '../../components/site/TestimonialSlot.astro';
 import CtaBand from '../../components/site/CtaBand.astro';
 import { rootUrl, article } from '../../lib/siteSchema';
-import { FREEDOM_CONVERSION, FREEDOM_RESULTS as R } from '../../lib/site';
+import { FREEDOM_CONVERSION, FREEDOM_COUNSELORS, FREEDOM_RESULTS as R } from '../../lib/site';
 
 const path = '/results/freedom-counseling-services';
 const pct = R.inquiries.change.slice(1);
-const description = `How a six-counselor Christian counseling practice in Louisville went from ${R.firstPage.before} to ${R.firstPage.now} first-page Google rankings and received ${pct} more inquiries in its first four weeks on the Full Caseload System.`;
+const description = `How a Christian counseling practice in Louisville went from ${R.firstPage.before} to ${R.firstPage.now} first-page Google rankings and received ${pct} more inquiries in its first four weeks on the Full Caseload System.`;
 const crumbs = [{ name: 'Results', path: '/results' }, { name: 'Freedom Counseling Services', path }];
 const siteUrl = rootUrl(Astro.site, Astro.url);
 
@@ -68,7 +68,7 @@ const inquiries = [
   <PageHero
     eyebrow="Case study · Louisville, Kentucky"
     title={`Freedom Counseling Services: ${pct} more inquiries in the first four weeks.`}
-    sub="A six-counselor Christian counseling practice moved off a template website and onto the Full Caseload System. Here is what changed, with the real numbers."
+    sub="A Christian counseling practice in Louisville moved off a template website and onto the Full Caseload System. Here is what changed, with the real numbers."
     crumbs={crumbs}
     cta={false}
   />
@@ -93,7 +93,7 @@ const inquiries = [
       <div>
         <h2 class="h3">The practice</h2>
         <p class="mt-3 text-[17px] text-muted">
-          Freedom Counseling Services is a Christian counseling practice in Louisville, Kentucky, with six counselors. They see adults,
+          Freedom Counseling Services is a Christian counseling practice in Louisville, Kentucky, with {FREEDOM_COUNSELORS} counselors. They see adults,
           couples, families and teens for anxiety, depression, grief, trauma and EMDR, OCD, and faith questions, in person and by
           telehealth.
         </p>

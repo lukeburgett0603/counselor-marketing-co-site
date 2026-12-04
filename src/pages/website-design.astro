@@ -11,6 +11,7 @@ import Faq from '../components/site/Faq.astro';
 import CtaBand from '../components/site/CtaBand.astro';
 import Ph from '../components/site/Ph.astro';
 import { withBase } from '../lib/url';
+import { FREEDOM_COUNSELORS } from '../lib/site';
 import { rootUrl, service } from '../lib/siteSchema';
 
 const path = '/website-design';
@@ -81,7 +82,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
       <div>
         <h2 class="h2">Built this way for Freedom Counseling Services.</h2>
         <p class="mt-5 text-[17px] text-muted">
-          Freedom Counseling Services moved from an old Squarespace site to a site built this way, with a page for each of their six
+          Freedom Counseling Services moved from an old Squarespace site to a site built this way, with a page for each of their {FREEDOM_COUNSELORS}
           counselors and each specialty.
         </p>
         <a href={withBase('/results/freedom-counseling-services')} class="link-arrow mt-5">See Freedom's story <Ph name="arrow-right" class="size-4" /></a>
