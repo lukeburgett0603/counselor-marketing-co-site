@@ -1,5 +1,5 @@
 ---
-// rebuild/copy/19-compare.md (hub).
+// rebuild/copy/19-compare.md (hub). Rows come from src/lib/compare.ts.
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageHero from '../../components/site/PageHero.astro';
 import Section from '../../components/site/Section.astro';
@@ -7,7 +7,8 @@ import DataTable from '../../components/site/DataTable.astro';
 import Checks from '../../components/site/Checks.astro';
 import CtaBand from '../../components/site/CtaBand.astro';
 import Ph from '../../components/site/Ph.astro';
-import { COMPARISONS } from '../../lib/compare';
+import { COMPARISONS, OUR_MONTHLY } from '../../lib/compare';
+import { BUILD_FEE, money } from '../../lib/site';
 import { withBase } from '../../lib/url';
 import { rootUrl, itemList } from '../../lib/siteSchema';
 
@@ -17,7 +18,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
 
 <SiteLayout
   title="How to Market a Counseling Practice: Your Options Compared"
-  description="Website builders, therapist site platforms, Psychology Today, marketing agencies, or the Full Caseload System. An honest comparison, with who each option is best for."
+  description="Therapist website platforms, DIY builders, therapist marketing agencies, Psychology Today, or the Full Caseload System. An objective comparison of each, with who each option is best for."
   path={path}
   crumbs={[{ name: 'Compare', path }]}
   schema={[itemList(siteUrl, COMPARISONS.map((c) => ({ name: c.title, path: `/compare/${c.slug}` })))]}
@@ -49,15 +50,11 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
       caption="Options for marketing a counseling practice"
       head={['', 'Best for', 'Price (checked)', 'Who does the work', 'Measures']}
       rows={[
-        ['DIY builders (Squarespace)', 'Practices with time to do it all themselves', '$19 to $49/mo (annual)', 'You', 'Visits'],
-        ['Psychology Today', 'Almost every practice, as one channel', '$29.95/mo', 'You', 'Profile views and calls'],
-        ['WebsiteTherapy', 'An affordable, AI-maintained website', '$99 to $199/mo', 'Their AI and team', 'Not listed'],
-        ['TherapySites', 'An affordable site with live support, adding marketing piece by piece', '$69 to $336/mo + $199 design', 'Them, by add-on', 'Not listed'],
-        ['General agencies', 'Large, multi-location organizations', 'About $500 to $5,000+/mo', 'Them', 'Usually traffic and clicks'],
-        ['<span class="text-accent">Therapy Marketing Co.</span>', 'Practices with open spots that want the whole system', '$149 to $1,500/mo + $1,500 build', 'You or us', 'New clients and caseload'],
+        ...COMPARISONS.map((c) => [`<a href="${withBase(`/compare/${c.slug}`)}" class="hover:text-accent">${c.kind === 'other' ? c.name : c.name.replace(/'s website builder$/, ' website')}</a>`, c.hub.bestFor, c.hub.price, c.hub.who, c.hub.measures]),
+        ['<span class="text-accent">Therapy Marketing Co.</span>', 'Practices with open spots that want the whole system', `${OUR_MONTHLY} + ${money(BUILD_FEE)} build`, 'You or us', 'New clients and caseload'],
       ]}
     />
-    <p class="mt-4 text-sm text-muted">Prices checked September 28 to 30, 2026, on each company's own website. Check their sites for current pricing.</p>
+    <p class="mt-4 text-sm text-muted">Each company's prices were checked on its own website on the date shown on its comparison page. Check their sites for current pricing.</p>
   </Section>
 
   <Section title="The detailed comparisons">

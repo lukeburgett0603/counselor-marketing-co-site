@@ -203,7 +203,6 @@ export const FOOTER: NavGroup[] = [
       { label: 'Blog', href: '/blog' },
       { label: 'How to Fill Your Caseload', href: '/how-to-get-more-therapy-clients' },
       { label: 'Caseload Calculator', href: '/caseload-calculator' },
-      { label: 'Compare', href: '/compare' },
       { label: 'Results', href: '/results' },
     ],
   },

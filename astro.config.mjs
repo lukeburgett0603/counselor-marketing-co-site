@@ -43,6 +43,8 @@ const redirects = {
   '/case-study-freedom-counseling': '/results/freedom-counseling-services/',
   '/faith-based-counseling-marketing': '/christian-counseling-marketing/',
   '/ethical-reviews': '/google-reviews-for-therapists/',
+  // One page per builder since 2026-12-04 (Squarespace and Wix).
+  '/compare/diy-website-builders': '/compare/squarespace/',
 };
 
 // `site` gets overwritten per client repo once a domain is known

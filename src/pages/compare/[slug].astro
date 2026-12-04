@@ -1,12 +1,16 @@
 ---
-// The five comparison pages, from src/lib/compare.ts.
+// One page per competitor, from src/lib/compare.ts (Tally's comparison
+// format): the short version, "Pick them if / Pick us if", one table grouped
+// by the five steps, price and support, FAQs, the date checked with
+// sources, and links to every other comparison.
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageHero from '../../components/site/PageHero.astro';
 import Section from '../../components/site/Section.astro';
-import DataTable from '../../components/site/DataTable.astro';
+import Faq from '../../components/site/Faq.astro';
 import CtaBand from '../../components/site/CtaBand.astro';
 import Ph from '../../components/site/Ph.astro';
-import { COMPARISONS, type Comparison } from '../../lib/compare';
+import { COMPARISONS, type Comparison, type Cell } from '../../lib/compare';
+import { SITE } from '../../lib/site';
 import { withBase } from '../../lib/url';
 import { rootUrl, article } from '../../lib/siteSchema';
 
@@ -17,6 +21,13 @@ const { c } = Astro.props as { c: Comparison };
 const path = `/compare/${c.slug}`;
 const crumbs = [{ name: 'Compare', path: '/compare' }, { name: c.name, path }];
 const siteUrl = rootUrl(Astro.site, Astro.url);
+const faqs = c.faqs ?? [];
+const others = COMPARISONS.filter((o) => o.slug !== c.slug);
+const mark = (cell: Cell) => {
+  if (cell.startsWith('✓')) return { kind: 'yes', text: cell.slice(1).trim() };
+  if (cell.startsWith('✗')) return { kind: 'no', text: cell.slice(1).trim() };
+  return { kind: 'note', text: cell };
+};
 ---
 
 <SiteLayout
@@ -25,24 +36,96 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
   path={path}
   crumbs={crumbs}
   ogType="article"
-  schema={[article(siteUrl, { headline: c.title, description: c.description, path, datePublished: '2026-09-30' })]}
+  faqs={faqs}
+  schema={[article(siteUrl, { headline: c.title, description: c.description, path, datePublished: c.published, dateModified: c.modified })]}
 >
   <PageHero title={c.title} crumbs={crumbs} cta={false} />
 
   <section class="wrap">
     <div class="max-w-3xl rounded-card border border-line bg-surface p-7">
-      <p class="text-sm font-medium text-accent">The short version</p>
-      <p class="mt-3 text-[17px] text-ink">{c.tldr}</p>
+      <p class="text-sm font-medium text-accent">{c.eyebrow ?? 'The short version'}</p>
+      <p class="mt-3 text-[17px] font-medium leading-relaxed text-ink">{c.lead}</p>
+      <p class="mt-4 text-sm text-muted">{c.checkedLine ?? `Checked ${c.checked} on ${c.name}'s own website.`} <a href="#sources" class="underline underline-offset-4 hover:text-ink">Sources</a></p>
     </div>
   </section>
 
-  {c.table && (
-    <Section title="At a glance">
-      <DataTable caption={c.title} head={c.table.head} rows={c.table.rows} highlight={2} />
+  {c.pickThem && c.pickUs && (
+    <Section>
+      <div class="grid gap-5 md:grid-cols-2">
+        <div class="card p-7">
+          <h2 class="h3">{c.pickThemTitle ?? `Pick ${c.name} if`}</h2>
+          <ul class="mt-4 space-y-3">
+            {c.pickThem.map((l) => (
+              <li class="flex gap-3 text-[16px] text-muted"><Ph name="check" class="mt-1 size-4 text-ink" /><span>{l}</span></li>
+            ))}
+          </ul>
+        </div>
+        <div class="card border-accent p-7">
+          <h2 class="h3">{c.pickUsTitle ?? `Pick ${SITE.name} if`}</h2>
+          <ul class="mt-4 space-y-3">
+            {c.pickUs.map((l) => (
+              <li class="flex gap-3 text-[16px] text-muted"><Ph name="check" class="mt-1 size-4 text-accent" /><span>{l}</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </Section>
   )}
 
-  {c.sections.length > 0 && (
+  {c.groups && (
+    <Section title="Feature by feature">
+      <div class="table-wrap cmp">
+        <table>
+          <caption class="sr-only">{c.title}, feature by feature</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="w-[28%]"><span class="sr-only">Feature</span></th>
+              <th scope="col" class="w-[36%]">{c.name}</th>
+              <th scope="col" class="w-[36%] bg-accent-soft">{SITE.name}</th>
+            </tr>
+          </thead>
+          {c.groups.map((g) => (
+            <tbody>
+              <tr class="cmp-group"><th scope="colgroup" colspan="3">{g.group}</th></tr>
+              {g.rows.map((r) => (
+                <tr>
+                  <th scope="row" class="font-medium text-ink">{r.label}</th>
+                  {[r.them, r.us].map((cell, i) => {
+                    const m = mark(cell);
+                    return (
+                      <td class:list={[i === 1 && 'bg-accent-soft/50 text-ink']}>
+                        <span class="flex gap-2">
+                          {m.kind === 'yes' && <Ph name="check-circle" class="mt-0.5 size-4 text-accent" label="Yes" />}
+                          {m.kind === 'no' && <Ph name="x-circle" class="mt-0.5 size-4 text-muted" label="No" />}
+                          <span>{m.text}</span>
+                        </span>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+      <p class="mt-4 text-sm text-muted">{c.tableNote ?? `"Not listed" means we couldn't find it on ${c.name}'s website, not that they don't offer it. Ask them to be sure.`}</p>
+    </Section>
+  )}
+
+  {c.price && (
+    <Section title="Price and support">
+      <div class="grid gap-10 md:grid-cols-2 md:gap-x-16">
+        {c.price.map((s) => (
+          <div>
+            <h3 class="h3">{s.h}</h3>
+            <p class="mt-2 text-muted">{s.p}</p>
+          </div>
+        ))}
+      </div>
+    </Section>
+  )}
+
+  {c.sections && c.sections.length > 0 && (
     <Section>
       <div class="grid gap-10 md:grid-cols-2 md:gap-x-16">
         {c.sections.map((s) => (
@@ -52,27 +135,39 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
           </div>
         ))}
       </div>
+      {c.switching && (
+        <p class="mt-10 max-w-3xl text-muted"><span class="font-medium text-ink">Switching:</span> {c.switching}</p>
+      )}
     </Section>
   )}
 
+  {c.theirFit && c.ourFit && (
+    <Section>
+      <div class="grid gap-5 md:grid-cols-2">
+        <div class="card p-7">
+          <p class="text-sm font-medium text-muted">Who {c.name} is best for</p>
+          <p class="mt-2 text-[17px] text-ink">{c.theirFit}</p>
+        </div>
+        <div class="card border-accent p-7">
+          <p class="text-sm font-medium text-accent">Who we're best for</p>
+          <p class="mt-2 text-[17px] text-ink">{c.ourFit}</p>
+        </div>
+      </div>
+    </Section>
+  )}
+
+  {faqs.length > 0 && <Faq faqs={faqs} />}
+
   <Section>
-    <div class="grid gap-5 md:grid-cols-2">
-      <div class="card p-7">
-        <p class="text-sm font-medium text-muted">Who {c.name} is best for</p>
-        <p class="mt-2 text-[17px] text-ink">{c.theirFit}</p>
-      </div>
-      <div class="card border-accent p-7">
-        <p class="text-sm font-medium text-accent">Who we're best for</p>
-        <p class="mt-2 text-[17px] text-ink">{c.ourFit}</p>
-      </div>
+    <div id="sources" class="max-w-3xl scroll-mt-24 border-t border-line pt-6 text-sm text-muted">
+      <p class="flex gap-2">
+        <Ph name="calendar-check" class="mt-0.5 size-4" />
+        <span>
+          {c.note ?? `Checked ${c.checked} on ${c.name}'s own website. Prices and features change, so check their site for the latest.`}
+          {' '}Sources: {c.sources.join('; ')}. Spot something out of date? <a href={withBase('/contact')} class="underline underline-offset-4 hover:text-ink">Tell us</a> and we'll fix it.
+        </span>
+      </p>
     </div>
-    {c.extra && (
-      <p class="mt-8 max-w-3xl text-muted"><span class="font-medium text-ink">{c.extra.h}:</span> {c.extra.p}</p>
-    )}
-    <p class="mt-8 flex max-w-3xl gap-2 text-sm text-muted">
-      <Ph name="calendar-check" class="mt-0.5 size-4" />
-      <span>{c.note ?? `Prices checked ${c.checked} from ${c.name}'s own website (${c.source}). Check their site for current pricing.`}</span>
-    </p>
     <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2">
       <a href={withBase('/pricing')} class="link-arrow">Our pricing <Ph name="arrow-right" class="size-4" /></a>
       <a href={withBase('/how-it-works')} class="link-arrow">How it works <Ph name="arrow-right" class="size-4" /></a>
@@ -80,5 +175,27 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
     </div>
   </Section>
 
+  <Section title="More comparisons">
+    <ul class="grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
+      {others.map((o) => (
+        <li><a href={withBase(`/compare/${o.slug}`)} class="text-[15px] text-muted hover:text-ink">{o.footerLabel ?? o.name}</a></li>
+      ))}
+      <li><a href={withBase('/compare')} class="text-[15px] font-medium text-accent hover:underline hover:underline-offset-4">All comparisons</a></li>
+    </ul>
+  </Section>
+
   <CtaBand title="Not sure which option fits?" body="Your free audit tells you honestly, even if the answer isn't us." />
 </SiteLayout>
+
+<style>
+  .cmp table { min-width: 680px; }
+  .cmp .cmp-group th {
+    background: var(--page);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    padding-top: 18px;
+  }
+</style>
