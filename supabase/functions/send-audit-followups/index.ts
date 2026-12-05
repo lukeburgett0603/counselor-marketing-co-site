@@ -38,7 +38,7 @@ type Email = { subject: string; preheader: string; paragraphs: string[]; button:
 // the audit counted (2+ = group). Same functions as the audit page.
 function priceLine(count: number | null): string {
   if (count != null && count > 10)
-    return `We counted about ${count} counselors on your site. For a practice your size, both plans are a custom quote: reply and I'll put one together. Every plan is month-to-month.`;
+    return `We counted about ${count} counselors on your site. For a practice your size, both plans are a custom quote: reply and we'll put one together. Every plan is month-to-month.`;
   const dfy = dfyPrice(count);
   const sg = sgPrice(count);
   const counted =
