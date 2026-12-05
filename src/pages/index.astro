@@ -54,24 +54,22 @@ const faqs = [
 
 // Industry figures, each read on its original source (checked 2026-12-04).
 // Re-check before changing; never round up or restate as our own results.
+// Competitor sources (SimplePractice, Walker Strategy Co.) are cited by name only, never linked: no free backlinks.
 const industryStats = [
   {
     figure: '42%',
     text: 'of independent clinicians report burnout, up from 29% in 2023. Among them, 68% name the lost income from taking time off.',
     source: 'SimplePractice and Heard, 2026 Clinician Well-Being Study',
-    href: 'https://www.simplepractice.com/resource/2026-clinician-well-being-study/',
   },
   {
     figure: '49%',
     text: 'of established clinicians said marketing was harder in 2024 than the year before.',
     source: 'Walker Strategy Co., State of the Industry survey (December 2024)',
-    href: 'https://walkerstrategyco.com/show-notes/41',
   },
   {
     figure: '1.9x',
     text: 'as likely to have a full caseload when their website was bringing them clients.',
     source: 'Walker Strategy Co., State of the Industry survey (December 2024)',
-    href: 'https://walkerstrategyco.com/show-notes/41',
   },
 ];
 
@@ -185,7 +183,7 @@ const trust = [
           <p class="font-mono text-4xl font-medium tracking-tight text-ink">{st.figure}</p>
           <p class="mt-3 text-[16px] text-muted">{st.text}</p>
           <p class="mt-4 text-sm text-muted">
-            <a href={st.href} class="underline underline-offset-4 hover:text-ink" rel="noopener">{st.source}</a>
+            {st.href ? <a href={st.href} class="underline underline-offset-4 hover:text-ink" rel="noopener">{st.source}</a> : st.source}
           </p>
         </li>
       ))}
