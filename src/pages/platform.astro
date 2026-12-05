@@ -16,7 +16,7 @@ import { rootUrl, service } from '../lib/siteSchema';
 
 const path = '/platform';
 const description =
-  "Instant inquiry alerts, automatic replies, an inquiry list that won't let anyone slip through, and one dashboard showing new clients, their sources, and how full your caseload is. Included on every plan.";
+  "Instant inquiry alerts, automatic replies, an inquiry list (CRM) that won't let anyone slip through, and one dashboard showing new clients, their sources, and how full your caseload is. Included on every plan.";
 const crumbs = [{ name: 'Services', path: '/services' }, { name: 'The Platform', path }];
 const faqs = [
   { q: 'Is the platform included?', a: 'Yes, on every plan, from Self-Guided at $149/mo.' },
@@ -59,7 +59,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
         items={[
           { t: 'An instant confirmation', d: 'To every person who reaches out, with what happens next (never repeating what they wrote, for their privacy).', icon: 'envelope-simple' },
           { t: 'An instant alert', d: 'To you or your front desk.', icon: 'bell' },
-          { t: 'An inquiry list with a "due this week" reminder', d: 'So everyone who reaches out gets a reply and a follow-up.', icon: 'calendar-check' },
+          { t: 'An inquiry list (CRM) with a "due this week" reminder', d: 'So everyone who reaches out gets a reply and a follow-up.', icon: 'calendar-check' },
           { t: 'How fast you reply, measured', d: 'Your median response time and how many inquiries you answer within 24 hours.', icon: 'clock' },
         ]}
       />
@@ -88,7 +88,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
     <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-12">
       <div>
         <h2 class="h3">And the rest of the toolkit</h2>
-        <p class="mt-2 text-muted">Review tracking, the referral partner tracker and outreach kit, your list of what to write next, where you show up on Google, and Google Ads results all live here too.</p>
+        <p class="mt-2 text-muted">Review tracking, the referral partner tracker and outreach kit, your list of what to write next (content plan), where you show up on Google (rank tracking), and Google Ads results all live here too.</p>
       </div>
       <div>
         <h2 class="h3">Your data, always yours</h2>

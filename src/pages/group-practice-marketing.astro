@@ -60,7 +60,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
           { t: 'Inquiries routed to the right counselor', d: 'Each inquiry goes to the counselor it\'s meant for, with a "due this week" list for your intake team.', icon: 'arrows-split' },
           { t: 'A caseload meter for each counselor', d: "See who's full, who has room, and where to send the next referral.", icon: 'gauge' },
           { t: 'New clients by source and by counselor', d: 'Know which marketing fills which caseload.', icon: 'chart-line-up' },
-          { t: 'Intake-team training', d: 'Your front desk learns the inquiry list and the fastest-reply habits.', icon: 'chalkboard-teacher' },
+          { t: 'Intake-team training', d: 'Your front desk learns the inquiry list (CRM) and the fastest-reply habits.', icon: 'chalkboard-teacher' },
         ]}
       />
       <ProductShot shot="caseload" class="lg:sticky lg:top-24" />
@@ -81,7 +81,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
       </div>
     </div>
     <p class="mt-6 max-w-3xl text-muted">
-      Includes 4 articles a month, checking where you show up on Google for 60 searches, and a monthly call with Luke. Starts with a {money(BUILD_FEE)} build.
+      Includes 4 articles a month, checking where you show up on Google (rank tracking) for 60 searches, and a monthly call with Luke. Starts with a {money(BUILD_FEE)} build.
       <span class="font-medium text-ink">Self-Guided</span> ($149/mo) is also available for groups that want to run it themselves.
     </p>
     <a href={withBase('/pricing')} class="link-arrow mt-4">Compare plans <Ph name="arrow-right" class="size-4" /></a>
