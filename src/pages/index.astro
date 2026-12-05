@@ -52,6 +52,29 @@ const faqs = [
   },
 ];
 
+// Industry figures, each read on its original source (checked 2026-12-04).
+// Re-check before changing; never round up or restate as our own results.
+const industryStats = [
+  {
+    figure: '42%',
+    text: 'of independent clinicians report burnout, up from 29% in 2023. Among them, 68% name the lost income from taking time off.',
+    source: 'SimplePractice and Heard, 2026 Clinician Well-Being Study',
+    href: 'https://www.simplepractice.com/resource/2026-clinician-well-being-study/',
+  },
+  {
+    figure: '49%',
+    text: 'of established clinicians said marketing was harder in 2024 than the year before.',
+    source: 'Walker Strategy Co., State of the Industry survey (December 2024)',
+    href: 'https://walkerstrategyco.com/show-notes/41',
+  },
+  {
+    figure: '1.9x',
+    text: 'as likely to have a full caseload when their website was bringing them clients.',
+    source: 'Walker Strategy Co., State of the Industry survey (December 2024)',
+    href: 'https://walkerstrategyco.com/show-notes/41',
+  },
+];
+
 const stepDetails = [
   'Local SEO and Google Maps put you in front of the people searching in your area. A website built for your specialties, Google Business Profile management, and Google Ads when you need clients sooner. Content written for how people search now, so AI assistants have a reason to mention you too.',
   'A site that answers what a nervous first-time client is really asking: is this person right for me, what does it cost, what happens first. Copy written for the clients you most want to see, and a way to reach you that is always one click away.',
@@ -120,7 +143,9 @@ const trust = [
         <h2 class="h2">If referrals have slowed, it's not just you.</h2>
         <div class="mt-5 space-y-4 text-[17px] text-muted">
           <p>
-            The way clients find counselors has changed. Directory listings that used to fill a calendar now bring a trickle.
+            The way clients find counselors has changed. Directory listings that used to fill a calendar now bring a trickle
+            (therapists told ClearHealthCosts in December 2025 that their Psychology Today referrals had dried up; one saw hers fall
+            by half).
             Big therapy platforms outspend solo and group practices on search. Insurance rates keep moving. So you open another
             day, and it stays empty.
           </p>
@@ -144,9 +169,28 @@ const trust = [
             that sits there, and not turning you into an influencer. A system built on what already fills caseloads (referrals,
             a strong Google presence, your own website, and fast follow-up), and that shows you where each new client came from.
           </p>
+          <p>
+            The data agrees. In one 2024 survey of therapists, networking was a top-three way to get clients in every group surveyed, while Instagram, TikTok, and Facebook profiles had some of the lowest rates of turning
+            effort into clients.
+          </p>
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="wrap pb-16 lg:pb-24">
+    <ul class="grid gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-3">
+      {industryStats.map((st) => (
+        <li class="bg-surface p-7">
+          <p class="font-mono text-4xl font-medium tracking-tight text-ink">{st.figure}</p>
+          <p class="mt-3 text-[16px] text-muted">{st.text}</p>
+          <p class="mt-4 text-sm text-muted">
+            <a href={st.href} class="underline underline-offset-4 hover:text-ink" rel="noopener">{st.source}</a>
+          </p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-4 text-sm text-muted">Figures from each organization's own published research, checked December 4, 2026. Not our clients' results.</p>
   </section>
 
   <Section title="The Full Caseload System">
