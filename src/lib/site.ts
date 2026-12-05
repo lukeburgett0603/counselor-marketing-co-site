@@ -156,6 +156,7 @@ export const NAV: NavItem[] = [
         label: 'Guides and tools',
         links: [
           { label: 'How to Fill Your Caseload', href: '/how-to-get-more-therapy-clients' },
+          { label: 'Do You Need Social Media?', href: '/social-media-for-therapists' },
           { label: 'Caseload Calculator', href: '/caseload-calculator' },
           { label: 'Compare Your Options', href: '/compare' },
         ],
@@ -202,6 +203,7 @@ export const FOOTER: NavGroup[] = [
     links: [
       { label: 'Blog', href: '/blog' },
       { label: 'How to Fill Your Caseload', href: '/how-to-get-more-therapy-clients' },
+      { label: 'Social Media for Therapists', href: '/social-media-for-therapists' },
       { label: 'Caseload Calculator', href: '/caseload-calculator' },
       { label: 'Results', href: '/results' },
     ],

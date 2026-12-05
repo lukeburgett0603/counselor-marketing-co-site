@@ -156,9 +156,10 @@ const schema = isArticle
       {library.length > 0 && <ArticleLibrary topics={topics} articles={library} featured={library[0]?.slug} />}
       <section class="wrap pb-10">
         <h2 class="h2">Guides and tools</h2>
-        <ul class="mt-6 grid gap-4 md:grid-cols-3">
+        <ul class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {[
             { t: 'How to Get More Therapy Clients', d: 'The complete guide to filling your caseload, step by step.', h: '/how-to-get-more-therapy-clients', i: 'compass' },
+            { t: 'Do you need social media?', d: 'Why Instagram and TikTok are the weakest way to find clients, and what to do first.', h: '/social-media-for-therapists', i: 'device-mobile-slash' },
             { t: 'Caseload Calculator', d: 'See your open spots and what filling them is worth.', h: '/caseload-calculator', i: 'calculator' },
             { t: 'Compare your options', d: 'Website builders, directories, platforms, and agencies, compared honestly.', h: '/compare', i: 'scales' },
           ].map((g) => (
