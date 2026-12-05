@@ -24,7 +24,7 @@ const groups = [
   {
     step: 'Get Chosen',
     icon: 'star',
-    items: [{ t: 'Website Copy & Conversion', h: '/therapist-website-copywriting', d: "Copy written around your ideal clients' story, a clear path to reaching out, and a way to contact you always one click away, so the right people know they've found their counselor." }],
+    items: [{ t: 'Website Copy & Conversion', h: '/therapist-website-copywriting', d: "Words written around your ideal clients' story, a clear path to reaching out, and a way to contact you always one click away, so the right people know they've found their counselor." }],
   },
   {
     step: 'Get Referred',
@@ -34,7 +34,7 @@ const groups = [
   {
     step: 'Get Booked and Watch It Work',
     icon: 'lightning',
-    items: [{ t: 'The Platform', h: '/platform', d: "Instant alerts, automatic replies, and a CRM that won't let anyone slip through. Then one dashboard showing new clients, where they came from, and how full your caseload is." }],
+    items: [{ t: 'The Platform', h: '/platform', d: "Instant alerts, automatic replies, and an inquiry list that won't let anyone slip through. Then one dashboard showing new clients, where they came from, and how full your caseload is." }],
   },
 ];
 const siteUrl = rootUrl(Astro.site, Astro.url);
@@ -42,7 +42,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
 
 <SiteLayout
   title="Marketing Services for Counseling Practices | Therapy Marketing Co."
-  description="Website design, local SEO, Google Business Profile, ethical Google reviews, Google Ads, website copy, referral marketing, and a platform that tracks new clients. Every service is one step of the Full Caseload System."
+  description="Website design, showing up on Google nearby (local SEO), your Google profile, ethical Google reviews, Google Ads, the words on your website, referral marketing, and a platform that tracks new clients. Every service is one step of the Full Caseload System."
   path={path}
   crumbs={[{ name: 'Services', path }]}
   schema={[itemList(siteUrl, groups.flatMap((g) => g.items.map((i) => ({ name: i.t, path: i.h }))))]}

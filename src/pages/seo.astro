@@ -18,8 +18,8 @@ const description =
 const crumbs = [{ name: 'Services', path: '/services' }, { name: 'Local SEO', path }];
 const faqs = [
   { q: 'Is SEO worth it for a counseling practice?', a: "Most clients still find counselors through Google and Maps, so for most practices, yes. It's the step that keeps working after you stop paying for ads." },
-  { q: "What's the difference between SEO and my Google Business Profile?", a: 'Your profile is what shows in the map results. SEO is everything that helps you rank, on the map and in the listings below it. We handle both.' },
-  { q: 'Do I have to write the articles?', a: 'Not on Done for You or Group Practice. We write, and you approve. On Self-Guided, your content plan tells you what to write.' },
+  { q: "What's the difference between SEO and my Google Business Profile?", a: 'Your profile is what shows in the map results. SEO is everything that helps you show up higher, on the map and in the regular results below it. We handle both.' },
+  { q: 'Do I have to write the articles?', a: 'Not on Done for You or Group Practice. We write, and you approve. On Self-Guided, your list of what to write next shows you the topics.' },
   { q: 'Can you guarantee rankings?', a: "No one honestly can. We can show you exactly what we're doing and where you rank, every week." },
 ];
 const siteUrl = rootUrl(Astro.site, Astro.url);
@@ -58,14 +58,14 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
     <FeatureList
       items={[
         { t: 'Google Business Profile, managed', d: `Completed, kept active with posts and fresh photos, with reviews handled ethically. <a class="text-accent underline-offset-2 hover:underline" href="${withBase('/google-business-profile-for-therapists')}">See what we do to your profile</a>.` },
-        { t: 'Local citations and consistency', d: 'Your practice name, address, and phone the same everywhere online, specialty and location pages, and comprehensive schema markup that tells Google what you offer.' },
-        { t: 'Content people actually search for', d: 'Articles built from real search data for your specialties and area: 2 a month on Done for You, 4 on Group Practice. Your content plan shows what to write next on any plan.' },
-        { t: 'Written for AI search too', d: "Clear answers, your real credentials, and structured data give ChatGPT, Perplexity, and Google's AI answers reasons to mention your practice." },
-        { t: 'Rank tracking', d: 'We track your position for the searches that matter: 10 on Self-Guided, 30 on Done for You, 60 on Group Practice.' },
+        { t: 'Your details the same everywhere (citations)', d: 'Your practice name, address, and phone the same on every listing site, a page for each specialty and location, and behind-the-scenes labels (schema markup) that tell Google what you offer.' },
+        { t: 'Articles people actually search for', d: 'Articles built from real search data for your specialties and area: 2 a month on Done for You, 4 on Group Practice. Every plan includes a list of what to write next.' },
+        { t: 'Written for ChatGPT and AI answers too', d: "Clear answers, your real credentials, and pages Google can read easily give ChatGPT, Perplexity, and Google's AI answers reasons to mention your practice." },
+        { t: 'Checking where you show up', d: 'We check where you show up on Google for the searches that matter: 10 on Self-Guided, 30 on Done for You, 60 on Group Practice.' },
       ]}
     />
     <div class="mt-10 grid items-center gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-      <SeeNote>Where you rank for each tracked search, what's moving, and which inquiries told you they found you on Google or Maps.</SeeNote>
+      <SeeNote>Where you show up for each search we check, what's moving, and which inquiries told you they found you on Google or Maps.</SeeNote>
       <ProductShot shot="seo-insights" />
     </div>
   </Section>
