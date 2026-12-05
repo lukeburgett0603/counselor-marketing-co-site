@@ -12,6 +12,7 @@
 // as CAN-SPAM requires.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { buildReport } from '../../../src/lib/audit/findings.ts';
+import { dfyPrice, sgPrice } from '../../../src/lib/audit/guide.ts';
 import { renderEmail } from '../_shared/emailLayout.ts';
 import { BRAND } from '../_shared/brand.ts';
 import { replyAddressFor } from '../_shared/replyAddress.ts';
@@ -32,6 +33,18 @@ function firstName(full: string | null): string {
 
 // paragraphs/after are HTML; the button is each email's one main link.
 type Email = { subject: string; preheader: string; paragraphs: string[]; button: { text: string; url: string }; after?: string[] };
+
+// Pricing v2 (2026-12-05): quote solo or group prices from the counselors
+// the audit counted (2+ = group). Same functions as the audit page.
+function priceLine(count: number | null): string {
+  if (count != null && count > 10)
+    return `We counted about ${count} counselors on your site. For a practice your size, both plans are a custom quote: reply and I'll put one together. Every plan is month-to-month.`;
+  const dfy = dfyPrice(count);
+  const sg = sgPrice(count);
+  const counted =
+    count != null ? `We counted about ${count} counselor${count === 1 ? '' : 's'} on your site, so here's what that size costs. ` : '';
+  return `${counted}${esc(dfy.label)}: ${esc(dfy.price)}. ${esc(sg.label)}, if you'd rather take the steps yourself with our platform: ${esc(sg.price)}. Both start with a one-time $1,500 website build, and both are month-to-month.`;
+}
 
 function emailFor(step: number, a: Record<string, any>): Email | null {
   const d = a.data;
@@ -111,6 +124,7 @@ function emailFor(step: number, a: Record<string, any>): Email | null {
         button: { text: 'Open Watch It Work', url: url('watch') },
         after: [
           `If you'd rather have it done for you, that's exactly what we do: we run this whole system for practices like yours. You can see your options here: ${link('options', 'your options')}, or just reply and we'll talk it through.`,
+          priceLine(d.site?.counselorCount ?? null),
         ],
       };
   }
