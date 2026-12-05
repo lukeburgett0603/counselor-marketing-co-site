@@ -114,12 +114,9 @@ function monthly(price: number, name: string): Node {
 export function pricingService(siteUrl: string, description: string): Node {
   const offers: Node[] = [];
   for (const tier of TIERS) {
-    if (tier.key === 'group') {
-      for (const g of GROUP_PRICES) offers.push(monthly(g.price, `Group Practice (${g.label})`));
-    } else {
-      offers.push(monthly(tier.price, tier.name));
-    }
+    offers.push(monthly(tier.price, `${tier.name} (solo practice)`));
   }
+  for (const g of GROUP_PRICES) offers.push(monthly(g.price, `${g.plan} (group practice, ${g.label})`));
   offers.push({ '@type': 'Offer', name: 'Website build (one time, every plan)', price: BUILD_FEE, priceCurrency: 'USD' });
   for (const a of ADDONS) {
     offers.push(

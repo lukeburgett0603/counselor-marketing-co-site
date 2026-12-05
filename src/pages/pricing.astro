@@ -10,13 +10,15 @@ import Faq from '../components/site/Faq.astro';
 import CtaBand from '../components/site/CtaBand.astro';
 import TestimonialSlot from '../components/site/TestimonialSlot.astro';
 import Ph from '../components/site/Ph.astro';
-import { TIERS, ADDONS, BUILD_FEE, BUILD_INCLUDES, BUILD_SUMMARY, TIER_MATRIX, SITE, HIPAA_ANSWER, money, FREEDOM_CONVERSION } from '../lib/site';
+import { TIERS, ADDONS, BUILD_FEE, BUILD_INCLUDES, BUILD_SUMMARY, TIER_MATRIX, GROUP_PRICES, GROUP_MIN, GROUP_MAX, SITE, HIPAA_ANSWER, money, FREEDOM_CONVERSION } from '../lib/site';
 import { withBase } from '../lib/url';
 import { rootUrl, pricingService } from '../lib/siteSchema';
 
 const path = '/pricing';
+const [sg, dfy] = TIERS;
 const description =
-  'Transparent pricing for counseling practices. Self-Guided $149/mo, Done for You $800/mo, Group Practice from $1,200/mo, plus a $1,500 website build. Month-to-month, and your data is yours.';
+  `Transparent pricing for counseling practices. Two plans, each for solo or group practices: Self-Guided ${sg.priceLabel} or ${sg.groupPriceLabel}/mo, Done for You ${dfy.priceLabel} or ${dfy.groupPriceLabel}/mo, plus a ${money(BUILD_FEE)} website build. Month-to-month.`;
+const top = GROUP_PRICES[GROUP_PRICES.length - 1];
 
 const faqs = [
   {
@@ -32,19 +34,21 @@ const faqs = [
     q: 'How long until I get new clients?',
     a: 'Referrals and Google Ads can bring inquiries within weeks. Search builds over months. Your audit shows which to lean on first.',
   },
-  { q: 'Can I switch plans?', a: 'Yes, up or down, any month.' },
+  {
+    q: 'Can I switch plans or sizes later?',
+    a: 'Yes. Move between Self-Guided and Done for You, or from solo to group when you hire, starting with your next month. Nothing is rebuilt and nothing is lost.',
+  },
   {
     q: 'Can this help me rely less on insurance?',
     a: "Yes. Moving to private pay comes down to having enough clients who find you and choose you directly, not through an insurer's list. That's exactly what the system builds: a website and Google presence that bring people straight to you, referral partners who send them your way, and a caseload meter that shows how full you are, so you know when you're ready to drop a panel. We won't promise a timeline or a number of clients, because no marketing can make up for the work that happens in the therapy room. What we do promise is best-in-class marketing, so you can put your energy into giving your clients great therapy. Many practices keep some insurance on purpose, and that works too.",
   },
   {
-    q: 'How is Group Practice pricing set?',
-    a: 'By the number of clinicians: $1,200/mo for 3 to 5, $1,500/mo for 6 to 10, and a custom quote for 11 or more.',
+    q: 'What counts as a group practice?',
+    a: `${GROUP_MIN === 2 ? 'Two' : GROUP_MIN} or more clinicians. Self-Guided is ${sg.groupPriceLabel} a month for any group up to ${GROUP_MAX}. Done for You is ${dfy.groupPriceLabel} a month for ${GROUP_PRICES[1].label} and ${money(top.price)} for ${top.label}. For more than ${GROUP_MAX}, we'll send a quote. The ${money(BUILD_FEE)} build covers up to ${GROUP_MAX} clinician pages.`,
   },
-  { q: 'Is Self-Guided only for solo counselors?', a: 'No. Any practice size can run the system themselves at $149/mo.' },
   {
     q: 'Do I have to write anything?',
-    a: 'Not on Done for You or Group Practice; we write, and you approve. On Self-Guided, your list of what to write next (content plan) shows you exactly what to write.',
+    a: 'Not on Done for You; we write, and you approve. On Self-Guided, your list of what to write next (content plan) shows you exactly what to write.',
   },
   { q: 'Who pays for Google Ads?', a: 'You pay Google directly for your ad budget, from your own account. Our $300/mo covers managing it.' },
   {
@@ -67,13 +71,20 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
 >
   <PageHero
     title="Straightforward pricing for a full caseload."
-    sub="No more marketing guesswork. Every plan includes the whole Full Caseload System. The only question is who runs it: you, us, or us for your whole team."
+    sub="No more marketing guesswork. Every plan includes the whole Full Caseload System. Two plans: pick who runs it, then pick your size."
     crumbs={[{ name: 'Pricing', path }]}
     cta={false}
   />
 
-  <section class="wrap">
-    <div class="grid gap-5 lg:grid-cols-3">
+  <section class="wrap" data-size="solo" id="plans">
+    <div class="mb-6 flex flex-wrap items-center gap-3">
+      <div class="inline-flex rounded-control border border-line bg-surface p-1" role="group" aria-label="Practice size">
+        <button type="button" class="size-btn rounded-[6px] px-4 py-1.5 text-[15px] font-medium" data-size-btn="solo" aria-pressed="true">Solo</button>
+        <button type="button" class="size-btn rounded-[6px] px-4 py-1.5 text-[15px] font-medium" data-size-btn="group" aria-pressed="false">Group ({GROUP_MIN}+ clinicians)</button>
+      </div>
+      <p class="text-sm text-muted">A group practice is {GROUP_MIN} or more clinicians.</p>
+    </div>
+    <div class="grid gap-5 lg:grid-cols-2">
       {TIERS.map((t) => (
         <article class:list={['card flex flex-col p-7', t.recommended && 'border-accent ring-1 ring-accent']}>
           <div class="flex items-center justify-between gap-3">
@@ -82,18 +93,23 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
           </div>
           <p class="mt-2 text-[15px] text-muted">{t.forWho}</p>
           <p class="mt-4 font-medium text-ink">{t.promise}</p>
-          <p class="mt-6 font-mono text-4xl font-medium tracking-tight text-ink">
-            {t.priceLabel}<span class="text-lg text-muted">/mo</span>
-          </p>
-          <p class="mt-1 text-sm text-muted">{t.priceNote ?? `+ ${money(BUILD_FEE)} website build`}</p>
-          {t.priceNote && <p class="text-sm text-muted">+ {money(BUILD_FEE)} website build</p>}
-          <a href={withBase(`${SITE.auditPath}?plan=${t.key}`)} class:list={['mt-6', t.recommended ? 'btn-primary' : 'btn-secondary']}>{t.cta}</a>
+          <div class="size-solo">
+            <p class="mt-6 font-mono text-4xl font-medium tracking-tight text-ink">{t.priceLabel}<span class="text-lg text-muted">/mo</span></p>
+            <p class="mt-1 text-sm text-muted">One clinician. Plus a {money(BUILD_FEE)} website build.</p>
+          </div>
+          <div class="size-group">
+            <p class="mt-6 font-mono text-4xl font-medium tracking-tight text-ink">{t.groupPriceLabel}<span class="text-lg text-muted">/mo</span></p>
+            <p class="mt-1 text-sm text-muted">{t.groupNote}</p>
+            <p class="text-sm text-muted">Plus a {money(BUILD_FEE)} website build.</p>
+          </div>
+          <a href={withBase(`${SITE.auditPath}?plan=${t.key}`)} data-plan={t.key} class:list={['plan-cta mt-6', t.recommended ? 'btn-primary' : 'btn-secondary']}>{t.cta}</a>
           <div class="mt-7 flex flex-1 flex-col border-t border-line pt-6">
             {t.lead && <p class="mb-3 text-sm font-medium text-ink">{t.lead}</p>}
             <ul class="space-y-2.5">
               {t.highlights.map((f) => (
                 <li class="flex gap-2.5 text-[15px] text-muted"><Ph name="check" class="mt-1 size-4 text-accent" />{f}</li>
               ))}
+              <li class="size-group flex gap-2.5 text-[15px] text-ink"><Ph name="users-three" class="mt-1 size-4 text-accent" /><span><span class="font-medium">For groups:</span> {t.groupHighlight}</span></li>
             </ul>
             <a href="#included" class="link-arrow mt-auto pt-5 text-[15px]">See everything included <Ph name="arrow-down" class="size-3.5" /></a>
           </div>
@@ -146,7 +162,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
   <Section title="Everything each plan includes, by step" id="included">
     <DataTable
       caption="Plan comparison grouped by the five steps"
-      head={['', 'Self-Guided ($149)', 'Done for You ($800)', 'Group Practice ($1,200+)']}
+      head={['', `Self-Guided (${sg.priceLabel} solo, ${sg.groupPriceLabel} group)`, `Done for You (${dfy.priceLabel} solo, ${dfy.groupPriceLabel}+ group)`]}
       highlight={2}
       rows={TIER_MATRIX.map((r) => [r.step, ...r.brief])}
     />
@@ -155,8 +171,8 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
       <div class="mt-4">
         <DataTable
           caption="Full plan detail grouped by the five steps"
-          head={['', 'Self-Guided ($149)', 'Done for You ($800)', 'Group Practice ($1,200+)']}
-          highlight={2}
+          head={['', `Self-Guided solo (${sg.priceLabel})`, `Self-Guided group (${sg.groupPriceLabel})`, `Done for You solo (${dfy.priceLabel})`, `Done for You group (${dfy.groupPriceLabel}+)`]}
+          highlight={3}
           rows={TIER_MATRIX.map((r) => [r.step, ...r.cells])}
         />
       </div>
@@ -186,7 +202,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
       head={['', 'Therapist website platforms', 'Therapy Marketing Co.', 'General marketing agencies']}
       highlight={2}
       rows={[
-        ['Typical price', '$69 to $349/mo', '$149 to $1,500/mo', '$500 to $5,000+/mo'],
+        ['Typical price', '$69 to $349/mo', `${sg.priceLabel} to ${money(top.price)}/mo`, '$500 to $5,000+/mo'],
         ['What you get', 'A website', 'A website plus the whole system to fill your caseload', 'Usually SEO or ads'],
         ['Measured in', 'Visits', 'New clients and caseload', 'Traffic and clicks'],
         ['Knows counseling ethics', 'Varies', 'Built by a licensed counselor', 'Varies'],
@@ -198,6 +214,36 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
   </Section>
 
   <Faq faqs={faqs} />
+
+  <style is:global>
+    [data-size='solo'] .size-group,
+    [data-size='group'] .size-solo {
+      display: none;
+    }
+    .size-btn[aria-pressed='true'] {
+      background: var(--color-ink);
+      color: var(--color-surface);
+    }
+    .size-btn[aria-pressed='false'] {
+      color: var(--color-muted);
+    }
+  </style>
+  <script>
+    const root = document.getElementById('plans');
+    if (root) {
+      const set = (size: string) => {
+        root.dataset.size = size;
+        root.querySelectorAll<HTMLButtonElement>('[data-size-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sizeBtn === size)));
+        root.querySelectorAll<HTMLAnchorElement>('.plan-cta').forEach((a) => {
+          const url = new URL(a.href);
+          url.searchParams.set('plan', size === 'group' ? `${a.dataset.plan}-group` : a.dataset.plan!);
+          a.href = url.toString();
+        });
+      };
+      root.querySelectorAll<HTMLButtonElement>('[data-size-btn]').forEach((b) => b.addEventListener('click', () => set(b.dataset.sizeBtn!)));
+      if (new URLSearchParams(location.search).get('size') === 'group') set('group');
+    }
+  </script>
 
   <CtaBand
     title="Not sure which plan fits?"

@@ -12,7 +12,7 @@
 //   there updates every comparison. Keep AI_INFO in step too.
 // - Cells starting with "✓" render a check, "✗" a cross; anything else is a note.
 import {
-  SITE, STEPS, TIERS, BUILD_FEE, GROUP_PRICES, ADDONS, BUILD_INCLUDES, TIER_MATRIX,
+  SITE, STEPS, TIERS, BUILD_FEE, GROUP_PRICES, ADDONS, BUILD_INCLUDES, TIER_MATRIX, planPriceLine,
   DATA_PROMISE, HIPAA_ANSWER, AI_INFO, money,
 } from './site';
 
@@ -28,7 +28,7 @@ import {
 // until someone reviews every comparison against the new facts and pastes in
 // the new fingerprint printed in the error. Never update the fingerprint
 // without that review.
-export const REVIEWED_AGAINST = '17c0omj';
+export const REVIEWED_AGAINST = '1qebk5z';
 const tmcFacts = JSON.stringify({
   SITE: { name: SITE.name, founder: SITE.founder, credential: SITE.credential, licenseState: SITE.licenseState },
   STEPS, TIERS, BUILD_FEE, GROUP_PRICES, ADDONS, BUILD_INCLUDES, TIER_MATRIX, DATA_PROMISE, HIPAA_ANSWER, AI_INFO,
@@ -85,10 +85,10 @@ export interface Comparison {
 // ---------------------------------------------------------------- our column
 
 const tier = (k: string) => TIERS.find((t) => t.key === k)!;
-const groupRange = `${money(GROUP_PRICES[0].price)} to ${money(GROUP_PRICES[GROUP_PRICES.length - 1].price)}`;
 const adsAddon = ADDONS.find((a) => a.name === 'Google Ads Management')!;
 const launchAddon = ADDONS.find((a) => a.name === 'Referral Network Launch')!;
-export const OUR_MONTHLY = `${tier('self-guided').priceLabel} Self-Guided, ${tier('done-for-you').priceLabel} Done for You, ${groupRange} Group Practice`;
+export const OUR_MONTHLY = `Self-Guided ${planPriceLine(tier('self-guided'))}; Done for You ${planPriceLine(tier('done-for-you'))}`;
+// First-year cost for a solo practice (the price every competitor page compares).
 const firstYear = (k: string) => money(BUILD_FEE + tier(k).price * 12);
 
 const US = {
@@ -97,9 +97,9 @@ const US = {
   contract: '✓ Month-to-month',
   leaving: '✓ You keep your website files, your domain (registered in your name), and a full data export anytime',
   design: '✓ Designed for your practice, never a recolored template',
-  seo: '✓ Done for you on Done for You and Group; a step-by-step plan and tracking on Self-Guided',
-  gbp: '✓ Managed on Done for You and Group; checklist on Self-Guided',
-  articles: '✓ 2 a month on Done for You, 4 on Group; a content plan on Self-Guided',
+  seo: '✓ Done for you on Done for You; a step-by-step plan and tracking on Self-Guided',
+  gbp: '✓ Managed on Done for You; checklist on Self-Guided',
+  articles: '✓ 2 a month on Done for You (4 for groups); a content plan on Self-Guided',
   ai: '✓ Written so AI assistants can quote it, plus an AI info page',
   pt: '✓ Profile guide on Self-Guided; rewritten for you on Done for You',
   ads: `✓ ${adsAddon.priceLabel} add-on; your budget goes straight to Google from your own account`,
@@ -112,8 +112,8 @@ const US = {
   crm: '✓ Every inquiry, with follow-up reminders',
   booking: 'Appointment request form on your site; scheduling stays in your EHR',
   reports: '✓ New clients and where they came from',
-  caseload: '✓ Caseload meter (one per clinician on Group)',
-  support: 'Email; plus a monthly call with Luke on Done for You and Group',
+  caseload: '✓ Caseload meter (one per clinician for groups)',
+  support: 'Email; plus a monthly call with Luke on Done for You',
   counselor: `✓ ${SITE.founder}, ${SITE.credential} (${SITE.licenseState})`,
   records: 'Clinical records stay in your EHR; the platform handles inquiries only',
 } as const;
@@ -253,7 +253,7 @@ export const COMPARISONS: Comparison[] = [
       },
       {
         h: 'Contract and support',
-        p: "Brighter Vision's terms set a one-year first term that renews automatically, and support runs through email tickets answered in 1 to 3 business days. Our plans are month-to-month, support is by email, and Done for You and Group include a monthly call with Luke.",
+        p: "Brighter Vision's terms set a one-year first term that renews automatically, and support runs through email tickets answered in 1 to 3 business days. Our plans are month-to-month, support is by email, and Done for You include a monthly call with Luke.",
       },
     ],
     sections: [
@@ -333,7 +333,7 @@ export const COMPARISONS: Comparison[] = [
       },
       {
         h: 'Support',
-        p: 'TherapySites offers unlimited live support by phone, a real strength. Our support is by email, with a monthly call with Luke on Done for You and Group.',
+        p: 'TherapySites offers unlimited live support by phone, a real strength. Our support is by email, with a monthly call with Luke on Done for You.',
       },
     ],
     sections: [
@@ -413,7 +413,7 @@ export const COMPARISONS: Comparison[] = [
       },
       {
         h: 'Support',
-        p: "SimplePractice support is included, with a premium phone line on its Plus plan. We support by email, with a monthly call on Done for You and Group. For anything clinical or billing-related, you'd still use SimplePractice's support.",
+        p: "SimplePractice support is included, with a premium phone line on its Plus plan. We support by email, with a monthly call on Done for You. For anything clinical or billing-related, you'd still use SimplePractice's support.",
       },
     ],
     sections: [
@@ -493,7 +493,7 @@ export const COMPARISONS: Comparison[] = [
       },
       {
         h: 'Support',
-        p: 'WebsiteTherapy uses an AI assistant for changes, with a human team on Concierge. We support by email, with a monthly call with Luke on Done for You and Group.',
+        p: 'WebsiteTherapy uses an AI assistant for changes, with a human team on Concierge. We support by email, with a monthly call with Luke on Done for You.',
       },
     ],
     sections: [
@@ -569,7 +569,7 @@ export const COMPARISONS: Comparison[] = [
     price: [
       {
         h: 'Price',
-        p: `Squarespace is far cheaper in dollars: about $228 to $1,188 a year billed yearly. Our first year is ${firstYear('self-guided')} on Self-Guided (${money(BUILD_FEE)} build plus ${tier('self-guided').priceLabel} a month). The real cost of a do-it-yourself site is your time: writing, working on Google rankings, your Google profile and referral outreach take hours every month.`,
+        p: `Squarespace is far cheaper in dollars: about $228 to $1,188 a year billed yearly. Our first year for a solo practice is ${firstYear('self-guided')} on Self-Guided (${money(BUILD_FEE)} build plus ${tier('self-guided').priceLabel} a month). The real cost of a do-it-yourself site is your time: writing, working on Google rankings, your Google profile and referral outreach take hours every month.`,
       },
       {
         h: 'HIPAA and forms',
@@ -645,9 +645,9 @@ export const COMPARISONS: Comparison[] = [
     price: [
       {
         h: 'Price',
-        p: `Wix costs much less in dollars: free, or $17 to $159 a month billed yearly and paid up front. Our first year is ${firstYear('self-guided')} on Self-Guided. The cost of a do-it-yourself site is the hours it takes each month to write, rank, and follow up.`,
+        p: `Wix costs much less in dollars: free, or $17 to $159 a month billed yearly and paid up front. Our first year for a solo practice is ${firstYear('self-guided')} on Self-Guided. The cost of a do-it-yourself site is the hours it takes each month to write, rank, and follow up.`,
       },
-      { h: 'Support', p: 'Wix offers 24/7 customer care for the platform. We support by email, with a monthly call with Luke on Done for You and Group, about your marketing rather than the software.' },
+      { h: 'Support', p: 'Wix offers 24/7 customer care for the platform. We support by email, with a monthly call with Luke on Done for You, about your marketing rather than the software.' },
     ],
     faqs: [
       { q: 'Is Wix good for therapists?', a: "It's an easy, low-cost way to get a site online, with booking built in. The marketing (local search, Google profile, referrals, follow-up) is up to you." },
@@ -721,11 +721,11 @@ export const COMPARISONS: Comparison[] = [
     price: [
       {
         h: 'Price',
-        p: `Private Practice Elevation's first year for a solo practice with SEO is about ${money(6499 + 797 * 12)}: a $6,499 site plus 12 months of Solo SEO at $797, before website writing ($1,999 and up) or a care plan. Our Done for You first year is ${firstYear('done-for-you')}, with the website writing, Google profile, referral program and platform included.`,
+        p: `Private Practice Elevation's first year for a solo practice with SEO is about ${money(6499 + 797 * 12)}: a $6,499 site plus 12 months of Solo SEO at $797, before website writing ($1,999 and up) or a care plan. Our Done for You first year for a solo practice is ${firstYear('done-for-you')}, with the website writing, Google profile, referral program and platform included.`,
       },
       {
         h: 'Contract and support',
-        p: 'Their monthly SEO has a 6-month minimum; care plans cancel anytime. Support runs through a help desk, typically within 48 hours, with strategy sessions on group plans. Ours is month-to-month, by email, with a monthly call with Luke on Done for You and Group.',
+        p: 'Their monthly SEO has a 6-month minimum; care plans cancel anytime. Support runs through a help desk, typically within 48 hours, with strategy sessions on group plans. Ours is month-to-month, by email, with a monthly call with Luke on Done for You.',
       },
     ],
     sections: [
@@ -810,7 +810,7 @@ export const COMPARISONS: Comparison[] = [
       },
       {
         h: 'Support',
-        p: 'Thrive assigns a dedicated SEO specialist backed by a large team. With us, you work with Luke directly: email support, plus a monthly call on Done for You and Group.',
+        p: 'Thrive assigns a dedicated SEO specialist backed by a large team. With us, you work with Luke directly: email support, plus a monthly call on Done for You.',
       },
     ],
     sections: [
@@ -890,7 +890,7 @@ export const COMPARISONS: Comparison[] = [
       },
       {
         h: 'Support',
-        p: 'Walker includes 30 days of support after a service project, and answers template tickets within a business day. With us, support continues as long as your plan does, with a monthly call on Done for You and Group.',
+        p: 'Walker includes 30 days of support after a service project, and answers template tickets within a business day. With us, support continues as long as your plan does, with a monthly call on Done for You.',
       },
     ],
     sections: [
@@ -966,9 +966,9 @@ export const COMPARISONS: Comparison[] = [
     price: [
       {
         h: 'Price',
-        p: `Wise Owl's first year runs about ${money(1997 + 99 * 12)} to ${money(2997 + 99 * 12)} for its Starter and Complete builds with the care plan. Our Self-Guided first year is ${firstYear('self-guided')}, and Done for You is ${firstYear('done-for-you')}. Their care plan covers upkeep and small edits; ours include the marketing work and the platform.`,
+        p: `Wise Owl's first year runs about ${money(1997 + 99 * 12)} to ${money(2997 + 99 * 12)} for its Starter and Complete builds with the care plan. Our Self-Guided first year for a solo practice is ${firstYear('self-guided')}, and Done for You is ${firstYear('done-for-you')}. Their care plan covers upkeep and small edits; ours include the marketing work and the platform.`,
       },
-      { h: 'Support', p: 'Wise Owl answers care plan requests by email, with up to 30 minutes of edits a month. We support by email, with a monthly call on Done for You and Group.' },
+      { h: 'Support', p: 'Wise Owl answers care plan requests by email, with up to 30 minutes of edits a month. We support by email, with a monthly call on Done for You.' },
     ],
     sections: [
       { h: 'Where Wise Owl is strong', p: 'Published prices and payment plans, writing included, full ownership of the code and hosting, no minimum term, and a candid "not a good fit if" section.' },
@@ -1043,9 +1043,9 @@ export const COMPARISONS: Comparison[] = [
     price: [
       {
         h: 'Price',
-        p: `Empathysites' first year is about ${money(2499 + 97 * 12)} on Write & Design (${money(1499 + 97 * 12)} if you write your own website). Ours is ${firstYear('self-guided')} on Self-Guided and ${firstYear('done-for-you')} on Done for You. Empathysites' monthly fee covers hosting and updates; ours adds the marketing and the platform.`,
+        p: `Empathysites' first year is about ${money(2499 + 97 * 12)} on Write & Design (${money(1499 + 97 * 12)} if you write your own website). Ours, for a solo practice, is ${firstYear('self-guided')} on Self-Guided and ${firstYear('done-for-you')} on Done for You. Empathysites' monthly fee covers hosting and updates; ours adds the marketing and the platform.`,
       },
-      { h: 'Support', p: 'Empathysites answers email in 24 to 72 hours and handles unlimited updates one at a time. We support by email, with a monthly call with Luke on Done for You and Group.' },
+      { h: 'Support', p: 'Empathysites answers email in 24 to 72 hours and handles unlimited updates one at a time. We support by email, with a monthly call with Luke on Done for You.' },
     ],
     sections: [
       { h: 'Where Empathysites is strong', p: 'A therapist-only focus since 2015, clear package prices, website writing from a personal interview, a free call before you buy, and unusually transparent terms (including how it uses AI).' },
@@ -1122,7 +1122,7 @@ export const COMPARISONS: Comparison[] = [
     price: [
       {
         h: 'Price',
-        p: `Psychology Today is $29.95 a month, about $359 a year, with no setup fee. Our Self-Guided first year is ${firstYear('self-guided')}. They do different jobs, so most of our clients keep their listing: it's one channel, and we track how many clients it brings next to the others.`,
+        p: `Psychology Today is $29.95 a month, about $359 a year, with no setup fee. Our Self-Guided first year for a solo practice is ${firstYear('self-guided')}. They do different jobs, so most of our clients keep their listing: it's one channel, and we track how many clients it brings next to the others.`,
       },
       { h: 'How to decide', p: 'Ask every new client "How did you hear about us?" (it\'s built into every site we build). If Psychology Today brings clients, keep it. If it hasn\'t in months, that money may do more elsewhere.' },
     ],
@@ -1204,7 +1204,7 @@ export const COMPARISONS: Comparison[] = [
         h: 'Price',
         p: `General agency monthly fees for small practices typically run about $500 to $2,000 a month, and $2,000 to $5,000 or more for larger groups, often with a minimum term. Ours: ${OUR_MONTHLY}, after a ${money(BUILD_FEE)} build, month-to-month.`,
       },
-      { h: 'Support', p: 'Agencies usually assign an account manager. With us, you work with Luke directly: email on every plan, and a monthly call on Done for You and Group.' },
+      { h: 'Support', p: 'Agencies usually assign an account manager. With us, you work with Luke directly: email on every plan, and a monthly call on Done for You.' },
     ],
     sections: [
       { h: 'Where general agencies are strong', p: 'Broad skills, bigger teams, and services we deliberately leave out, such as social media, video and print. For a large, multi-location organization, that range can matter.' },

@@ -9,7 +9,7 @@
 // the sitemap is missing here. So a new page either joins the menu/footer
 // (and appears automatically) or gets added to EXTRA below.
 import type { APIRoute } from 'astro';
-import { SITE, AI_INFO, TIERS, BUILD_FEE, GROUP_PRICES, NAV, FOOTER, money, FREEDOM_CONVERSION, type NavLink } from '../lib/site';
+import { SITE, AI_INFO, TIERS, BUILD_FEE, planPriceLine, NAV, FOOTER, money, FREEDOM_CONVERSION, type NavLink } from '../lib/site';
 import { COMPARISONS } from '../lib/compare';
 import { getPublishedPages } from '../lib/pages';
 import { withBase } from '../lib/url';
@@ -55,8 +55,7 @@ export const GET: APIRoute = async ({ site }) => {
     .sort((a, b) => (b.date_published ?? '').localeCompare(a.date_published ?? ''));
   const legal = pages.filter((p) => p.page_type === 'Other');
 
-  const groupRange = `${money(GROUP_PRICES[0].price)}-${money(GROUP_PRICES[GROUP_PRICES.length - 1].price)}/mo`;
-  const tiers = TIERS.map((t) => `${t.name} ${t.key === 'group' ? groupRange : `${t.priceLabel}/mo`}`).join(', ');
+  const tiers = TIERS.map((t) => `${t.name} ${planPriceLine(t)}`).join('; ');
 
   // Order matters: a page appears once, in the first section that lists it.
   const key = section('Key pages', [

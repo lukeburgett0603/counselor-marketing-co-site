@@ -44,7 +44,7 @@ const detail = [
   {
     do: [
       'Give you a referral partner tracker and a ready-to-send outreach kit for doctors, attorneys, churches, and schools: personalized emails, a printable practice handout, and follow-up reminders.',
-      'Coaching on Done for You and Group Practice, and an optional Referral Network Launch if you would like us to do the legwork.',
+      'Coaching on Done for You, and an optional Referral Network Launch if you would like us to do the legwork.',
     ],
     see: 'Active partners, outreach this month, and the inquiries and new clients each partner sends.',
     note: ['How fast', 'Relationships take a few conversations. First referrals can come within weeks, depending on the partner.'],
@@ -63,7 +63,7 @@ const detail = [
   {
     do: [
       'Put it all on one screen: new clients, where they came from, and how full your caseload is, counselor by counselor, with a printable monthly report.',
-      'On Done for You and Group Practice, Luke walks through it with you every month.',
+      'On Done for You, Luke walks through it with you every month.',
     ],
     see: 'Everything above, on one screen, as a printable monthly report.',
     note: null,
@@ -78,7 +78,7 @@ const faqs = [
   },
   {
     q: 'What do I have to do?',
-    a: 'On Self-Guided, you follow your list of what to write next (content plan) and your outreach kit. On Done for You and Group Practice, you approve content, show up for referral conversations, and reply to the people who reach out. We handle the rest.',
+    a: 'On Self-Guided, you follow your list of what to write next (content plan) and your outreach kit. On Done for You, you approve content, show up for referral conversations, and reply to the people who reach out. We handle the rest.',
   },
   {
     q: 'What if I already have a website?',
@@ -154,14 +154,14 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
   <Section title="Same system on every plan. You choose who runs it.">
     <DataTable
       caption="What each plan includes, by step"
-      head={['', 'Self-Guided', 'Done for You', 'Group Practice']}
+      head={['', 'Self-Guided', 'Done for You', 'Added for groups (2+ clinicians)']}
       highlight={2}
       rows={[
-        ['Get Found', 'A list of what to write next; Google profile checklist, review policy, and reply library; we host and maintain your site', 'We write 2 articles a month and manage your Google profile and review program', 'We write 4 articles a month, plus a page for each clinician'],
-        ['Get Chosen', 'Words written for your ideal clients (copy), in the build', 'Plus monthly refinements to the pages that bring inquiries', 'Plus pages written for each clinician and specialty'],
-        ['Get Referred', 'Tracker and outreach kit', 'Plus coaching', 'Coaching for your team'],
-        ['Get Booked', 'Instant alerts, an inquiry list (CRM), and an automatic reply', 'Plus a monthly response-time review', 'Plus inquiries routed to each clinician'],
-        ['Watch It Work', 'Your dashboard and monthly report', 'Plus a monthly call with Luke', 'Plus a caseload meter for each clinician'],
+        ['Get Found', 'A list of what to write next; Google profile checklist, review policy, and reply library; we host and maintain your site', 'We write 2 articles a month and manage your Google profile and review program', 'A page for each clinician; on Done for You, 4 articles a month'],
+        ['Get Chosen', 'Words written for your ideal clients (copy), in the build', 'Plus monthly refinements to the pages that bring inquiries', 'Words written for each clinician'],
+        ['Get Referred', 'Tracker and outreach kit', 'Plus coaching', 'Shared by your whole team; coaching for your team on Done for You'],
+        ['Get Booked', 'Instant alerts, an inquiry list (CRM), and an automatic reply', 'Plus a monthly response-time review', 'Inquiries routed to each clinician, and intake-team training'],
+        ['Watch It Work', 'Your dashboard and monthly report', 'Plus a monthly call with Luke', 'A caseload meter for each clinician'],
       ]}
     />
     <a href={withBase('/pricing')} class="link-arrow mt-6">See pricing <Ph name="arrow-right" class="size-4" /></a>

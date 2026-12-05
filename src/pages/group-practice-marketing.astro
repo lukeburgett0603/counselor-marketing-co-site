@@ -8,7 +8,8 @@ import ProductShot from '../components/site/ProductShot.astro';
 import Faq from '../components/site/Faq.astro';
 import CtaBand from '../components/site/CtaBand.astro';
 import Ph from '../components/site/Ph.astro';
-import { SITE, GROUP_PRICES, BUILD_FEE, money, FREEDOM_CONVERSION } from '../lib/site';
+import { SITE, TIERS, GROUP_MIN, GROUP_MAX, BUILD_FEE, money, FREEDOM_CONVERSION } from '../lib/site';
+const [sg] = TIERS;
 import { withBase } from '../lib/url';
 import { rootUrl, service } from '../lib/siteSchema';
 
@@ -19,7 +20,8 @@ const crumbs = [{ name: 'Who We Serve', path: '/who-we-serve' }, { name: 'Group 
 const faqs = [
   { q: 'Can each counselor see their own numbers?', a: 'Yes. Counselors manage their own caseload settings; owners see the whole practice.' },
   { q: 'We have an office manager. Will they use this?', a: 'They\'ll probably use it most. The inquiry list and "due this week" reminders are built for them.' },
-  { q: "We're adding clinicians. Does that change the price?", a: 'Only when you cross 5 or 10 clinicians.' },
+  { q: "We're adding clinicians. Does that change the price?", a: `On Self-Guided, no: ${sg.groupPriceLabel} a month covers up to ${GROUP_MAX} clinicians. On Done for You, only when you go past 5 (then $1,500 a month) or past ${GROUP_MAX} (a custom quote).` },
+  { q: 'What counts as a group practice?', a: 'Two or more clinicians. A solo counselor who hires their first clinician moves to the group price starting the next month.' },
 ];
 const siteUrl = rootUrl(Astro.site, Astro.url);
 ---
@@ -37,7 +39,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
     title="Every clinician's caseload full, not just yours."
     sub="Group practice marketing has a harder job: keeping a whole team busy. We do it clinician by clinician, and show you where each one stands."
     crumbs={crumbs}
-    cta={{ label: SITE.auditCta, href: `${SITE.auditPath}?plan=group` }}
+    cta={{ label: SITE.auditCta, href: `${SITE.auditPath}?plan=done-for-you-group` }}
   />
 
   <Section>
@@ -68,23 +70,22 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
   </Section>
 
   <Section title="Pricing">
-    <div class="card grid divide-y divide-line md:grid-cols-3 md:divide-x md:divide-y-0">
-      {GROUP_PRICES.map((g) => (
-        <div class="p-6">
-          <p class="text-sm text-muted">{g.label}</p>
-          <p class="mt-1 font-mono text-3xl font-medium tracking-tight text-ink">{money(g.price)}<span class="text-base text-muted">/mo</span></p>
+    <p class="max-w-3xl text-[17px] text-muted">Two plans. Pick who runs it. A group practice is {GROUP_MIN} or more clinicians.</p>
+    <div class="mt-6 grid gap-5 md:grid-cols-2">
+      {TIERS.map((t) => (
+        <div class:list={['card p-6', t.recommended && 'border-accent ring-1 ring-accent']}>
+          <p class="font-semibold text-ink">{t.name}</p>
+          <p class="mt-1 text-[15px] text-muted">{t.promise}</p>
+          <p class="mt-4 font-mono text-3xl font-medium tracking-tight text-ink">{t.groupPriceLabel}<span class="text-base text-muted">/mo</span></p>
+          <p class="mt-1 text-sm text-muted">{t.groupNote}</p>
+          <p class="mt-4 text-[15px] text-ink">{t.groupHighlight}</p>
         </div>
       ))}
-      <div class="p-6">
-        <p class="text-sm text-muted">11 or more clinicians</p>
-        <p class="mt-1 text-2xl font-semibold tracking-tight text-ink">Custom quote</p>
-      </div>
     </div>
     <p class="mt-6 max-w-3xl text-muted">
-      Includes 4 articles a month, checking where you show up on Google (rank tracking) for 60 searches, and a monthly call with Luke. Starts with a {money(BUILD_FEE)} build.
-      <span class="font-medium text-ink">Self-Guided</span> ($149/mo) is also available for groups that want to run it themselves.
+      Done for You for groups includes 4 articles a month, checking where you show up on Google (rank tracking) for 60 searches, and a monthly call with Luke. Both plans start with a {money(BUILD_FEE)} build.
     </p>
-    <a href={withBase('/pricing')} class="link-arrow mt-4">Compare plans <Ph name="arrow-right" class="size-4" /></a>
+    <a href={withBase('/pricing?size=group')} class="link-arrow mt-4">Compare plans <Ph name="arrow-right" class="size-4" /></a>
   </Section>
 
   <Section>
@@ -99,5 +100,5 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
   </Section>
 
   <Faq faqs={faqs} />
-  <CtaBand title="See which clinicians have room, and how to fill it." href={`${SITE.auditPath}?plan=group`} />
+  <CtaBand title="See which clinicians have room, and how to fill it." href={`${SITE.auditPath}?plan=done-for-you-group`} />
 </SiteLayout>

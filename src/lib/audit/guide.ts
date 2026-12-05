@@ -399,10 +399,19 @@ ${name} · [phone] · ${d.practice.url ? d.practice.url.replace(/^https?:\/\//, 
 
 // ---------------------------------------------------------------- your options
 
+// Pricing v2 (2026-12-05): two plans, solo (1 clinician) or group (2+).
+// Keep in step with TIERS / GROUP_PRICES in src/lib/site.ts.
 export function dfyPrice(count: number | null): { price: string; label: string } {
-  if (count == null) return { price: '$800 a month for solo practices, or from $1,200 a month for group practices', label: 'Done for You' };
-  if (count <= 2) return { price: '$800 a month (solo practices)', label: 'Done for You' };
-  if (count <= 5) return { price: '$1,200 a month for 3 to 5 clinicians', label: 'Group Practice' };
-  if (count <= 10) return { price: '$1,500 a month for 6 to 10 clinicians', label: 'Group Practice' };
-  return { price: 'Custom quote for 11 or more clinicians', label: 'Group Practice' };
+  if (count == null) return { price: '$800 a month for a solo practice, or from $1,200 a month for a group practice', label: 'Done for You' };
+  if (count <= 1) return { price: '$800 a month (solo practice)', label: 'Done for You' };
+  if (count <= 5) return { price: '$1,200 a month for 2 to 5 clinicians', label: 'Done for You (group)' };
+  if (count <= 10) return { price: '$1,500 a month for 6 to 10 clinicians', label: 'Done for You (group)' };
+  return { price: 'Custom quote for 11 or more clinicians', label: 'Done for You (group)' };
+}
+
+export function sgPrice(count: number | null): { price: string; label: string } {
+  if (count == null) return { price: '$149 a month for a solo practice, or $249 a month for a group practice', label: 'Self-Guided' };
+  if (count <= 1) return { price: '$149 a month (solo practice)', label: 'Self-Guided' };
+  if (count <= 10) return { price: '$249 a month for 2 to 10 clinicians', label: 'Self-Guided (group)' };
+  return { price: 'Custom quote for 11 or more clinicians', label: 'Self-Guided (group)' };
 }

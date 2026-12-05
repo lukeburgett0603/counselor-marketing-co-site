@@ -14,7 +14,7 @@ import ProductShot from '../components/site/ProductShot.astro';
 import Ph from '../components/site/Ph.astro';
 import { Image } from 'astro:assets';
 import headshot from '../assets/luke-burgett.webp';
-import { TIERS, BUILD_FEE, money, FREEDOM_CONVERSION } from '../lib/site';
+import { TIERS, BUILD_FEE, GROUP_MIN, money, FREEDOM_CONVERSION } from '../lib/site';
 import { withBase } from '../lib/url';
 
 const faqs = [
@@ -40,7 +40,7 @@ const faqs = [
   },
   {
     q: 'Do I have to write anything?',
-    a: 'Not on Done for You or Group Practice. We research, plan, and write, and you approve. On Self-Guided, your list of what to write next (content plan) shows you exactly what to write.',
+    a: 'Not on Done for You. We research, plan, and write, and you approve. On Self-Guided, your list of what to write next (content plan) shows you exactly what to write.',
   },
   {
     q: 'Is this ethical for a licensed counselor?',
@@ -251,22 +251,23 @@ const trust = [
     </div>
   </Section>
 
-  <Section title="Every plan includes the whole system. The only question is who runs it.">
+  <Section title="Two plans. Pick who runs it, then pick your size.">
     <div class="card divide-y divide-line">
       {TIERS.map((t) => (
-        <div class="grid gap-2 p-6 sm:grid-cols-[260px_200px_1fr] sm:items-baseline sm:gap-6">
+        <div class="grid gap-2 p-6 sm:grid-cols-[200px_260px_1fr] sm:items-baseline sm:gap-6">
           <p class="flex flex-wrap items-center gap-2 whitespace-nowrap font-semibold text-ink">
             {t.name}
             {t.recommended && <span class="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent">Recommended</span>}
           </p>
           <p class="font-mono text-2xl font-medium tracking-tight text-ink">
-            {t.key === 'group' && <span class="font-sans text-base text-muted">from </span>}{t.priceLabel}<span class="text-base text-muted">/mo</span>
+            {t.priceLabel}<span class="text-base text-muted">/mo solo</span>
+            <span class="mt-1 block text-lg">{t.groupNote?.startsWith('2 to 5') && <span class="font-sans text-sm text-muted">from </span>}{t.groupPriceLabel}<span class="text-base text-muted">/mo group</span></span>
           </p>
           <p class="text-muted">{t.promise}</p>
         </div>
       ))}
     </div>
-    <p class="mt-5 text-muted">All plans start with a {money(BUILD_FEE)} website build.</p>
+    <p class="mt-5 text-muted">A group practice is {GROUP_MIN} or more clinicians. All plans start with a {money(BUILD_FEE)} website build.</p>
     <a href={withBase('/pricing')} class="link-arrow mt-3">Compare plans <Ph name="arrow-right" class="size-4" /></a>
   </Section>
 

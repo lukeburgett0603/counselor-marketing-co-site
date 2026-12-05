@@ -227,20 +227,34 @@ export const FOOTER: NavGroup[] = [
 export const BUILD_FEE = 1500;
 
 export interface Tier {
-  key: 'self-guided' | 'done-for-you' | 'group';
+  key: 'self-guided' | 'done-for-you';
   name: string;
+  /** Solo price (1 clinician). */
   price: number;
   priceLabel: string;
-  priceNote?: string;
+  /** Group price (2 or more clinicians; the lowest band for Done for You). */
+  groupPrice: number;
+  groupPriceLabel: string;
+  /** Small line under the group price (bigger groups). */
+  groupNote?: string;
   forWho: string;
   promise: string;
   lead?: string;
   /** Three plain bullets for the pricing cards; the full list is `features`. */
   highlights: string[];
+  /** One extra plain bullet shown when Group is selected. */
+  groupHighlight: string;
   features: string[];
+  /** What groups get on top of `features`. */
+  groupFeatures: string[];
   cta: string;
   recommended?: boolean;
 }
+
+/** A practice with this many clinicians or more pays the group price. */
+export const GROUP_MIN = 2;
+/** The build and the group prices cover up to this many clinicians; more get a quote. */
+export const GROUP_MAX = 10;
 
 export const TIERS: Tier[] = [
   {
@@ -248,13 +262,17 @@ export const TIERS: Tier[] = [
     name: 'Self-Guided',
     price: 149,
     priceLabel: '$149',
-    forWho: "Solo counselors and group practices who'd rather run their own marketing.",
+    groupPrice: 249,
+    groupPriceLabel: '$249',
+    groupNote: '2 to 10 clinicians. 11 or more: custom quote.',
+    forWho: "Counselors who'd rather run their own marketing, with a clear next step every time.",
     promise: 'The whole system. We show you the next step, you take it.',
     highlights: [
       'Your new website, hosted and kept up to date.',
       'Your dashboard: every inquiry, where it came from, and how full you are.',
       'Always a clear next step, with guides and templates for each one.',
     ],
+    groupHighlight: 'A page for each clinician, and how full each one is, side by side.',
     features: [
       'Your new website, hosted and maintained.',
       'The full platform: CRM, instant alerts, automatic replies, caseload meter.',
@@ -264,6 +282,13 @@ export const TIERS: Tier[] = [
       'A Psychology Today profile guide and fill-in template.',
       'Ranking tracking for 10 searches.',
     ],
+    groupFeatures: [
+      'A page for each clinician.',
+      'A caseload meter for each clinician.',
+      'Inquiries routed to the right clinician.',
+      'A recorded walkthrough for your intake team.',
+      'Ranking tracking for 30 searches.',
+    ],
     cta: 'Start with Self-Guided',
   },
   {
@@ -271,14 +296,18 @@ export const TIERS: Tier[] = [
     name: 'Done for You',
     price: 800,
     priceLabel: '$800',
-    forWho: 'Solo counselors with open spots who want it handled.',
+    groupPrice: 1200,
+    groupPriceLabel: '$1,200',
+    groupNote: '2 to 5 clinicians. 6 to 10: $1,500. 11 or more: custom quote.',
+    forWho: 'Practices with open spots who want it handled.',
     promise: 'We take the steps. You see the inquiries.',
     lead: 'Everything in Self-Guided, plus:',
     highlights: [
-      '2 articles a month, written for you.',
+      '2 articles a month written for you (4 for groups).',
       'Your Google profile and Psychology Today profile kept up for you.',
       'A monthly call with Luke, a licensed counselor.',
     ],
+    groupHighlight: 'A page for each clinician, inquiries sent to the right one, and intake-team training.',
     features: [
       '2 articles a month written for you.',
       'Google Business Profile managed, including Trusted Without Asking, our ethical review program.',
@@ -288,40 +317,33 @@ export const TIERS: Tier[] = [
       'Referral coaching.',
       'A monthly strategy call with Luke.',
     ],
-    cta: 'Start Done for You',
-    recommended: true,
-  },
-  {
-    key: 'group',
-    name: 'Group Practice',
-    price: 1200,
-    priceLabel: '$1,200',
-    priceNote: '$1,200/mo for 3 to 5 clinicians · $1,500/mo for 6 to 10 · custom quote for 11 or more',
-    forWho: "Practices that need every clinician's caseload full.",
-    promise: "Every clinician's open spots, worked on and tracked every month.",
-    lead: 'Everything in Done for You, plus:',
-    highlights: [
-      '4 articles a month, and a page for each clinician.',
-      'How full each clinician is, side by side.',
-      'Inquiries sent to the right clinician.',
-    ],
-    features: [
-      '4 articles a month.',
+    groupFeatures: [
+      '4 articles a month instead of 2.',
       'A page for each clinician and specialty.',
       'A caseload meter for each clinician.',
       'Inquiries routed to the right clinician.',
-      'Intake-team training.',
+      'Live intake-team training.',
+      "The owner's Psychology Today profile rewritten and refreshed.",
       'Ranking tracking for 60 searches.',
     ],
-    cta: 'Start Group Practice',
+    cta: 'Start Done for You',
+    recommended: true,
   },
 ];
 
-// Group Practice has two real price points; both become Offers in schema.
+const sg = TIERS[0];
+const dfy = TIERS[1];
+
+// Every real group price point; all become Offers in schema.
 export const GROUP_PRICES = [
-  { label: '3 to 5 clinicians', price: 1200 },
-  { label: '6 to 10 clinicians', price: 1500 },
+  { plan: 'Self-Guided', label: '2 to 10 clinicians', price: sg.groupPrice },
+  { plan: 'Done for You', label: '2 to 5 clinicians', price: dfy.groupPrice },
+  { plan: 'Done for You', label: '6 to 10 clinicians', price: 1500 },
 ];
+
+/** "$149 solo, $249 group" style line for one plan. */
+export const planPriceLine = (t: Tier) =>
+  `${t.priceLabel}/mo solo, ${t.key === 'done-for-you' ? `${t.groupPriceLabel} to ${money(GROUP_PRICES[GROUP_PRICES.length - 1].price)}/mo` : `${t.groupPriceLabel}/mo`} for groups`;
 
 export const ADDONS = [
   {
@@ -369,53 +391,80 @@ export const BUILD_INCLUDES = [
 
 // `brief` is the one-line version shown on the pricing page; `cells` is the
 // full detail (pricing.md, compare pages, the expandable table).
-export const TIER_MATRIX: { step: string; brief: [string, string, string]; cells: [string, string, string] }[] = [
+// Plan table. `brief`: one plain line per plan (group extras inside the
+// line). `cells`: full detail for Self-Guided solo, Self-Guided group, Done
+// for You solo, Done for You group.
+export const TIER_MATRIX: { step: string; brief: [string, string]; cells: [string, string, string, string] }[] = [
   {
     step: 'Get Found',
-    brief: ['Your website, a list of what to write next (content plan), and where you show up on Google for 10 searches (rank tracking).', 'We write 2 articles a month and keep your Google profile, listings and Psychology Today profile up. 30 searches checked.', 'We write 4 articles a month and build a page for each clinician. 60 searches checked.'],
+    brief: [
+      'Your website, a list of what to write next (content plan), and where you show up on Google (rank tracking): 10 searches, 30 for groups.',
+      'We write 2 articles a month (4 for groups) and keep your Google profile, listings and Psychology Today profile up. 30 searches checked, 60 for groups.',
+    ],
     cells: [
       'Hosting, security, updates. Search ranking tracking for 10 target searches. A content roadmap telling you what to publish next. Google Business Profile checklist, plus Trusted Without Asking tools: a review and social media policy draft, a front-desk script, and a HIPAA-safe reply library. A Psychology Today profile guide and fill-in template.',
+      'Same, plus a page for each clinician and rank tracking for 30 searches.',
       'Everything in Self-Guided, plus 2 new articles a month written for you, Google Business Profile managed (posts, photos, Q&A, new reviews checked and replies drafted, and workshop QR kits), local SEO and citation upkeep, your Psychology Today profile rewritten and refreshed twice a year, rank tracking for up to 30 searches.',
-      "Everything in Done for You (the owner's Psychology Today profile rewritten and refreshed twice a year), plus 4 articles a month, a page for each clinician and specialty, rank tracking for up to 60 searches.",
+      "Same, plus 4 articles a month instead of 2, a page for each clinician and specialty, the owner's Psychology Today profile rewritten and refreshed twice a year, rank tracking for up to 60 searches.",
     ],
   },
   {
     step: 'Get Chosen',
-    brief: ['Website words written for the clients you want, with an easy way to reach you on every page.', 'Same, plus we improve the pages that bring the most inquiries.', 'Same, plus words for each clinician and specialty.'],
+    brief: [
+      'Website words written for the clients you want, with an easy way to reach you on every page.',
+      'Same, plus we improve the pages that bring the most inquiries, and write for each clinician in a group.',
+    ],
     cells: [
       'Your website copy, written for your ideal clients in the build, with a clear path to reaching out and a call to action always in view. Visit-to-inquiry tracking in your dashboard.',
-      'Same, plus we refine pages each month based on which ones bring inquiries.',
+      'Same, plus copy for each clinician page, written in the build.',
+      'Same as Self-Guided, plus we refine pages each month based on which ones bring inquiries.',
       'Same, plus copy for each clinician and specialty page, written for the clients each one serves.',
     ],
   },
   {
     step: 'Get Referred',
-    brief: ['A list of local referral partners to track, plus ready-to-send letters and a handout.', 'Same, plus coaching on your monthly call.', 'Coaching for you and your team.'],
+    brief: [
+      'A list of local referral partners to track, plus ready-to-send letters and a handout.',
+      'Same, plus coaching on your monthly call (for your whole team in a group).',
+    ],
     cells: [
       'Referral partner tracker plus outreach kit (personalized emails, notes, printable handout).',
+      'Same, shared by your whole team.',
       'Everything in Self-Guided, plus referral outreach coaching in your monthly call.',
-      'Coaching for you and your team.',
+      'Same, with coaching for you and your team.',
     ],
   },
   {
     step: 'Get Booked',
-    brief: ['An instant alert and automatic reply for every inquiry, and reminders until each one hears back.', 'Same, plus we check how fast you reply every month.', 'Same, plus inquiries sent to the right clinician and training for whoever answers the phone.'],
+    brief: [
+      'An instant alert and automatic reply for every inquiry, reminders until each one hears back, and (for groups) inquiries sent to the right clinician.',
+      'Same, plus we check how fast you reply every month, and train whoever answers the phone in a group.',
+    ],
     cells: [
       'Instant inquiry alerts, CRM with follow-up reminders, automatic reply, response-time tracking.',
-      'Same, plus we review your response times monthly.',
-      'Same, plus inquiries routed to the right clinician and intake-team training.',
+      'Same, plus inquiries routed to the right clinician and a recorded walkthrough for your intake team.',
+      'Same as Self-Guided, plus we review your response times monthly.',
+      'Same, plus inquiries routed to the right clinician and live intake-team training.',
     ],
   },
   {
     step: 'Watch It Work',
-    brief: ['Your dashboard: how full you are, where clients came from, and a monthly report.', 'Plus a monthly call with Luke to walk through it.', 'Plus how full each clinician is.'],
+    brief: [
+      'Your dashboard: how full you are (each clinician, for groups), where clients came from, and a monthly report.',
+      'Same, plus a monthly call with Luke to walk through it.',
+    ],
     cells: [
       'Your dashboard: a personal Today screen, the caseload meter, where clients came from, and a printable monthly report.',
-      'Plus a monthly strategy call with Luke, a licensed counselor, walking through your monthly report.',
-      'Plus a caseload meter for each clinician.',
+      'Same, plus a caseload meter for each clinician.',
+      'Same as Self-Guided, plus a monthly strategy call with Luke, a licensed counselor, walking through your monthly report.',
+      'Same, plus a caseload meter for each clinician.',
     ],
   },
-  { step: 'Support', brief: ['Email.', 'Email and a monthly call.', 'Email, a monthly call, and team onboarding.'], cells: ['Email.', 'Email and a monthly call.', 'Email, a monthly call, and team onboarding.'] },
+  {
+    step: 'Support',
+    brief: ['Email.', 'Email and a monthly call (plus team onboarding for groups).'],
+    cells: ['Email.', 'Email.', 'Email and a monthly call.', 'Email, a monthly call, and team onboarding.'],
+  },
 ];
 
 export const DATA_PROMISE =
@@ -449,8 +498,9 @@ export const AI_INFO = {
   contract: 'Month-to-month, no annual contract',
   // Keep in step with BUILD_INCLUDES (the build covers up to 10 clinicians).
   buildCovers: 'up to 10 clinician pages; 11 or more get a custom quote',
+  plans: 'Two plans, Self-Guided (the practice takes each step, with the platform showing the next one) and Done for You (Therapy Marketing Co. takes the steps). Each has a solo price and a group price; a group practice is 2 or more clinicians.',
   about:
-    'helps counseling, therapy, and psychology practices fill their caseloads. The offer is called The Full Caseload System: five steps that take a practice from being found online to booked sessions, with a dashboard that shows where every new client came from. Practices don\'t have to become marketers: the platform shows what\'s working and the next step to take, or on Done for You and Group Practice, Therapy Marketing Co. takes the steps. It works with solo clinicians and group practices anywhere in the US.',
+    'helps counseling, therapy, and psychology practices fill their caseloads. The offer is called The Full Caseload System: five steps that take a practice from being found online to booked sessions, with a dashboard that shows where every new client came from. Practices don\'t have to become marketers: the platform shows what\'s working and the next step to take, or on Done for You, Therapy Marketing Co. takes the steps. It works with solo clinicians and group practices anywhere in the US.',
   whoFor: [
     'Licensed counselors, therapists, marriage and family therapists, social workers, and psychologists in private practice',
     'Solo practices, including clinicians with open spots on their caseload',

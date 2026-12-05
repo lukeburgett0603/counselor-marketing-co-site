@@ -145,7 +145,10 @@ const { sourcePage, heading = 'Get your free Caseload Audit', lead = 'A personal
   const PLAN_LABELS: Record<string, string> = {
     'self-guided': 'Self-Guided',
     'done-for-you': 'Done for You',
-    group: 'Group Practice',
+    'self-guided-group': 'Self-Guided (group)',
+    'done-for-you-group': 'Done for You (group)',
+    // Old links from before pricing v2 (2026-12-05).
+    group: 'Done for You (group)',
   };
 
   async function post(payload: Record<string, unknown>, fn = 'submit-lead') {

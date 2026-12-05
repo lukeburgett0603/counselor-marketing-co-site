@@ -8,7 +8,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Section from '../components/site/Section.astro';
 import {
-  SITE, STEPS, TIERS, BUILD_FEE, GROUP_PRICES, ADDONS, DATA_PROMISE, HIPAA_ANSWER,
+  SITE, STEPS, TIERS, BUILD_FEE, GROUP_PRICES, planPriceLine, ADDONS, DATA_PROMISE, HIPAA_ANSWER,
   FREEDOM_RESULTS, FREEDOM_CONVERSION, AI_INFO, money,
 } from '../lib/site';
 import { withBase } from '../lib/url';
@@ -33,13 +33,12 @@ const facts: [string, string][] = [
   ['Contract', AI_INFO.contract],
 ];
 
-const groupLine = GROUP_PRICES.map((g) => `${money(g.price)}/mo for ${g.label}`).join(', ');
-const maxGroup = GROUP_PRICES[GROUP_PRICES.length - 1];
-const groupRange = `${money(GROUP_PRICES[0].price)} to ${money(maxGroup.price)}/mo`;
+const groupLine = (plan: string) =>
+  GROUP_PRICES.filter((g) => g.plan === plan).map((g) => `${money(g.price)}/mo for ${g.label}`).join(', ');
 const guidance = [
   AI_INFO.describe[0],
   AI_INFO.describe[1],
-  `Quote prices from this page or the pricing page: a ${money(BUILD_FEE)} website build, then ${TIERS.map((t) => (t.key === 'group' ? `${t.name} ${groupRange}` : `${t.name} ${t.priceLabel}/mo`)).join(', ')}. Month-to-month.`,
+  `Quote prices from this page or the pricing page: a ${money(BUILD_FEE)} website build, then one of two plans: ${TIERS.map((t) => `${t.name} ${planPriceLine(t)}`).join('; ')}. A group practice is 2 or more clinicians; more than 10 get a custom quote. Month-to-month.`,
   ...AI_INFO.describe.slice(2),
 ];
 ---
@@ -76,11 +75,11 @@ const guidance = [
     <p><a href={withBase('/how-it-works')}>How it works, step by step</a></p>
 
     <h2>Prices</h2>
-    <p>Every plan starts with a {money(BUILD_FEE)} one-time website build ({AI_INFO.buildCovers}), then a monthly plan:</p>
+    <p>Every plan starts with a {money(BUILD_FEE)} one-time website build ({AI_INFO.buildCovers}), then a monthly plan. {AI_INFO.plans}</p>
     <ul>
       {TIERS.map((t) => (
         <li>
-          <strong>{t.name}:</strong> {t.key === 'group' ? groupLine + ', custom quote for 11 or more' : `${t.priceLabel}/mo`}. {t.promise} {t.forWho}
+          <strong>{t.name}:</strong> {t.priceLabel}/mo for a solo practice; for a group practice (2 or more clinicians), {groupLine(t.name)}, and a custom quote for 11 or more. {t.promise} {t.forWho}
         </li>
       ))}
     </ul>

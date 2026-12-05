@@ -4,7 +4,7 @@
 // at build time and hands in by name.
 import type { AuditData } from './types.ts';
 import { buildReport, type Comparison, type CheckValue, type Finding, type StepKey } from './findings.ts';
-import { HELP, REFERRED_HOWTO, WATCH, dfyPrice, howTo, linkCards, templates, type Help, type HowTo } from './guide.ts';
+import { HELP, REFERRED_HOWTO, WATCH, dfyPrice, sgPrice, howTo, linkCards, templates, type Help, type HowTo } from './guide.ts';
 
 export type Icons = Record<string, string>;
 
@@ -58,7 +58,7 @@ function helpBlock(h: Help, group: boolean, pricingHref: string): string {
     <p class="text-sm font-semibold text-ink">How Therapy Marketing Co. helps</p>
     <div class="mt-4 grid gap-5 md:grid-cols-2">
       <div><p class="text-sm font-medium text-accent">With the platform (Self-Guided)</p><p class="mt-1.5 text-[15px] text-muted">${esc(h.self)}</p></div>
-      <div><p class="text-sm font-medium text-accent">We do it for you (Done for You)</p><p class="mt-1.5 text-[15px] text-muted">${esc(h.dfy)}${group && h.group ? ` <span class="text-ink">Group Practice adds:</span> ${esc(h.group)}` : ''}</p></div>
+      <div><p class="text-sm font-medium text-accent">We do it for you (Done for You)</p><p class="mt-1.5 text-[15px] text-muted">${esc(h.dfy)}${group && h.group ? ` <span class="text-ink">For groups, it adds:</span> ${esc(h.group)}` : ''}</p></div>
     </div>
     <a href="${esc(pricingHref)}" class="link-arrow mt-4 text-sm">See plans and pricing</a>
   </div>`;
@@ -164,7 +164,7 @@ export function renderAudit(d: AuditData, icons: Icons, opts: { contactHref: str
   const date = new Date(d.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   const hello = r.greetingName ? `${esc(r.greetingName)}, here's what we found.` : "Here's what we found.";
   const count = d.site?.counselorCount ?? null;
-  const group = count != null && count >= 3;
+  const group = count != null && count >= 2;
 
   const glance = r.glance
     .map(
@@ -240,15 +240,16 @@ export function renderAudit(d: AuditData, icons: Icons, opts: { contactHref: str
     .join('');
 
   const price = dfyPrice(count);
+  const sgp = sgPrice(count);
   const options = `<section id="options" class="wrap scroll-mt-28 py-12">
     <h2 class="h2">Your options</h2>
     <p class="lede mt-3 max-w-[58ch]">Everything in this audit is yours to use, however you choose to do it.</p>
     <div class="mt-8 grid gap-4 lg:grid-cols-3">
       <div class="card p-6"><p class="font-semibold text-ink">Do it yourself</p><p class="mt-1 text-sm font-medium text-accent">Free</p><p class="mt-3 text-[15px] text-muted">Start with the three changes at the top of this page, and work through each section's steps. Come back to this page anytime.</p></div>
-      <div class="card p-6"><p class="font-semibold text-ink">Self-Guided</p><p class="mt-1 text-sm font-medium text-accent">$149 a month, plus a one-time $1,500 website build</p><p class="mt-3 text-[15px] text-muted">We build your new site and give you the platform; you run the marketing with a plan, tools, and tracking. Any practice size.</p></div>
+      <div class="card p-6"><p class="font-semibold text-ink">${esc(sgp.label)}</p><p class="mt-1 text-sm font-medium text-accent">${esc(sgp.price)}, plus a one-time $1,500 website build</p><p class="mt-3 text-[15px] text-muted">We build your new site and give you the platform; you take each step with a plan, tools, and tracking.</p></div>
       <div class="card border-accent p-6"><p class="font-semibold text-ink">${esc(price.label)}</p><p class="mt-1 text-sm font-medium text-accent">${esc(price.price)}</p><p class="mt-3 text-[15px] text-muted">We run the system; you see the clients. Everything in Self-Guided, plus we do the work in every step above.</p></div>
     </div>
-    ${count != null ? `<p class="mt-4 text-sm text-muted">We counted about ${count} counselor${count === 1 ? '' : 's'} on your site, so we showed ${esc(price.label)} pricing. If that's off, <a href="${esc(opts.pricingHref)}" class="link-arrow">see all plans and pricing</a></p>` : ''}
+    ${count != null ? `<p class="mt-4 text-sm text-muted">We counted about ${count} counselor${count === 1 ? '' : 's'} on your site, so we showed ${count >= 2 ? 'group' : 'solo'} pricing. If that's off, <a href="${esc(opts.pricingHref)}" class="link-arrow">see all plans and pricing</a></p>` : ''}
     <ul class="mt-6 max-w-[70ch] space-y-2 text-[15px] text-muted">
       <li>Month-to-month. No contract.</li>
       <li>Your data is yours: download it anytime, and it always goes with you. If you leave, you keep your website and domain; our platform (dashboard, CRM, automations) stays with us.</li>
