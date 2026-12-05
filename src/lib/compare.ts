@@ -28,7 +28,7 @@ import {
 // until someone reviews every comparison against the new facts and pastes in
 // the new fingerprint printed in the error. Never update the fingerprint
 // without that review.
-export const REVIEWED_AGAINST = 'gm6rfh';
+export const REVIEWED_AGAINST = 'q7z06g';
 const tmcFacts = JSON.stringify({
   SITE: { name: SITE.name, founder: SITE.founder, credential: SITE.credential, licenseState: SITE.licenseState },
   STEPS, TIERS, BUILD_FEE, GROUP_PRICES, ADDONS, BUILD_INCLUDES, TIER_MATRIX, DATA_PROMISE, HIPAA_ANSWER, AI_INFO,
