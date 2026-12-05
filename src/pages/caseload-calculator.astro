@@ -9,7 +9,7 @@ import Section from '../components/site/Section.astro';
 import Faq from '../components/site/Faq.astro';
 import CtaBand from '../components/site/CtaBand.astro';
 import Ph from '../components/site/Ph.astro';
-import { SITE } from '../lib/site';
+import { SITE, TIERS, GROUP_PRICES, GROUP_MAX } from '../lib/site';
 import { withBase } from '../lib/url';
 import { rootUrl, webApplication } from '../lib/siteSchema';
 
@@ -25,12 +25,23 @@ const faqs = [
   { q: 'Does this include no-shows?', a: "No. It's a simple estimate. Your actual numbers will be a bit lower." },
 ];
 const inputs = [
-  { name: 'weekly', label: 'How many clients do you want to see each week?', help: 'Most full-time counselors see 16 to 30; 20 is typical.', value: 20, min: 1, max: 60, prefix: '' },
-  { name: 'current', label: 'How many active clients do you have right now?', help: "Everyone you're seeing, however often.", value: 18, min: 0, max: 200, prefix: '' },
+  { name: 'clinicians', label: 'How many clinicians are in your practice?', help: 'Including you. Enter 1 if you practice on your own.', value: 1, min: 1, max: 50, prefix: '' },
+  { name: 'weekly', label: 'How many clients do you want to see each week?', help: 'Most full-time counselors see 16 to 30; 20 is typical. For a group, add up everyone.', value: 20, min: 1, max: 1000, prefix: '' },
+  { name: 'current', label: 'How many active clients do you have right now?', help: "Everyone you're seeing, however often. For a group, the whole practice.", value: 18, min: 0, max: 2000, prefix: '' },
   { name: 'fee', label: 'Your average fee per session', help: '', value: 130, min: 0, max: 1000, prefix: '$' },
   { name: 'sessions', label: 'Average sessions per client', help: '20 is a common estimate for a course of treatment; use your own if you know it.', value: 20, min: 1, max: 200, prefix: '' },
 ];
 const siteUrl = rootUrl(Astro.site, Astro.url);
+// Plan prices for the results, from site.ts (pricing v2: solo or group).
+const [sg, dfy] = TIERS;
+const dfyGroup = GROUP_PRICES.filter((g) => g.plan === dfy.name);
+const priceData = JSON.stringify({
+  sgSolo: sg.price,
+  sgGroup: sg.groupPrice,
+  dfySolo: dfy.price,
+  dfyBands: dfyGroup.map((g) => ({ max: Number(g.label.match(/to (\d+)/)?.[1] ?? GROUP_MAX), price: g.price })),
+  groupMax: GROUP_MAX,
+});
 ---
 
 <SiteLayout
@@ -49,7 +60,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
   />
 
   <section class="wrap">
-    <div class="calc grid gap-6 lg:grid-cols-2">
+    <div class="calc grid gap-6 lg:grid-cols-2" data-prices={priceData}>
       <form class="card space-y-6 p-6 sm:p-8" onsubmit="return false">
         {inputs.map((i) => (
           <label class="block">
@@ -95,10 +106,11 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
           </div>
           <div class="flex flex-1 flex-col justify-center p-6" data-when="full" style="display: none">
             <p class="text-lg font-semibold text-ink">You're full. Nice work.</p>
-            <p class="mt-1 text-muted">Our Self-Guided plan helps keep it that way.</p>
+            <p class="mt-1 text-muted">Our Self-Guided plan helps keep it that way: <span class="font-medium text-ink" data-out="sgPrice">$149 a month</span>.</p>
           </div>
           <div class="flex flex-1 flex-col justify-center p-6">
-            <p class="text-muted">About <span class="font-mono font-medium text-ink" data-out="coverDFY">4</span> new clients a year would cover our Done for You plan.</p>
+            <p class="text-muted" data-when="priced">About <span class="font-mono font-medium text-ink" data-out="coverDFY">4</span> new clients a year would cover our Done for You plan <span data-out="dfyLabel">for a solo practice ($800 a month)</span>.</p>
+            <p class="text-muted" data-when="quote" style="display: none">For a practice your size, Done for You is a custom quote. <a href={withBase("/pricing") + "?size=group"} class="link-arrow">See group pricing</a></p>
             <p class="mt-2 text-xs text-muted">Estimates only, based on the numbers you entered. Your results will vary.</p>
           </div>
         </div>
@@ -132,7 +144,8 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
   <Section title="How the calculator works" narrow>
     <div class="space-y-4 text-[17px] text-muted">
       <p>
-        Your full caseload is the number of clients you want to see each week, times 2, because some clients come every other week
+        Your full caseload is the number of clients you want to see each week, times 2 (for a group, use the whole practice's
+        numbers), because some clients come every other week
         or monthly and some sessions get cancelled. Open spots are your full caseload minus your current clients.
       </p>
       <p>
@@ -160,10 +173,22 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
   // Same rule as the platform's CASELOAD_MULTIPLIER (src/lib/caseload.ts on
   // client sites). Round money to the nearest $10.
   const MULTIPLIER = 2;
-  const DONE_FOR_YOU_YEAR = 800 * 12;
+  type Prices = { sgSolo: number; sgGroup: number; dfySolo: number; dfyBands: { max: number; price: number }[]; groupMax: number };
+  const P: Prices = JSON.parse(document.querySelector<HTMLElement>('.calc')?.dataset.prices ?? '{}');
+  const whole = (n: number) => '$' + n.toLocaleString('en-US');
+  // Done for You monthly price and label for this practice size; null = custom quote.
+  function dfyFor(clinicians: number): { price: number; label: string } | null {
+    if (clinicians <= 1) return { price: P.dfySolo, label: `for a solo practice (${whole(P.dfySolo)} a month)` };
+    let low = 2;
+    for (const b of P.dfyBands) {
+      if (clinicians <= b.max) return { price: b.price, label: `for a group of ${low} to ${b.max} clinicians (${whole(b.price)} a month)` };
+      low = b.max + 1;
+    }
+    return null;
+  }
   const money = (n: number) => '$' + (Math.round(n / 10) * 10).toLocaleString('en-US');
   const root = document.querySelector<HTMLElement>('.calc');
-  let latest = { weekly: 20, current: 18, fee: 130, sessions: 20, full: 40, open: 22, clientValue: 2600, monthlyGap: 0 };
+  let latest = { clinicians: 1, weekly: 20, current: 18, fee: 130, sessions: 20, full: 40, open: 22, clientValue: 2600, monthlyGap: 0 };
 
   function num(name: string, min: number, max: number) {
     const el = root?.querySelector<HTMLInputElement>(`[name="${name}"]`);
@@ -174,16 +199,24 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
     document.querySelectorAll(`[data-out="${key}"]`).forEach((el) => (el.textContent = value));
   }
   function update() {
-    const weekly = num('weekly', 1, 60);
-    const current = num('current', 0, 200);
+    const clinicians = Math.round(num('clinicians', 1, 50));
+    const weekly = num('weekly', 1, 1000);
+    const current = num('current', 0, 2000);
     const fee = num('fee', 0, 1000);
     const sessions = num('sessions', 1, 200);
     const full = Math.round(weekly * MULTIPLIER);
     const open = Math.max(0, full - current);
     const clientValue = fee * sessions;
     const monthlyGap = open * fee * (4.33 / MULTIPLIER);
-    const coverDFY = clientValue > 0 ? Math.ceil(DONE_FOR_YOU_YEAR / clientValue) : 0;
-    latest = { weekly, current, fee, sessions, full, open, clientValue, monthlyGap };
+    const dfy = dfyFor(clinicians);
+    const coverDFY = dfy && clientValue > 0 ? Math.ceil((dfy.price * 12) / clientValue) : 0;
+    latest = { clinicians, weekly, current, fee, sessions, full, open, clientValue, monthlyGap };
+    if (dfy) set('dfyLabel', dfy.label);
+    set('sgPrice', clinicians <= 1 ? `${whole(P.sgSolo)} a month` : clinicians <= P.groupMax ? `${whole(P.sgGroup)} a month for a group` : 'a custom quote for a practice your size');
+    const pricedRow = document.querySelector<HTMLElement>('[data-when="priced"]');
+    const quoteRow = document.querySelector<HTMLElement>('[data-when="quote"]');
+    if (pricedRow) pricedRow.style.display = dfy ? '' : 'none';
+    if (quoteRow) quoteRow.style.display = dfy ? 'none' : '';
     set('full', String(full));
     set('open', String(open));
     set('clientValue', money(clientValue));
@@ -215,6 +248,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
     const l = latest;
     const message = [
       'Caseload Calculator results:',
+      `Clinicians: ${l.clinicians}`,
       `Clients per week wanted: ${l.weekly}`,
       `Current active clients: ${l.current}`,
       `Average fee: $${l.fee}`,
