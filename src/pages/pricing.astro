@@ -10,7 +10,7 @@ import Faq from '../components/site/Faq.astro';
 import CtaBand from '../components/site/CtaBand.astro';
 import TestimonialSlot from '../components/site/TestimonialSlot.astro';
 import Ph from '../components/site/Ph.astro';
-import { TIERS, ADDONS, BUILD_FEE, BUILD_INCLUDES, TIER_MATRIX, SITE, HIPAA_ANSWER, money, FREEDOM_CONVERSION } from '../lib/site';
+import { TIERS, ADDONS, BUILD_FEE, BUILD_INCLUDES, BUILD_SUMMARY, TIER_MATRIX, SITE, HIPAA_ANSWER, money, FREEDOM_CONVERSION } from '../lib/site';
 import { withBase } from '../lib/url';
 import { rootUrl, pricingService } from '../lib/siteSchema';
 
@@ -81,19 +81,21 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
             {t.recommended && <span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">Recommended</span>}
           </div>
           <p class="mt-2 text-[15px] text-muted">{t.forWho}</p>
+          <p class="mt-4 font-medium text-ink">{t.promise}</p>
           <p class="mt-6 font-mono text-4xl font-medium tracking-tight text-ink">
             {t.priceLabel}<span class="text-lg text-muted">/mo</span>
           </p>
           <p class="mt-1 text-sm text-muted">{t.priceNote ?? `+ ${money(BUILD_FEE)} website build`}</p>
           {t.priceNote && <p class="text-sm text-muted">+ {money(BUILD_FEE)} website build</p>}
           <a href={withBase(`${SITE.auditPath}?plan=${t.key}`)} class:list={['mt-6', t.recommended ? 'btn-primary' : 'btn-secondary']}>{t.cta}</a>
-          <div class="mt-7 border-t border-line pt-6">
+          <div class="mt-7 flex flex-1 flex-col border-t border-line pt-6">
             {t.lead && <p class="mb-3 text-sm font-medium text-ink">{t.lead}</p>}
             <ul class="space-y-2.5">
-              {t.features.map((f) => (
+              {t.highlights.map((f) => (
                 <li class="flex gap-2.5 text-[15px] text-muted"><Ph name="check" class="mt-1 size-4 text-accent" />{f}</li>
               ))}
             </ul>
+            <a href="#included" class="link-arrow mt-auto pt-5 text-[15px]">See everything included <Ph name="arrow-down" class="size-3.5" /></a>
           </div>
         </article>
       ))}
@@ -105,7 +107,6 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
     <ul class="mt-8 flex flex-col gap-3 border-y border-line py-5 text-[15px] text-muted md:flex-row md:gap-10">
       <li class="flex gap-2"><Ph name="certificate" class="mt-0.5 size-5 text-accent" />Built by a licensed counselor.</li>
       <li class="flex gap-2"><Ph name="chart-line-up" class="mt-0.5 size-5 text-accent" />Freedom Counseling Services: {FREEDOM_CONVERSION.rate} of inquiries became clients.</li>
-      <li class="flex gap-2"><Ph name="download-simple" class="mt-0.5 size-5 text-accent" />Month-to-month, and your data is yours.</li>
     </ul>
     <TestimonialSlot slot="pricing" class="mt-8 max-w-2xl" />
   </section>
@@ -135,16 +136,31 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
   </Section>
 
   <Section title={`What's in the ${money(BUILD_FEE)} website build (every plan)`}>
-    <Checks items={BUILD_INCLUDES} class="max-w-3xl" />
+    <Checks items={BUILD_SUMMARY} class="max-w-3xl" />
+    <details class="mt-6 max-w-3xl">
+      <summary class="cursor-pointer font-medium text-ink">The full build list</summary>
+      <Checks items={BUILD_INCLUDES} class="mt-4" />
+    </details>
   </Section>
 
-  <Section title="Everything each plan includes, by step">
+  <Section title="Everything each plan includes, by step" id="included">
     <DataTable
       caption="Plan comparison grouped by the five steps"
       head={['', 'Self-Guided ($149)', 'Done for You ($800)', 'Group Practice ($1,200+)']}
       highlight={2}
-      rows={TIER_MATRIX.map((r) => [r.step, ...r.cells])}
+      rows={TIER_MATRIX.map((r) => [r.step, ...r.brief])}
     />
+    <details class="mt-6">
+      <summary class="cursor-pointer font-medium text-ink">Every detail, step by step</summary>
+      <div class="mt-4">
+        <DataTable
+          caption="Full plan detail grouped by the five steps"
+          head={['', 'Self-Guided ($149)', 'Done for You ($800)', 'Group Practice ($1,200+)']}
+          highlight={2}
+          rows={TIER_MATRIX.map((r) => [r.step, ...r.cells])}
+        />
+      </div>
+    </details>
     <p class="mt-6 max-w-3xl border-l-2 border-accent pl-4 text-muted">
       <span class="font-medium text-ink">Want to publish more?</span> Your content plan lists the next topics to write, researched
       from real search data for your specialties and area. You or your team can publish as many extra articles as you like on top
@@ -186,6 +202,5 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
   <CtaBand
     title="Not sure which plan fits?"
     body="Your free audit ends with a recommendation for your practice, and why."
-    secondary={{ label: 'Prefer plain text? Read pricing.md', href: '/pricing.md' }}
   />
 </SiteLayout>

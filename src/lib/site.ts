@@ -233,6 +233,8 @@ export interface Tier {
   forWho: string;
   promise: string;
   lead?: string;
+  /** Three plain bullets for the pricing cards; the full list is `features`. */
+  highlights: string[];
   features: string[];
   cta: string;
   recommended?: boolean;
@@ -245,7 +247,12 @@ export const TIERS: Tier[] = [
     price: 149,
     priceLabel: '$149',
     forWho: "Solo counselors and group practices who'd rather run their own marketing.",
-    promise: 'The whole system, and you run it.',
+    promise: 'The whole system. We show you the next step, you take it.',
+    highlights: [
+      'Your new website, hosted and kept up to date.',
+      'Your dashboard: every inquiry, where it came from, and how full you are.',
+      'Always a clear next step, with guides and templates for each one.',
+    ],
     features: [
       'Your new website, hosted and maintained.',
       'The full platform: CRM, instant alerts, automatic replies, caseload meter.',
@@ -263,8 +270,13 @@ export const TIERS: Tier[] = [
     price: 800,
     priceLabel: '$800',
     forWho: 'Solo counselors with open spots who want it handled.',
-    promise: 'We run the system. You see the clients.',
+    promise: 'We take the steps. You see the inquiries.',
     lead: 'Everything in Self-Guided, plus:',
+    highlights: [
+      '2 articles a month, written for you.',
+      'Your Google profile and Psychology Today profile kept up for you.',
+      'A monthly call with Luke, a licensed counselor.',
+    ],
     features: [
       '2 articles a month written for you.',
       'Google Business Profile managed, including Trusted Without Asking, our ethical review program.',
@@ -284,8 +296,13 @@ export const TIERS: Tier[] = [
     priceLabel: '$1,200',
     priceNote: '$1,200/mo for 3 to 5 clinicians · $1,500/mo for 6 to 10 · custom quote for 11 or more',
     forWho: "Practices that need every clinician's caseload full.",
-    promise: "Every clinician's caseload, filled and tracked.",
+    promise: "Every clinician's open spots, worked on and tracked every month.",
     lead: 'Everything in Done for You, plus:',
+    highlights: [
+      '4 articles a month, and a page for each clinician.',
+      'How full each clinician is, side by side.',
+      'Inquiries sent to the right clinician.',
+    ],
     features: [
       '4 articles a month.',
       'A page for each clinician and specialty.',
@@ -328,6 +345,15 @@ export const ADDONS = [
   },
 ] as const;
 
+// Plain short version for the pricing page; BUILD_INCLUDES is the full list.
+export const BUILD_SUMMARY = [
+  'A website built for your specialties and your town.',
+  'Words written for the clients you most want to see.',
+  'Your Google profile set up and fixed.',
+  'Your domain registered in your name.',
+  'Everything moved over from your old site, with nothing lost on Google.',
+];
+
 export const BUILD_INCLUDES = [
   'A custom website built for your specialties and location, fast and mobile-first, with a profile page for each clinician. The build covers up to 10 clinicians; practices with 11 or more get a custom quote.',
   'Copy written for your ideal clients: their pain, your competence to help, and a clear path to reaching out, with a call to action always in view.',
@@ -339,9 +365,12 @@ export const BUILD_INCLUDES = [
   'Your platform set up for your practice: dashboard, CRM, caseload meter, automatic reply, review tracking, referral outreach kit and practice handout, and Google Ads tracking.',
 ];
 
-export const TIER_MATRIX: { step: string; cells: [string, string, string] }[] = [
+// `brief` is the one-line version shown on the pricing page; `cells` is the
+// full detail (pricing.md, compare pages, the expandable table).
+export const TIER_MATRIX: { step: string; brief: [string, string, string]; cells: [string, string, string] }[] = [
   {
     step: 'Get Found',
+    brief: ['Your website, a list of what to write next, and where you show up on Google for 10 searches.', 'We write 2 articles a month and keep your Google profile, listings and Psychology Today profile up. 30 searches checked.', 'We write 4 articles a month and build a page for each clinician. 60 searches checked.'],
     cells: [
       'Hosting, security, updates. Search ranking tracking for 10 target searches. A content roadmap telling you what to publish next. Google Business Profile checklist, plus Trusted Without Asking tools: a review and social media policy draft, a front-desk script, and a HIPAA-safe reply library. A Psychology Today profile guide and fill-in template.',
       'Everything in Self-Guided, plus 2 new articles a month written for you, Google Business Profile managed (posts, photos, Q&A, new reviews checked and replies drafted, and workshop QR kits), local SEO and citation upkeep, your Psychology Today profile rewritten and refreshed twice a year, rank tracking for up to 30 searches.',
@@ -350,6 +379,7 @@ export const TIER_MATRIX: { step: string; cells: [string, string, string] }[] = 
   },
   {
     step: 'Get Chosen',
+    brief: ['Website words written for the clients you want, with an easy way to reach you on every page.', 'Same, plus we improve the pages that bring the most inquiries.', 'Same, plus words for each clinician and specialty.'],
     cells: [
       'Your website copy, written for your ideal clients in the build, with a clear path to reaching out and a call to action always in view. Visit-to-inquiry tracking in your dashboard.',
       'Same, plus we refine pages each month based on which ones bring inquiries.',
@@ -358,6 +388,7 @@ export const TIER_MATRIX: { step: string; cells: [string, string, string] }[] = 
   },
   {
     step: 'Get Referred',
+    brief: ['A list of local referral partners to track, plus ready-to-send letters and a handout.', 'Same, plus coaching on your monthly call.', 'Coaching for you and your team.'],
     cells: [
       'Referral partner tracker plus outreach kit (personalized emails, notes, printable handout).',
       'Everything in Self-Guided, plus referral outreach coaching in your monthly call.',
@@ -366,6 +397,7 @@ export const TIER_MATRIX: { step: string; cells: [string, string, string] }[] = 
   },
   {
     step: 'Get Booked',
+    brief: ['An instant alert and automatic reply for every inquiry, and reminders until each one hears back.', 'Same, plus we check how fast you reply every month.', 'Same, plus inquiries sent to the right clinician and training for whoever answers the phone.'],
     cells: [
       'Instant inquiry alerts, CRM with follow-up reminders, automatic reply, response-time tracking.',
       'Same, plus we review your response times monthly.',
@@ -374,13 +406,14 @@ export const TIER_MATRIX: { step: string; cells: [string, string, string] }[] = 
   },
   {
     step: 'Watch It Work',
+    brief: ['Your dashboard: how full you are, where clients came from, and a monthly report.', 'Plus a monthly call with Luke to walk through it.', 'Plus how full each clinician is.'],
     cells: [
       'Your dashboard: a personal Today screen, the caseload meter, where clients came from, and a printable monthly report.',
       'Plus a monthly strategy call with Luke, a licensed counselor, walking through your monthly report.',
       'Plus a caseload meter for each clinician.',
     ],
   },
-  { step: 'Support', cells: ['Email.', 'Email and a monthly call.', 'Email, a monthly call, and team onboarding.'] },
+  { step: 'Support', brief: ['Email.', 'Email and a monthly call.', 'Email, a monthly call, and team onboarding.'], cells: ['Email.', 'Email and a monthly call.', 'Email, a monthly call, and team onboarding.'] },
 ];
 
 export const DATA_PROMISE =
@@ -415,7 +448,7 @@ export const AI_INFO = {
   // Keep in step with BUILD_INCLUDES (the build covers up to 10 clinicians).
   buildCovers: 'up to 10 clinician pages; 11 or more get a custom quote',
   about:
-    'helps counseling, therapy, and psychology practices fill their caseloads. The offer is called The Full Caseload System: five steps that take a practice from being found online to booked sessions, with a dashboard that shows where every new client came from. It works with solo clinicians and group practices anywhere in the US.',
+    'helps counseling, therapy, and psychology practices fill their caseloads. The offer is called The Full Caseload System: five steps that take a practice from being found online to booked sessions, with a dashboard that shows where every new client came from. Practices don\'t have to become marketers: the platform shows what\'s working and the next step to take, or on Done for You and Group Practice, Therapy Marketing Co. takes the steps. It works with solo clinicians and group practices anywhere in the US.',
   whoFor: [
     'Licensed counselors, therapists, marriage and family therapists, social workers, and psychologists in private practice',
     'Solo practices, including clinicians with open spots on their caseload',
