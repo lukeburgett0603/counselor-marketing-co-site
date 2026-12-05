@@ -18,7 +18,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
 
 <SiteLayout
   title="How to Market a Counseling Practice: Your Options Compared"
-  description="Therapist website platforms, DIY builders, therapist marketing agencies, Psychology Today, or the Full Caseload System. An objective comparison of each, with who each option is best for."
+  description="Therapist website platforms, do-it-yourself builders, therapist marketing agencies, Psychology Today, or the Full Caseload System. An objective comparison of each, with who each option is best for."
   path={path}
   crumbs={[{ name: 'Compare', path }]}
   schema={[itemList(siteUrl, COMPARISONS.map((c) => ({ name: c.title, path: `/compare/${c.slug}` })))]}
@@ -48,7 +48,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
   <Section title="Side by side">
     <DataTable
       caption="Options for marketing a counseling practice"
-      head={['', 'Best for', 'Price (checked)', 'Who does the work', 'Measures']}
+      head={['', 'Best for', 'Price (checked)', 'Who does the work', 'What it reports']}
       rows={[
         ...COMPARISONS.map((c) => [`<a href="${withBase(`/compare/${c.slug}`)}" class="hover:text-accent">${c.kind === 'other' ? c.name : c.name.replace(/'s website builder$/, ' website')}</a>`, c.hub.bestFor, c.hub.price, c.hub.who, c.hub.measures]),
         ['<span class="text-accent">Therapy Marketing Co.</span>', 'Practices with open spots that want the whole system', `${OUR_MONTHLY} + ${money(BUILD_FEE)} build`, 'You or us', 'New clients and caseload'],

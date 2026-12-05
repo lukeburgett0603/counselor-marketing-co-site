@@ -97,10 +97,10 @@ const US = {
   contract: '✓ Month-to-month',
   leaving: '✓ You keep your website files, your domain (registered in your name), and a full data export anytime',
   design: '✓ Designed for your practice, never a recolored template',
-  seo: '✓ Done for you on Done for You and Group; roadmap and tracking on Self-Guided',
+  seo: '✓ Done for you on Done for You and Group; a step-by-step plan and tracking on Self-Guided',
   gbp: '✓ Managed on Done for You and Group; checklist on Self-Guided',
   articles: '✓ 2 a month on Done for You, 4 on Group; a content plan on Self-Guided',
-  ai: '✓ Content written to be cited by AI search, plus an AI info page',
+  ai: '✓ Written so AI assistants can quote it, plus an AI info page',
   pt: '✓ Profile guide on Self-Guided; rewritten for you on Done for You',
   ads: `✓ ${adsAddon.priceLabel} add-on; your budget goes straight to Google from your own account`,
   social: '✗ Not offered',
@@ -135,20 +135,20 @@ const ROWS: { group: string; rows: [keyof typeof US, string][] }[] = [
     group: 'Get Found',
     rows: [
       ['design', 'Website design'],
-      ['seo', 'Local SEO'],
-      ['gbp', 'Google Business Profile'],
+      ['seo', 'Showing up on Google nearby (local SEO)'],
+      ['gbp', 'Your Google profile (Business Profile)'],
       ['articles', 'Articles written for you'],
-      ['ai', 'AI search (ChatGPT, Google AI)'],
+      ['ai', 'Showing up in ChatGPT and Google\'s AI answers'],
       ['pt', 'Psychology Today profile help'],
       ['ads', 'Google Ads'],
       ['social', 'Social media'],
-      ['ranking', 'Search ranking tracking'],
+      ['ranking', 'Checking where you show up on Google'],
     ],
   },
   {
     group: 'Get Chosen',
     rows: [
-      ['copy', 'Website copy'],
+      ['copy', 'The words on your website (copy)'],
       ['reviews', 'Google reviews'],
     ],
   },
@@ -182,10 +182,10 @@ function groups(them: Them): CompareGroup[] {
   return ROWS.map((g) => ({ group: g.group, rows: g.rows.map(([k, label]) => ({ label, them: them[k], us: US[k] })) }));
 }
 
-const SWITCH = 'We move your content, keep your domain, and set up redirects so the search rankings you have carry over.';
+const SWITCH = 'We move your content, keep your domain, and point your old page addresses to the new ones, so you keep your place on Google.';
 const DATA_FAQ = {
   q: 'What happens to my website and data if I leave Therapy Marketing Co.?',
-  a: "You keep your website files, your domain (registered in your name from day one), and a full export of your data: inquiries, notes, referral partners and review logs. Our platform (dashboard, CRM, automations) stays with us. There's no contract; plans are month-to-month.",
+  a: "You keep your website files, your domain (registered in your name from day one), and a full export of your data: inquiries, notes, referral partners and review logs. Our platform (the dashboard and its tools) stays with us. There's no contract; plans are month-to-month.",
 };
 
 // ---------------------------------------------------------------- the pages
@@ -210,13 +210,13 @@ export const COMPARISONS: Comparison[] = [
       "Brighter Vision is a therapist-only website company with ready-made designs, a library of pre-written content, and a reporting dashboard, from $99 a month. Therapy Marketing Co. builds a website designed for your practice and adds the rest of the path to a new client: referral partners, instant follow-up on every inquiry, an ethical review program, and a dashboard that counts new clients, not only visits. Brighter Vision costs less each month; we include more of the work, month-to-month.",
     pickThem: [
       'You want a professional therapist website quickly, at a low monthly price.',
-      "You're happy adapting pre-written content rather than having copy written for you.",
+      "You're happy adapting pre-written content rather than having your website written for you.",
       'You want HIPAA-compliant forms and email from your website company (Flourish plan).',
       'A one-year agreement is fine with you.',
     ],
     pickUs: [
       'You have open spots and want more than a website: referrals, follow-up, reviews and search, working together.',
-      'You want to see new clients and where they came from, not just traffic.',
+      'You want to see new clients and where they came from, not just website visits.',
       'You want month-to-month terms and a full export of your data anytime.',
       'You want it built by a licensed counselor who follows your ethics code.',
     ],
@@ -249,7 +249,7 @@ export const COMPARISONS: Comparison[] = [
     price: [
       {
         h: 'Price',
-        p: `Brighter Vision's monthly price is lower: $99 to $349 a month on its published plans, against ${OUR_MONTHLY} a month here, plus our ${money(BUILD_FEE)} build. The difference is what's included. Brighter Vision's plans center on the website and its tools; ours include the written copy, your Google Business Profile, a referral program and inquiry follow-up. Their pricing page and FAQ show different starting prices ($99 and $59); we've used the pricing page.`,
+        p: `Brighter Vision's monthly price is lower: $99 to $349 a month on its published plans, against ${OUR_MONTHLY} a month here, plus our ${money(BUILD_FEE)} build. The difference is what's included. Brighter Vision's plans center on the website and its tools; ours include your website's words written for you, your Google profile, a referral program and inquiry follow-up. Their pricing page and FAQ show different starting prices ($99 and $59); we've used the pricing page.`,
       },
       {
         h: 'Contract and support',
@@ -261,14 +261,14 @@ export const COMPARISONS: Comparison[] = [
       { h: 'Where we go further', p: "We treat the website as one of five steps. The others (referral partners, instant follow-up, ethical reviews, and counting new clients) are where a practice with open spots usually finds them." },
     ],
     faqs: [
-      { q: 'Is Therapy Marketing Co. a good Brighter Vision alternative?', a: "It is if you want more than a website: copy written for you, your Google profile managed, referral partners, and follow-up on every inquiry, measured in new clients. If you only need an affordable site you can adapt yourself, Brighter Vision may fit better." },
+      { q: 'Is Therapy Marketing Co. a good Brighter Vision alternative?', a: "It is if you want more than a website: your website's words written for you, your Google profile managed, referral partners, and follow-up on every inquiry, measured in new clients. If you only need an affordable site you can adapt yourself, Brighter Vision may fit better." },
       { q: 'Does Brighter Vision have a contract?', a: "Its terms of service set a one-year initial term unless your order says otherwise, renewing automatically, with no refunds on monthly plans (checked December 4, 2026). Our plans are month-to-month." },
       { q: 'Can I move my Brighter Vision site to Therapy Marketing Co.?', a: "Yes. Brighter Vision says your domain is yours and they'll transfer it free on request. We build your new site, move your content, and set up redirects so the rankings you have carry over." },
-      { q: 'Does Brighter Vision write my website copy?', a: "It offers a library of pre-written content you can adapt. We write your copy for you during the build, for the clients you most want to see." },
+      { q: 'Does Brighter Vision write my website for me?', a: "It offers a library of pre-written content you can adapt. We write your website's words for you during the build, for the clients you most want to see." },
       DATA_FAQ,
     ],
     switching: SWITCH,
-    hub: { bestFor: 'A ready-made therapist site at a low monthly price', price: '$99 to $349/mo', who: 'You, with their tools', measures: 'Traffic and rankings' },
+    hub: { bestFor: 'A ready-made therapist site at a low monthly price', price: '$99 to $349/mo', who: 'You, with their tools', measures: 'Website visits and rankings' },
   },
 
   // ------------------------------------------------ TherapySites
@@ -287,7 +287,7 @@ export const COMPARISONS: Comparison[] = [
     checked: 'December 4, 2026',
     sources: ['therapysites.com/pricing', 'therapysites.com/faqs'],
     lead:
-      'TherapySites is a long-established therapist website company with unlimited live support and online scheduling, from $69 a month, with SEO, AI search, reviews, social media and ads added through higher plans and add-ons. Therapy Marketing Co. includes the whole client-getting system on every plan and measures it in new clients. TherapySites fits a practice that wants a supported site and prefers to add marketing piece by piece.',
+      'TherapySites is a long-established therapist website company with unlimited live support and online scheduling, from $69 a month, with search rankings (SEO), AI search, reviews, social media and ads added through higher plans and add-ons. Therapy Marketing Co. includes the whole client-getting system on every plan and measures it in new clients. TherapySites fits a practice that wants a supported site and prefers to add marketing piece by piece.',
     pickThem: [
       'You want a low entry price and unlimited live support.',
       'You want online scheduling built into your website.',
@@ -298,23 +298,23 @@ export const COMPARISONS: Comparison[] = [
       'You want the whole system from day one: search, Google profile, referrals, and follow-up.',
       'You want to see new clients and their source, not only visits.',
       'You want a review program built around your ethics code that never asks clients.',
-      'You want your copy written for the clients you most want to see.',
+      'You want your website written for the clients you most want to see.',
     ],
     groups: groups({
-      setup: '$199 design and onboarding (a $0 setup promotion was running when we checked)',
+      setup: '$199 design and setup (a $0 setup promotion was running when we checked)',
       monthly: 'Core $69 up to Elite Plus $336, plus add-ons',
       contract: '✓ Month-to-month (some promotions require a few months)',
       leaving: "You keep content you added; a domain they bought transfers for a small fee; their provided content stays with them",
-      design: '✓ A theme from their gallery, tailored by an onboarding specialist',
+      design: '✓ A theme from their gallery, tailored by a setup specialist',
       seo: 'SEO 1.0 on Advantage ($99/mo); SEO 2.0 on Premium ($158/mo)',
       gbp: 'Directory profiles through reputation management, from $40/mo',
       articles: 'Custom articles from $99',
-      ai: 'AI search optimization on Premium Plus ($207/mo), with SEO',
+      ai: 'Help showing up in AI answers on Premium Plus ($207/mo), with SEO',
       pt: 'Directory profiles through reputation management',
       ads: 'Google Ads from $600/mo; Facebook Ads from $158/mo',
       social: '✓ Social media from $59/mo, or on Elite plans',
       ranking: 'Not listed',
-      copy: 'Help with content through their design and SEO services',
+      copy: 'Help with writing through their design and SEO services',
       reviews: 'Reputation management that generates client reviews, from $40/mo',
       referral: '✗ Not listed',
       alerts: 'Not listed',
@@ -367,7 +367,7 @@ export const COMPARISONS: Comparison[] = [
     checked: 'December 4, 2026',
     sources: ['simplepractice.com/pricing', 'simplepractice.com/features/professional-website'],
     lead:
-      "SimplePractice is an EHR, and its website builder comes free with every plan: a simple, HIPAA-compliant site you set up yourself, pre-filled from your account, with appointment requests built in. It is a website, not a marketing service. Therapy Marketing Co. builds a site designed to rank and convert, then runs the work around it. You don't have to choose: keep SimplePractice for your clinical records and scheduling, and use us for getting found and getting new clients.",
+      "SimplePractice is an EHR, and its website builder comes free with every plan: a simple, HIPAA-compliant site you set up yourself, pre-filled from your account, with appointment requests built in. It is a website, not a marketing service. Therapy Marketing Co. builds a site designed to show up on Google and get people to reach out, then runs the work around it. You don't have to choose: keep SimplePractice for your clinical records and scheduling, and use us for getting found and getting new clients.",
     pickThem: [
       'You already use SimplePractice and want a simple site at no extra cost.',
       'You want appointment requests and your client portal in one system.',
@@ -376,7 +376,7 @@ export const COMPARISONS: Comparison[] = [
     ],
     pickUs: [
       'You have open spots and want to show up in local Google search and Maps.',
-      'You want copy written for the clients you most want to see, and articles written for you.',
+      'You want your website written for the clients you most want to see, and articles written for you.',
       'You want referral partners, reviews, and follow-up handled as one system.',
       "You want to keep SimplePractice for records and scheduling. We don't replace it.",
     ],
@@ -386,7 +386,7 @@ export const COMPARISONS: Comparison[] = [
       contract: 'Billed monthly',
       leaving: 'Not listed',
       design: 'A builder you set up yourself: sections, colors and photos',
-      seo: 'Built to be search-friendly; ongoing SEO is yours to do',
+      seo: 'Built to be search-friendly; the ongoing work to rank on Google is yours',
       gbp: '✗ Not listed',
       articles: '✗ Not listed',
       ai: 'Not listed',
@@ -423,7 +423,7 @@ export const COMPARISONS: Comparison[] = [
     faqs: [
       { q: 'Can I keep using SimplePractice if I work with Therapy Marketing Co.?', a: "Yes. Most practices keep their EHR. Your clinical records and scheduling stay in SimplePractice; our platform handles inquiries only (the contact details and short note someone sends when they reach out)." },
       { q: 'Is the SimplePractice website builder free?', a: 'Their website builder page says it is included at no added cost on all plans, with no setup fees (checked December 4, 2026). Plans are $49, $79 and $99 a month.' },
-      { q: 'Is a SimplePractice website good for SEO?', a: "It's built to be search-friendly, but it's a builder: the content, local SEO, Google Business Profile and links that decide rankings are up to you. That work is what our Done for You plan includes." },
+      { q: 'Is a SimplePractice website good for SEO?', a: "It's built to be search-friendly, but it's a builder: the content, local search work, Google profile and links that decide rankings are up to you. That work is what our Done for You plan includes." },
       { q: 'Why pay for a website when SimplePractice includes one?', a: "If your caseload is full, you may not need to. If you have open spots, the website is only one of five steps. The others (getting found, referral partners, follow-up and reviews) are where new clients come from." },
       DATA_FAQ,
     ],
@@ -441,7 +441,7 @@ export const COMPARISONS: Comparison[] = [
     title: 'Therapy Marketing Co. vs WebsiteTherapy',
     metaTitle: 'WebsiteTherapy Alternative | Therapy Marketing Co. vs WebsiteTherapy',
     description:
-      'WebsiteTherapy is an affordable, AI-managed website for therapists. Therapy Marketing Co. is a client-getting system with a CRM, caseload tracking and referrals. An objective comparison.',
+      'WebsiteTherapy is an affordable, AI-managed website for therapists. Therapy Marketing Co. is a client-getting system with inquiry tracking, a caseload meter and referrals. An objective comparison.',
     published: '2026-09-28',
     modified: '2026-12-04',
     checked: 'December 4, 2026',
@@ -456,8 +456,8 @@ export const COMPARISONS: Comparison[] = [
     ],
     pickUs: [
       'You have open spots and want referral partners and follow-up, not only a website.',
-      'You want to see new clients and caseload, not only inquiries and traffic.',
-      'You want copy written by people, built by a licensed counselor.',
+      'You want to see new clients and caseload, not only inquiries and website visits.',
+      'You want your website written by people, and a system built by a licensed counselor.',
       'You want a person, not a chat agent, to be the first voice an inquiry hears.',
     ],
     groups: groups({
@@ -480,7 +480,7 @@ export const COMPARISONS: Comparison[] = [
       alerts: '24/7 chat agent on your site',
       crm: 'Not listed',
       booking: '✓ Booking integrations',
-      reports: 'Weekly summary of leads and traffic; new clients not listed',
+      reports: 'Weekly summary of inquiries and website visits; new clients not listed',
       caseload: '✗ Not listed',
       support: 'AI assistant; a human team on Concierge',
       counselor: 'Founder is a developer; no clinical license stated',
@@ -489,7 +489,7 @@ export const COMPARISONS: Comparison[] = [
     price: [
       {
         h: 'Price',
-        p: `WebsiteTherapy costs much less: $99 or $199 a month with no setup fee, or $999 a year. Our Self-Guided plan is ${tier('self-guided').priceLabel} a month plus a ${money(BUILD_FEE)} build, and Done for You is ${tier('done-for-you').priceLabel}. What the difference buys is people doing the work (copy, Google profile, referral coaching, a monthly call) and a platform that tracks every inquiry to a booked client.`,
+        p: `WebsiteTherapy costs much less: $99 or $199 a month with no setup fee, or $999 a year. Our Self-Guided plan is ${tier('self-guided').priceLabel} a month plus a ${money(BUILD_FEE)} build, and Done for You is ${tier('done-for-you').priceLabel}. What the difference buys is people doing the work (writing your website, your Google profile, referral coaching, a monthly call) and a platform that tracks every inquiry to a booked client.`,
       },
       {
         h: 'Support',
@@ -501,14 +501,14 @@ export const COMPARISONS: Comparison[] = [
       { h: 'Where we go further', p: "It's built around filling open spots, not only around the website: referral relationships, fast follow-up by a person, an ethical review program, and a dashboard that shows which clients came from where." },
     ],
     faqs: [
-      { q: 'Is Therapy Marketing Co. a good WebsiteTherapy alternative?', a: 'It is if you want referral partners, inquiry follow-up and client-level reporting along with your website, and you want people writing your copy. If you mainly want an affordable, AI-maintained site, WebsiteTherapy is a strong choice.' },
+      { q: 'Is Therapy Marketing Co. a good WebsiteTherapy alternative?', a: 'It is if you want referral partners, inquiry follow-up and client-level reporting along with your website, and you want people writing your website. If you mainly want an affordable, AI-maintained site, WebsiteTherapy is a strong choice.' },
       { q: 'Is WebsiteTherapy HIPAA compliant?', a: 'Their site says compliance is in progress, not complete (checked December 4, 2026). Ours keeps clinical records in your EHR; the platform handles inquiries only.' },
       { q: 'Does WebsiteTherapy have a contract?', a: 'No. Neither do we. Both are month-to-month, and both let you take your site and data with you.' },
       { q: 'Does Therapy Marketing Co. use AI?', a: "We use it as a tool, and every page and article is reviewed by a person before it goes live. We don't put a chatbot between your practice and someone reaching out for help." },
       DATA_FAQ,
     ],
     switching: SWITCH,
-    hub: { bestFor: 'An affordable, AI-maintained website', price: '$99 to $199/mo', who: 'Their AI and team', measures: 'Leads and traffic' },
+    hub: { bestFor: 'An affordable, AI-maintained website', price: '$99 to $199/mo', who: 'Their AI and team', measures: 'Inquiries and website visits' },
   },
 
   // ------------------------------------------------ Squarespace
@@ -532,7 +532,7 @@ export const COMPARISONS: Comparison[] = [
       'You enjoy building and writing your own site.',
       'You want the lowest cost and full design control.',
       'Your caseload is mostly full, so marketing is not urgent.',
-      'You have time each month to learn and do SEO yourself.',
+      'You have time each month to learn how to rank on Google and do it yourself.',
     ],
     pickUs: [
       "You'd rather spend those hours with clients.",
@@ -546,10 +546,10 @@ export const COMPARISONS: Comparison[] = [
       contract: '✓ Monthly or yearly',
       leaving: 'Form submissions export to CSV; a full site export is not listed',
       design: '✓ Templates you customize, with strong design',
-      seo: 'Built-in SEO tools; the work is yours',
+      seo: 'Built-in tools for Google (SEO); the work is yours',
       gbp: '✗ Yours to do',
       articles: '✗ Yours to write',
-      ai: 'AI writing credits; optimizing for AI search is yours',
+      ai: 'AI writing credits; showing up in AI answers is yours',
       pt: '✗ Not offered',
       ads: '✗ Yours to run',
       social: 'Yours to do',
@@ -560,7 +560,7 @@ export const COMPARISONS: Comparison[] = [
       alerts: 'Form submission emails',
       crm: 'Lead capture tools on Core and up',
       booking: 'Acuity Scheduling, sold separately',
-      reports: 'Site analytics (visits)',
+      reports: 'Website visit counts',
       caseload: '✗ Not offered',
       support: 'Squarespace customer support',
       counselor: '✗ No',
@@ -569,7 +569,7 @@ export const COMPARISONS: Comparison[] = [
     price: [
       {
         h: 'Price',
-        p: `Squarespace is far cheaper in dollars: about $228 to $1,188 a year billed yearly. Our first year is ${firstYear('self-guided')} on Self-Guided (${money(BUILD_FEE)} build plus ${tier('self-guided').priceLabel} a month). The real cost of a DIY site is your time: writing, SEO, your Google profile and referral outreach take hours every month.`,
+        p: `Squarespace is far cheaper in dollars: about $228 to $1,188 a year billed yearly. Our first year is ${firstYear('self-guided')} on Self-Guided (${money(BUILD_FEE)} build plus ${tier('self-guided').priceLabel} a month). The real cost of a do-it-yourself site is your time: writing, working on Google rankings, your Google profile and referral outreach take hours every month.`,
       },
       {
         h: 'HIPAA and forms',
@@ -603,12 +603,12 @@ export const COMPARISONS: Comparison[] = [
     checked: 'December 4, 2026',
     sources: ['wix.com/plans (US prices)', "Wix's security page"],
     lead:
-      "Wix is the cheapest way to build a website yourself: a free plan, paid plans from $17 a month billed yearly, an AI site builder, and online booking. Like any DIY builder, the marketing is yours to do. Therapy Marketing Co. builds the site and runs the work that brings clients (local search, your Google profile, referral partners, follow-up) and counts the new clients it brings.",
+      "Wix is the cheapest way to build a website yourself: a free plan, paid plans from $17 a month billed yearly, an AI site builder, and online booking. Like any do-it-yourself builder, the marketing is yours to do. Therapy Marketing Co. builds the site and runs the work that brings clients (local search, your Google profile, referral partners, follow-up) and counts the new clients it brings.",
     pickThem: [
       'You want to start free, or for a few dollars a month.',
       'You want online booking built in (Wix Bookings).',
       'You like building with drag-and-drop or an AI builder.',
-      'You have time to do your own SEO and outreach.',
+      'You have time to work on your own Google rankings and outreach.',
     ],
     pickUs: [
       "You'd rather have the site and the marketing done for you.",
@@ -622,10 +622,10 @@ export const COMPARISONS: Comparison[] = [
       contract: 'Monthly or yearly; 14-day money-back guarantee',
       leaving: 'A site export is not listed',
       design: '✓ Templates, drag-and-drop, or an AI builder',
-      seo: 'Built-in SEO tools; the work is yours',
+      seo: 'Built-in tools for Google (SEO); the work is yours',
       gbp: '✗ Yours to do',
       articles: '✗ Yours to write',
-      ai: 'AI creation tools; optimizing for AI search is yours',
+      ai: 'AI creation tools; showing up in AI answers is yours',
       pt: '✗ Not offered',
       ads: '✗ Yours to run',
       social: 'Yours to do',
@@ -636,7 +636,7 @@ export const COMPARISONS: Comparison[] = [
       alerts: 'Form submission emails',
       crm: 'Contact list and email marketing tools',
       booking: '✓ Wix Bookings on Core and up',
-      reports: 'Site analytics (visits)',
+      reports: 'Website visit counts',
       caseload: '✗ Not offered',
       support: '✓ 24/7 customer care',
       counselor: '✗ No',
@@ -645,7 +645,7 @@ export const COMPARISONS: Comparison[] = [
     price: [
       {
         h: 'Price',
-        p: `Wix costs much less in dollars: free, or $17 to $159 a month billed yearly and paid up front. Our first year is ${firstYear('self-guided')} on Self-Guided. The cost of a DIY site is the hours it takes each month to write, rank, and follow up.`,
+        p: `Wix costs much less in dollars: free, or $17 to $159 a month billed yearly and paid up front. Our first year is ${firstYear('self-guided')} on Self-Guided. The cost of a do-it-yourself site is the hours it takes each month to write, rank, and follow up.`,
       },
       { h: 'Support', p: 'Wix offers 24/7 customer care for the platform. We support by email, with a monthly call with Luke on Done for You and Group, about your marketing rather than the software.' },
     ],
@@ -679,16 +679,16 @@ export const COMPARISONS: Comparison[] = [
       'privatepracticeelevation.com/about',
     ],
     lead:
-      "Private Practice Elevation is a long-running agency for therapists, building fully custom WordPress sites (from $6,499) and running monthly SEO and AI search programs ($797 to $1,497 a month, 6-month minimum). It publishes its prices, which is rare. Therapy Marketing Co. costs less to start, is month-to-month, and adds what sits outside SEO: referral partners, instant follow-up on every inquiry, an ethical review program, and a dashboard that counts new clients.",
+      "Private Practice Elevation is a long-running agency for therapists, building fully custom WordPress sites (from $6,499) and running monthly search ranking (SEO) and AI search programs ($797 to $1,497 a month, 6-month minimum). It publishes its prices, which is rare. Therapy Marketing Co. costs less to start, is month-to-month, and adds what sits outside search rankings: referral partners, instant follow-up on every inquiry, an ethical review program, and a dashboard that counts new clients.",
     pickThem: [
       'You want a premium, fully custom WordPress site.',
-      'You want a deep SEO and AI search program, with link building on larger plans.',
-      'You want human-written copy priced by page count.',
+      'You want a deep search ranking (SEO) and AI search program, with link building on larger plans.',
+      'You want a professional writer for your website, priced by page count.',
       'A 6-month SEO commitment is fine with you.',
     ],
     pickUs: [
       'You want month-to-month terms from day one.',
-      'You want referral partners, inquiry follow-up and reviews included, not only SEO.',
+      'You want referral partners, inquiry follow-up and reviews included, not only search rankings.',
       'You want to see every inquiry and new client in one dashboard.',
       'You want it run by a licensed counselor who follows your ethics code.',
     ],
@@ -698,15 +698,15 @@ export const COMPARISONS: Comparison[] = [
       contract: '✗ Monthly SEO has a 6-month minimum; care plans cancel anytime',
       leaving: '✓ You own your text, images and domain',
       design: '✓ 100% custom WordPress design',
-      seo: '✓ In-depth: technical, on-page, local, links, schema',
+      seo: '✓ In-depth: technical fixes, page wording, local search, links, and structured data',
       gbp: '✓ Optimization, and weekly posts on the Solo plan',
       articles: '✓ 1 a month on Solo; more on group plans',
-      ai: '✓ AI Overview and AI search optimization',
+      ai: '✓ Work on showing up in Google\'s AI Overviews and AI assistants',
       pt: 'Not listed',
       ads: 'Quoted on request',
       social: '✗ Not offered',
       ranking: '✓ In their reports',
-      copy: '✓ A human copywriter: $1,999 (5 pages) to $4,999 (15 pages)',
+      copy: '✓ A professional writer: $1,999 (5 pages) to $4,999 (15 pages)',
       reviews: 'Not listed',
       referral: '✗ Not listed',
       alerts: 'Not listed',
@@ -721,7 +721,7 @@ export const COMPARISONS: Comparison[] = [
     price: [
       {
         h: 'Price',
-        p: `Private Practice Elevation's first year for a solo practice with SEO is about ${money(6499 + 797 * 12)}: a $6,499 site plus 12 months of Solo SEO at $797, before copywriting ($1,999 and up) or a care plan. Our Done for You first year is ${firstYear('done-for-you')}, with the copy, Google profile, referral program and platform included.`,
+        p: `Private Practice Elevation's first year for a solo practice with SEO is about ${money(6499 + 797 * 12)}: a $6,499 site plus 12 months of Solo SEO at $797, before website writing ($1,999 and up) or a care plan. Our Done for You first year is ${firstYear('done-for-you')}, with the website writing, Google profile, referral program and platform included.`,
       },
       {
         h: 'Contract and support',
@@ -729,18 +729,18 @@ export const COMPARISONS: Comparison[] = [
       },
     ],
     sections: [
-      { h: 'Where Private Practice Elevation is strong', p: 'Published prices, a long track record (since 2012), fully custom design, depth in SEO and AI search, human copywriters, and an honest no-guarantee stance on rankings.' },
+      { h: 'Where Private Practice Elevation is strong', p: 'Published prices, a long track record (since 2012), fully custom design, depth in search rankings and AI search, professional writers, and an honest no-guarantee stance on rankings.' },
       { h: 'Where we go further', p: 'Referral partners, instant follow-up on every inquiry, an ethical review program, and a dashboard that counts new clients by source. And no minimum term.' },
     ],
     faqs: [
-      { q: 'Is Therapy Marketing Co. a good Private Practice Elevation alternative?', a: "It is if you want a lower starting cost, month-to-month terms, and the steps outside SEO (referrals, follow-up, reviews) included. If you want a premium custom WordPress site and a deep SEO program, Private Practice Elevation is a strong choice." },
-      { q: 'How much does Private Practice Elevation cost?', a: 'Their site lists custom websites from $6,499, copywriting from $1,999, monthly SEO at $797, $1,097 or $1,497, and WordPress care plans from $127 a month (checked December 4, 2026).' },
+      { q: 'Is Therapy Marketing Co. a good Private Practice Elevation alternative?', a: "It is if you want a lower starting cost, month-to-month terms, and the steps beyond search rankings (referrals, follow-up, reviews) included. If you want a premium custom WordPress site and a deep SEO program, Private Practice Elevation is a strong choice." },
+      { q: 'How much does Private Practice Elevation cost?', a: 'Their site lists custom websites from $6,499, website writing from $1,999, monthly SEO at $797, $1,097 or $1,497, and WordPress care plans from $127 a month (checked December 4, 2026).' },
       { q: 'Does Private Practice Elevation require a contract?', a: 'Their monthly SEO plans require a 6-month minimum commitment; their care plans have no long-term commitment. Our plans are month-to-month.' },
-      { q: 'Do both of you work on AI search?', a: 'Yes. Both write content meant to be cited by AI assistants. Every site we build also gets an AI info page so assistants describe your practice accurately.' },
+      { q: 'Do both of you work on AI search?', a: 'Yes. Both write content meant to be quoted by AI assistants like ChatGPT. Every site we build also gets an AI info page so assistants describe your practice accurately.' },
       DATA_FAQ,
     ],
     switching: SWITCH,
-    hub: { bestFor: 'A premium custom WordPress site and deep SEO', price: '$6,499+ site; $797 to $1,497/mo SEO', who: 'Them', measures: 'Traffic and rankings' },
+    hub: { bestFor: 'A premium custom WordPress site and deep SEO', price: '$6,499+ site; $797 to $1,497/mo for SEO', who: 'Them', measures: 'Website visits and rankings' },
   },
 
   // ------------------------------------------------ Thrive
@@ -764,7 +764,7 @@ export const COMPARISONS: Comparison[] = [
       'thriveagency.com/about',
     ],
     lead:
-      "Thrive is a large digital agency (founded 2005, 160+ people) that serves many industries, therapists among them, with SEO from $500 a month, month to month, plus web design, ads, social media and content. Therapy Marketing Co. serves only counseling practices, is run by a licensed counselor, and includes what a general agency rarely does: referral partners, an ethics-based review program, inquiry follow-up, and reports in new clients.",
+      "Thrive is a large digital agency (founded 2005, 160+ people) that serves many industries, therapists among them, with search ranking work (SEO) from $500 a month, month to month, plus web design, ads, social media and content. Therapy Marketing Co. serves only counseling practices, is run by a licensed counselor, and includes what a general agency rarely does: referral partners, an ethics-based review program, inquiry follow-up, and reports in new clients.",
     pickThem: [
       'You want one large agency for SEO, paid ads and social media.',
       'You want a dedicated SEO specialist and a big team behind them.',
@@ -784,11 +784,11 @@ export const COMPARISONS: Comparison[] = [
       leaving: 'Not stated',
       design: '✓ Offered (price not published)',
       seo: '✓ Keyword research, on-page, technical, local, link building',
-      gbp: '✓ Optimized as part of local SEO',
+      gbp: '✓ Improved as part of their local search work',
       articles: '✓ Blog posts',
       ai: 'Not listed',
       pt: 'Not listed',
-      ads: '✓ PPC management (ad budget extra)',
+      ads: '✓ Google Ads management (ad budget extra)',
       social: '✓ Social media management',
       ranking: '✓ Monthly reports and video summaries',
       copy: 'Not stated for therapists',
@@ -814,7 +814,7 @@ export const COMPARISONS: Comparison[] = [
       },
     ],
     sections: [
-      { h: 'Where Thrive is strong', p: 'A large, experienced team (since 2005), month-to-month SEO, a published starting price, a wide service menu, and a therapy case study with real numbers (Tandem Psychology: +500% organic traffic and +116% form submissions, per Thrive).' },
+      { h: 'Where Thrive is strong', p: 'A large, experienced team (since 2005), month-to-month SEO, a published starting price, a wide service menu, and a therapy case study with real numbers (Tandem Psychology: +500% visits from Google search and +116% form submissions, per Thrive).' },
       { h: 'Where we go further', p: "Counseling-specific ethics (reviews, testimonials, referral gifts), referral partner outreach, inquiry follow-up, and a dashboard that counts new clients rather than visits." },
     ],
     faqs: [
@@ -825,7 +825,7 @@ export const COMPARISONS: Comparison[] = [
       DATA_FAQ,
     ],
     switching: SWITCH,
-    hub: { bestFor: 'A large full-service agency, including social and ads', price: 'SEO from $500/mo; rest quoted', who: 'Them', measures: 'Traffic and form submissions' },
+    hub: { bestFor: 'A large full-service agency, including social and ads', price: 'SEO from $500/mo; rest quoted', who: 'Them', measures: 'Website visits and form submissions' },
   },
 
   // ------------------------------------------------ Walker Strategy Co.
@@ -838,32 +838,32 @@ export const COMPARISONS: Comparison[] = [
     title: 'Therapy Marketing Co. vs Walker Strategy Co.',
     metaTitle: 'Walker Strategy Co. Alternative | Therapy Marketing Co. Compared',
     description:
-      'Walker Strategy Co. offers therapist website copy, Squarespace templates and courses. An objective comparison with an ongoing system built to bring new clients: price, features and fit.',
+      'Walker Strategy Co. offers therapist website writing, Squarespace templates and courses. An objective comparison with an ongoing system built to bring new clients: price, features and fit.',
     published: '2026-12-04',
     modified: '2026-12-04',
     checked: 'December 4, 2026',
     sources: ['walkerstrategyco.com/services', 'walkerstrategyco.com/template-shop', 'walkerstrategyco.com/add-ons', 'walkerstrategyco.com/about', 'walkerstrategyco.com/terms'],
     lead:
-      'Walker Strategy Co. is a copy and design studio for therapists, with done-for-you website copy ($4,500), custom Squarespace design (from $4,500), templates (from $397) and low-cost courses. It is project-based: you own the site and run the marketing after launch. Therapy Marketing Co. builds your site and then works the marketing every month (search, Google profile, referrals, follow-up) and counts the new clients it brings.',
+      'Walker Strategy Co. is a writing and design studio for therapists, with done-for-you website writing ($4,500), custom Squarespace design (from $4,500), templates (from $397) and low-cost courses. It is project-based: you own the site and run the marketing after launch. Therapy Marketing Co. builds your site and then works the marketing every month (search, Google profile, referrals, follow-up) and counts the new clients it brings.',
     pickThem: [
       'You want a strong Squarespace template you can launch yourself, for a few hundred dollars.',
-      'You want website copy as a one-time project, with no monthly fee.',
+      'You want your website written as a one-time project, with no monthly fee.',
       'You want low-cost courses on niching, Psychology Today and branding.',
       'You plan to run your own marketing after launch.',
     ],
     pickUs: [
       'You want the marketing worked every month, not only a launch.',
-      'You want local SEO, your Google profile and referral partners included.',
+      'You want showing up on Google nearby, your Google profile and referral partners included.',
       'You want every inquiry tracked and followed up, and new clients counted.',
       'You want it run by a licensed counselor who follows your ethics code.',
     ],
     groups: groups({
-      setup: 'Copy $4,500; design from $4,500; both from $8,500; templates from $397',
+      setup: 'Writing $4,500; design from $4,500; both from $8,500; templates from $397',
       monthly: '✓ None from Walker; you pay Squarespace directly',
       contract: '✓ One-time projects',
       leaving: '✓ Templates live in your own Squarespace account',
       design: '✓ Custom or semi-custom Squarespace design, or a template',
-      seo: 'SEO-minded copy and setup; an SEO setup course',
+      seo: 'Writing and setup with Google in mind; a course on setting up for search',
       gbp: 'Not listed',
       articles: 'Not listed (a blog page add-on is $79)',
       ai: 'Not listed',
@@ -886,7 +886,7 @@ export const COMPARISONS: Comparison[] = [
     price: [
       {
         h: 'Price',
-        p: `Walker Strategy Co. is one-time: about $4,500 for copy, $8,500 and up for copy plus custom design, or $397 for a template, plus your own Squarespace plan. There is no monthly fee from them. Our ${money(BUILD_FEE)} build includes the site and its copy, and the monthly plan (${OUR_MONTHLY}) pays for the ongoing marketing and the platform.`,
+        p: `Walker Strategy Co. is one-time: about $4,500 for website writing, $8,500 and up for writing plus custom design, or $397 for a template, plus your own Squarespace plan. There is no monthly fee from them. Our ${money(BUILD_FEE)} build includes the site and its writing, and the monthly plan (${OUR_MONTHLY}) pays for the ongoing marketing and the platform.`,
       },
       {
         h: 'Support',
@@ -895,17 +895,17 @@ export const COMPARISONS: Comparison[] = [
     ],
     sections: [
       { h: 'Where Walker Strategy Co. is strong', p: 'Copy expertise, published prices, a clear ladder from free resources and courses to done-for-you, a large community (17k+ in its free group, per Walker), and sites that stay in your own Squarespace account.' },
-      { h: 'Where we go further', p: 'Everything after launch: local SEO, your Google profile, articles, referral partners, follow-up on every inquiry, and a dashboard that counts new clients.' },
+      { h: 'Where we go further', p: 'Everything after launch: showing up on Google nearby, your Google profile, articles, referral partners, follow-up on every inquiry, and a dashboard that counts new clients.' },
     ],
     faqs: [
-      { q: 'Is Therapy Marketing Co. a good Walker Strategy Co. alternative?', a: 'It is if you want the marketing done every month after your site launches, not only a one-time copy or design project. If you want strong copy or a template and plan to market the practice yourself, Walker is a good fit.' },
+      { q: 'Is Therapy Marketing Co. a good Walker Strategy Co. alternative?', a: 'It is if you want the marketing done every month after your site launches, not only a one-time writing or design project. If you want strong website writing or a template and plan to market the practice yourself, Walker is a good fit.' },
       { q: 'Does Walker Strategy Co. charge a monthly fee?', a: "Not that we found. Their services, templates and courses are one-time purchases; you pay Squarespace for hosting (checked December 4, 2026)." },
-      { q: 'Can I use a Walker template with Therapy Marketing Co.?', a: "Our plans include a site we design and host, so we'd build a new one, with your copy as a starting point if you like it. Your domain moves with you." },
+      { q: 'Can I use a Walker template with Therapy Marketing Co.?', a: "Our plans include a site we design and host, so we'd build a new one, with your current wording as a starting point if you like it. Your domain moves with you." },
       { q: 'Do you both help with Psychology Today?', a: 'Yes. Walker sells a $27 Psychology Today pack. Our Self-Guided plan includes a profile guide and template, and Done for You rewrites your profile for you, then refreshes it twice a year.' },
       DATA_FAQ,
     ],
     switching: SWITCH,
-    hub: { bestFor: 'One-time copy, Squarespace design or templates', price: '$397 template to $8,500+ project', who: 'Them at launch, then you', measures: 'Not listed' },
+    hub: { bestFor: 'One-time website writing, Squarespace design or templates', price: '$397 template to $8,500+ project', who: 'Them at launch, then you', measures: 'Not listed' },
   },
 
   // ------------------------------------------------ Wise Owl Marketing
@@ -924,16 +924,16 @@ export const COMPARISONS: Comparison[] = [
     checked: 'December 4, 2026',
     sources: ['wiseowlmarketing.com/peaceful-website', 'peacefulwebsite.com', 'wiseowlmarketing.com/about', 'wiseowlmarketing.com/clients', "Wise Owl's terms of service"],
     lead:
-      "Wise Owl Marketing builds fast, plain-file websites with the copy included ($1,997 to $3,997, plus a $99 monthly care plan), and you own the code, domain and hosting account. It serves coaches, consultants and service providers broadly; therapy is not named as a specialty. Therapy Marketing Co. serves only counseling practices and works the marketing every month: local search, your Google profile, referral partners and follow-up.",
+      "Wise Owl Marketing builds fast, plain-file websites with the writing included ($1,997 to $3,997, plus a $99 monthly care plan), and you own the code, domain and hosting account. It serves coaches, consultants and service providers broadly; therapy is not named as a specialty. Therapy Marketing Co. serves only counseling practices and works the marketing every month: local search, your Google profile, referral partners and follow-up.",
     pickThem: [
       'You want a fast, simple site you fully own, down to the hosting account.',
-      'You want the copy written and a small monthly care plan.',
+      'You want your website written and a small monthly care plan.',
       'You also coach or consult and want one site for both.',
       'You plan to run your own marketing.',
     ],
     pickUs: [
       'You want a team that only serves counseling practices.',
-      'You want local SEO, your Google profile and referral partners worked every month.',
+      'You want showing up on Google nearby, your Google profile and referral partners worked every month.',
       'You want every inquiry tracked and followed up, and new clients counted.',
       'You want it run by a licensed counselor who follows your ethics code.',
     ],
@@ -971,11 +971,11 @@ export const COMPARISONS: Comparison[] = [
       { h: 'Support', p: 'Wise Owl answers care plan requests by email, with up to 30 minutes of edits a month. We support by email, with a monthly call on Done for You and Group.' },
     ],
     sections: [
-      { h: 'Where Wise Owl is strong', p: 'Published prices and payment plans, copy included, full ownership of the code and hosting, no minimum term, and a candid "not a good fit if" section.' },
+      { h: 'Where Wise Owl is strong', p: 'Published prices and payment plans, writing included, full ownership of the code and hosting, no minimum term, and a candid "not a good fit if" section.' },
       { h: 'Where we go further', p: 'Counseling-specific marketing after launch: local search, your Google profile, referral partners, an ethical review program, inquiry follow-up, and new clients counted.' },
     ],
     faqs: [
-      { q: 'Is Therapy Marketing Co. a good Wise Owl Marketing alternative?', a: 'It is if you want ongoing, counseling-specific marketing after launch. If you mainly want a fast, owned website with copy included and will market it yourself, Wise Owl is a good fit.' },
+      { q: 'Is Therapy Marketing Co. a good Wise Owl Marketing alternative?', a: 'It is if you want ongoing, counseling-specific marketing after launch. If you mainly want a fast, owned website with writing included and will market it yourself, Wise Owl is a good fit.' },
       { q: 'Does Wise Owl Marketing specialize in therapists?', a: 'Its site describes serving coaches, consultants and service providers; we did not find therapy named as a specialty (checked December 4, 2026). We work only with counseling practices.' },
       { q: 'Do I own my website with either one?', a: 'Yes. Wise Owl says you own the code, domain and hosting account. With us, you keep your website files, your domain (registered in your name) and a full export of your data.' },
       { q: 'Does Wise Owl have a contract?', a: "No minimum term; their care plan needs 30 days' notice to cancel. Our plans are month-to-month." },
@@ -1001,27 +1001,27 @@ export const COMPARISONS: Comparison[] = [
     checked: 'December 4, 2026',
     sources: ['empathysites.com/pricing', 'empathysites.com/therapist-website-design-faq', 'empathysites.com/about', 'empathysites.com/terms (updated November 20, 2026)'],
     lead:
-      "Empathysites builds therapist websites on templates customized to your brand, with the copy written for you on its Write & Design package ($2,499, or $1,499 if you write it), then hosts and supports the site for $97 a month. Ongoing SEO, local search and reviews are referred out. Therapy Marketing Co. builds the site and includes that marketing, and you keep your website files and data if you leave.",
+      "Empathysites builds therapist websites on templates customized to your brand, with the words written for you on its Write & Design package ($2,499, or $1,499 if you write it), then hosts and supports the site for $97 a month. Ongoing search ranking work (SEO), local search and reviews are referred out. Therapy Marketing Co. builds the site and includes that marketing, and you keep your website files and data if you leave.",
     pickThem: [
       'You want a well-written therapist website at a clear, modest price.',
       "You'd like the founder involved, with a writing interview.",
-      'You plan to handle SEO and marketing elsewhere, or not at all.',
+      'You plan to handle search rankings and marketing elsewhere, or not at all.',
       'You want unlimited small updates for a flat monthly fee.',
     ],
     pickUs: [
-      'You want local SEO, your Google profile and referral partners included.',
+      'You want showing up on Google nearby, your Google profile and referral partners included.',
       'You want every inquiry tracked and followed up, and new clients counted.',
       'You want to keep your website files and data if you ever leave.',
       'You want it run by a licensed counselor who follows your ethics code.',
     ],
     groups: groups({
-      setup: 'Design $1,499 (you write the copy); Write & Design $2,499',
+      setup: 'Design $1,499 (you write the words); Write & Design $2,499',
       monthly: '$97 hosting and support',
       contract: '✓ Cancel anytime, at the end of the billing cycle',
       leaving: '✗ The site is taken down; you can download content and images you supplied; domain transferred on request',
       design: 'A template customized to your fonts, colors, logo and photos',
-      seo: 'Technical and on-page basics; ongoing SEO referred out',
-      gbp: '✗ Not offered (local SEO referred out)',
+      seo: 'Technical and page basics; ongoing search work referred out',
+      gbp: '✗ Not offered (local search work referred out)',
       articles: 'They post articles you write',
       ai: 'Not listed',
       pt: 'Not listed',
@@ -1043,19 +1043,19 @@ export const COMPARISONS: Comparison[] = [
     price: [
       {
         h: 'Price',
-        p: `Empathysites' first year is about ${money(2499 + 97 * 12)} on Write & Design (${money(1499 + 97 * 12)} if you write your own copy). Ours is ${firstYear('self-guided')} on Self-Guided and ${firstYear('done-for-you')} on Done for You. Empathysites' monthly fee covers hosting and updates; ours adds the marketing and the platform.`,
+        p: `Empathysites' first year is about ${money(2499 + 97 * 12)} on Write & Design (${money(1499 + 97 * 12)} if you write your own website). Ours is ${firstYear('self-guided')} on Self-Guided and ${firstYear('done-for-you')} on Done for You. Empathysites' monthly fee covers hosting and updates; ours adds the marketing and the platform.`,
       },
       { h: 'Support', p: 'Empathysites answers email in 24 to 72 hours and handles unlimited updates one at a time. We support by email, with a monthly call with Luke on Done for You and Group.' },
     ],
     sections: [
-      { h: 'Where Empathysites is strong', p: 'A therapist-only focus since 2015, clear package prices, copy written from a personal interview, a free call before you buy, and unusually transparent terms (including how it uses AI).' },
+      { h: 'Where Empathysites is strong', p: 'A therapist-only focus since 2015, clear package prices, website writing from a personal interview, a free call before you buy, and unusually transparent terms (including how it uses AI).' },
       { h: 'Where we go further', p: 'The marketing after launch (local search, your Google profile, referral partners, follow-up) and what you keep if you leave: your website files, domain and data.' },
     ],
     faqs: [
       { q: 'Is Therapy Marketing Co. a good Empathysites alternative?', a: 'It is if you want the marketing included along with your site, and you want to keep your website if you leave. If you want a well-written site at a modest price and will handle marketing elsewhere, Empathysites is a good fit.' },
-      { q: 'What happens to my Empathysites website if I cancel?', a: "Their terms say the site is taken down and its data deleted; you can download the content and images you supplied, copy they wrote is licensed to you once paid, and they'll transfer your domain on request (checked December 4, 2026)." },
-      { q: 'Does Empathysites do SEO?', a: 'Their sites include technical and on-page SEO basics. Their FAQ says ongoing SEO (blogging, local SEO, backlinks) is not offered and they refer it out. Local SEO and your Google profile are part of our Done for You plan.' },
-      { q: 'How much does Empathysites cost?', a: '$1,499 (you supply the copy) or $2,499 (they write 7 pages), plus $97 a month for hosting and support (checked December 4, 2026).' },
+      { q: 'What happens to my Empathysites website if I cancel?', a: "Their terms say the site is taken down and its data deleted; you can download the content and images you supplied, the writing they did is licensed to you once paid, and they'll transfer your domain on request (checked December 4, 2026)." },
+      { q: 'Does Empathysites do SEO?', a: 'Their sites include the technical basics for search (SEO). Their FAQ says ongoing search work (blogging, local search, links from other sites) is not offered and they refer it out. Showing up on Google nearby and your Google profile are part of our Done for You plan.' },
+      { q: 'How much does Empathysites cost?', a: '$1,499 (you supply the words) or $2,499 (they write 7 pages), plus $97 a month for hosting and support (checked December 4, 2026).' },
       DATA_FAQ,
     ],
     switching: SWITCH,
@@ -1155,11 +1155,11 @@ export const COMPARISONS: Comparison[] = [
     modified: '2026-12-04',
     checked: 'December 4, 2026',
     checkedLine: "Based on typical agency pricing in this niche, not any one agency's price list. Every agency is different, so ask them.",
-    sources: ['Our market research on agency retainers for counseling and small practices'],
+    sources: ['Our market research on agency monthly fees for counseling and small practices'],
     tableNote: 'Every agency is different. These are typical answers, so ask any agency you are considering.',
-    note: "Agency prices and services vary widely. The figures here are typical retainer ranges for this niche, not any one agency's price list.",
+    note: "Agency prices and services vary widely. The figures here are typical monthly fee ranges for this niche, not any one agency's price list.",
     lead:
-      "A general digital marketing agency (typically about $500 to $5,000 or more a month) brings broad skills and a team that can run websites, SEO, ads and social media for any kind of business. What it often lacks for a counseling practice is knowledge of your ethics code (testimonials, outcome claims, gifts for referrals, ad tracking) and reporting in new clients rather than clicks. Therapy Marketing Co. is built only for counseling practices, month-to-month.",
+      "A general digital marketing agency (typically about $500 to $5,000 or more a month) brings broad skills and a team that can run websites, search rankings (SEO), ads and social media for any kind of business. What it often lacks for a counseling practice is knowledge of your ethics code (testimonials, outcome claims, gifts for referrals, ad tracking) and reporting in new clients rather than clicks. Therapy Marketing Co. is built only for counseling practices, month-to-month.",
     pickThemTitle: 'Pick a general agency if',
     pickThem: [
       'You run a large organization with many locations and a big budget.',
@@ -1193,7 +1193,7 @@ export const COMPARISONS: Comparison[] = [
       alerts: 'Varies',
       crm: 'Varies',
       booking: 'Varies',
-      reports: 'Usually traffic, clicks and calls',
+      reports: 'Usually website visits, clicks and calls',
       caseload: '✗ Rarely offered',
       support: 'Usually an account manager',
       counselor: '✗ Rarely',
@@ -1202,7 +1202,7 @@ export const COMPARISONS: Comparison[] = [
     price: [
       {
         h: 'Price',
-        p: `General agency retainers for small practices typically run about $500 to $2,000 a month, and $2,000 to $5,000 or more for larger groups, often with a minimum term. Ours: ${OUR_MONTHLY}, after a ${money(BUILD_FEE)} build, month-to-month.`,
+        p: `General agency monthly fees for small practices typically run about $500 to $2,000 a month, and $2,000 to $5,000 or more for larger groups, often with a minimum term. Ours: ${OUR_MONTHLY}, after a ${money(BUILD_FEE)} build, month-to-month.`,
       },
       { h: 'Support', p: 'Agencies usually assign an account manager. With us, you work with Luke directly: email on every plan, and a monthly call on Done for You and Group.' },
     ],
@@ -1212,11 +1212,11 @@ export const COMPARISONS: Comparison[] = [
     ],
     faqs: [
       { q: 'Should a counseling practice hire a general marketing agency?', a: 'It can work, especially for large organizations. Ask how they handle testimonials, outcome claims, referral gifts and ad tracking under your ethics code, and whether they report new clients or only clicks.' },
-      { q: 'How much do marketing agencies charge therapists?', a: 'Typical retainers run about $500 to $2,000 a month for solo and small practices and $2,000 to $5,000 or more for larger groups, often with a minimum term. Prices vary widely by agency.' },
+      { q: 'How much do marketing agencies charge therapists?', a: 'Typical monthly fees run about $500 to $2,000 a month for solo and small practices and $2,000 to $5,000 or more for larger groups, often with a minimum term. Prices vary widely by agency.' },
       { q: 'Why does counseling marketing need special handling?', a: 'Your ethics code limits testimonials and soliciting reviews from clients (ACA C.3.b), outcome claims, and gifts for referrals, and ad tracking can expose health information. A general agency may not know these rules.' },
       { q: 'Does Therapy Marketing Co. do social media?', a: "No. We focus on search, your Google profile, referral partners and follow-up. If social media matters to you, a general agency may be the better fit for that part." },
       DATA_FAQ,
     ],
-    hub: { bestFor: 'Large, multi-location organizations', price: 'About $500 to $5,000+/mo', who: 'Them', measures: 'Usually traffic and clicks' },
+    hub: { bestFor: 'Large, multi-location organizations', price: 'About $500 to $5,000+/mo', who: 'Them', measures: 'Usually website visits and clicks' },
   },
 ];
