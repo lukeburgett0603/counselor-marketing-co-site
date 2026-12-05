@@ -2,13 +2,14 @@
 // (Inquiries) and the client list (Client directory). Prices match the
 // public pricing page (src/lib/site.ts TIERS and ADDONS); keep them in step.
 export const PLANS = [
-  // Pricing v2 (2026-12-05). Values are fixed by a database check
-  // (migration 0102), so Self-Guided group and 6+ clinician groups use
-  // "Other" with the monthly price typed in, until a migration adds values.
+  // Pricing v2 (2026-12-05). Values must match the database check
+  // (migration 0108). 'group' is kept for existing records.
   { value: 'self-guided', label: 'Self-Guided (solo)', price: 149 },
+  { value: 'self-guided-group', label: 'Self-Guided (group, 2 to 10)', price: 249 },
   { value: 'done-for-you', label: 'Done for You (solo)', price: 800 },
   { value: 'group', label: 'Done for You (group, 2 to 5)', price: 1200 },
-  { value: 'other', label: 'Other (Self-Guided group $249, 6+ clinicians, custom)', price: null },
+  { value: 'done-for-you-group-6', label: 'Done for You (group, 6 to 10)', price: 1500 },
+  { value: 'other', label: 'Other / custom (11+ clinicians)', price: null },
 ] as const;
 
 // Recurring add-ons only (the $750 Referral Network Launch is one-time).
