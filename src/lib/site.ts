@@ -350,7 +350,7 @@ export const ADDONS = [
 // Plain short version for the pricing page; BUILD_INCLUDES is the full list.
 export const BUILD_SUMMARY = [
   'A website built for your specialties and your town.',
-  'Words written for the clients you most want to see.',
+  'Words written for the clients you most want to see (copy).',
   'Your Google profile set up and fixed.',
   'Your domain registered in your name.',
   'Everything moved over from your old site, with nothing lost on Google.',
@@ -372,7 +372,7 @@ export const BUILD_INCLUDES = [
 export const TIER_MATRIX: { step: string; brief: [string, string, string]; cells: [string, string, string] }[] = [
   {
     step: 'Get Found',
-    brief: ['Your website, a list of what to write next, and where you show up on Google for 10 searches.', 'We write 2 articles a month and keep your Google profile, listings and Psychology Today profile up. 30 searches checked.', 'We write 4 articles a month and build a page for each clinician. 60 searches checked.'],
+    brief: ['Your website, a list of what to write next (content plan), and where you show up on Google for 10 searches (rank tracking).', 'We write 2 articles a month and keep your Google profile, listings and Psychology Today profile up. 30 searches checked.', 'We write 4 articles a month and build a page for each clinician. 60 searches checked.'],
     cells: [
       'Hosting, security, updates. Search ranking tracking for 10 target searches. A content roadmap telling you what to publish next. Google Business Profile checklist, plus Trusted Without Asking tools: a review and social media policy draft, a front-desk script, and a HIPAA-safe reply library. A Psychology Today profile guide and fill-in template.',
       'Everything in Self-Guided, plus 2 new articles a month written for you, Google Business Profile managed (posts, photos, Q&A, new reviews checked and replies drafted, and workshop QR kits), local SEO and citation upkeep, your Psychology Today profile rewritten and refreshed twice a year, rank tracking for up to 30 searches.',
