@@ -165,7 +165,9 @@ export function howTo(f: Finding, d: AuditData): HowTo | null {
         s.mentionsFees === false && 'Cost: Add a short "Fees and insurance" section: your session fee, the insurance you take (or that you provide superbills), and any sliding scale.',
         s.mentionsNewClients === false && 'New clients: Add one line near the top of your homepage: "Now accepting new clients." Update it when that changes.',
         s.mentionsTelehealth === false && `Online sessions: If you offer them, say so on your homepage and your contact page: "In person in ${city}, or online anywhere in ${state}."`,
-        s.credentials && s.credentials.length === 0 && 'Credentials: Add your license after your name on the homepage, such as "[Name], LPC".',
+        s.credentials && s.credentials.length === 0 && (s.credentialsElsewhere
+          ? `Credentials: Your license is already on your ${s.credentialsElsewhere.page} page. Add it after your name on the homepage too, such as "[Name], LPC" or "[Name], Licensed Marriage and Family Therapist".`
+          : 'Credentials: Add your license after your name on the homepage, such as "[Name], LPC" or "[Name], Licensed Marriage and Family Therapist".'),
         s.reachable && !s.crisisLine && 'Crisis line: Add this to your footer or contact page: "If you’re in crisis, call or text 988 (Suicide & Crisis Lifeline), or call 911."',
       ].filter(Boolean) as string[];
       return { todo: f.action ?? 'Answer the questions new clients ask first.', steps: lines };
@@ -353,7 +355,8 @@ export const WATCH = {
 export function templates(d: AuditData) {
   const name = d.practice.name;
   const city = d.practice.city ?? '[City]';
-  const cred = d.site?.credentials?.[0] ?? '[credential]';
+  // A letter code only ("LPC"); a title in words doesn't fit "[Your name], LPC".
+  const cred = [...(d.site?.credentials ?? []), ...(d.site?.credentialsElsewhere?.found ?? [])].find((c) => !/\s/.test(c)) ?? '[credential]';
   // "an LCSW", "a PhD": by how the first letter is said.
   const aCred = `${/^[AEFHILMNORSX]/.test(cred) ? 'an' : 'a'} ${cred}`;
   return [

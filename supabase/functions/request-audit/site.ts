@@ -2,6 +2,7 @@
 // Everything here is detected from the site's own HTML; anything we can't
 // check comes back null ("couldn't check"), never false.
 import { DOMParser, type Element, type HTMLDocument } from 'https://deno.land/x/deno_dom@v0.1.45/deno-dom-wasm.ts';
+import { CREDENTIAL_CODE, findCredentials, jsonLdCredentialText } from './credentials.ts';
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36 CMCAudit/1.0';
 const MAX_BYTES = 2_000_000;
@@ -21,7 +22,8 @@ export interface SiteChecks {
   mentionsNewClients: boolean | null;
   mentionsTelehealth: boolean | null;
   crisisLine: string | null;
-  credentials: string[] | null;
+  credentials: string[] | null; // on the homepage (text or structured data)
+  credentialsElsewhere?: { page: string; path: string; found: string[] } | null; // only when the homepage has none
   newestContent: { date: string | null; hasArticles: boolean } | null;
   platform: string | null; // website builder, e.g. "Squarespace"
   directoryProfiles: string[]; // directory profiles their own site links to, e.g. ["psychology-today"]
@@ -246,8 +248,6 @@ function findCityState(doc: HTMLDocument, nodes: Record<string, unknown>[], text
   return { city: null, state: null };
 }
 
-const CREDENTIALS = /\b(LPCC-S|LPCC|LPC-S|LPCA|LPC|LCPC|LCSW-S|LCSW|LICSW|LMSW|LMFT|LMHC|LCMHC|LCADC|LADC|NCC|PsyD|Psy\.D\.|Ph\.D\.|PhD|EdD|MFT|ACSW)\b/g;
-
 function sameSite(href: string, base: URL): URL | null {
   try {
     const u = new URL(href, base);
@@ -282,7 +282,7 @@ const PLATFORMS: [RegExp, string][] = [
 ];
 
 // "Jane Smith, LPC" style names: one per person with a credential.
-const NAME_WITH_CREDENTIAL = /\b([A-Z][a-z]+(?:\s+[A-Z]\.)?(?:\s+[A-Z][a-zA-Z'-]+){1,2}),?\s+(?:LPCC-S|LPCC|LPC-S|LPCA|LPC|LCPC|LCSW-S|LCSW|LICSW|LMSW|LMFT|LMHC|LCMHC|LCADC|PsyD|Psy\.D\.|Ph\.D\.|PhD|EdD|MFT|CSW|NCC|MSW)\b/g;
+const NAME_WITH_CREDENTIAL = new RegExp(`\\b([A-Z][a-z]+(?:\\s+[A-Z]\\.)?(?:\\s+[A-Z][a-zA-Z'-]+){1,2}),?\\s+${CREDENTIAL_CODE}(?![A-Za-z0-9])`, 'g');
 function countPeople(text: string): number {
   // Keyed on the last two words, so "Meet Jane Smith" and "Jane Smith" are one person.
   return new Set([...text.matchAll(NAME_WITH_CREDENTIAL)].map((m) => m[1].toLowerCase().split(/\s+/).slice(-2).join(' '))).size;
@@ -350,7 +350,22 @@ export async function scanSite(startUrl: string, opts: { maxPages?: number } = {
 
   const booking = BOOKING.find(([re]) => [...hrefs, ...scripts].some((h) => re.test(h)))?.[1] ?? null;
   const { we, you } = voiceCounts(doc);
-  const creds = [...new Set((homeText.match(CREDENTIALS) ?? []).map((c) => c.replace(/\./g, '').replace(/^Phd$/i, 'PhD')))].slice(0, 4);
+  // License: the homepage's text and structured data, letters or words.
+  const creds = findCredentials(homeText + ' \n ' + jsonLdCredentialText(nodes));
+  // None there: say where it is instead (an About page, say), so the audit
+  // never claims a license is missing when it's on the site.
+  let credsElsewhere: SiteChecks['credentialsElsewhere'] = null;
+  if (!creds.length) {
+    for (const p of pages) {
+      const found = findCredentials(bodyText(p.doc) + ' \n ' + jsonLdCredentialText(jsonLdNodes(p.doc)));
+      if (found.length) {
+        const path = new URL(p.url).pathname;
+        const link = internal.find((l) => l.url.pathname === path);
+        credsElsewhere = { page: (link?.text || p.doc.querySelector('title')?.textContent || path).trim().slice(0, 60), path, found };
+        break;
+      }
+    }
+  }
   const crisis = /\b988\b/.test(allText) ? '988' : /crisis text line/i.test(allText) ? 'Crisis Text Line' : /suicide (and|&) crisis lifeline/i.test(allText) ? 'Suicide & Crisis Lifeline' : null;
 
   // Specialties: mentioned in a link, heading, or page address.
@@ -380,6 +395,7 @@ export async function scanSite(startUrl: string, opts: { maxPages?: number } = {
     mentionsTelehealth: TELEHEALTH.test(allText),
     crisisLine: crisis,
     credentials: creds,
+    credentialsElsewhere: credsElsewhere,
     newestContent: await newestContent(base, hrefs),
     platform: null,
     counselorCount: null,

@@ -36,7 +36,8 @@ export interface SiteChecks {
   mentionsNewClients: boolean | null; // "accepting new clients" and similar
   mentionsTelehealth: boolean | null; // online / virtual / telehealth sessions
   crisisLine: string | null; // e.g. "988"; null = none found
-  credentials: string[] | null; // on the homepage, e.g. ["LPC", "LCSW"]
+  credentials: string[] | null; // on the homepage (text or structured data), letters or words, e.g. ["LPC", "Licensed Marriage and Family Therapist"]
+  credentialsElsewhere?: { page: string; path: string; found: string[] } | null; // homepage has none, but this page does
   newestContent: { date: string | null; hasArticles: boolean } | null; // null = couldn't tell
   platform?: string | null; // website builder, e.g. "Squarespace"
   counselorCount?: number | null; // people with a credential on the team page

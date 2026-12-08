@@ -144,7 +144,7 @@ export function buildReport(d: AuditData): AuditReport {
       add({
         id: 'schema', step: 'found', status: 'fix', severity: 2,
         title: 'Google can’t easily tell what kind of business you are.',
-        body: `Your site is missing the structured data that tells Google, in its own format, that ${name} is a counseling practice${inCity}: your address, phone, hours, and services. Sites that have it are easier for Google and for AI assistants to understand and show for local searches.`,
+        body: `We didn’t find the structured data that tells Google, in its own format, that ${name} is a counseling practice${inCity}: your address, phone, hours, and services. Sites that have it are easier for Google and for AI assistants to understand and show for local searches.`,
         action: 'Add local business structured data to your site.',
       });
     } else if (d.site.hasBusinessSchema) {
@@ -261,15 +261,26 @@ export function buildReport(d: AuditData): AuditReport {
   if (d.site) {
     const s = d.site;
     const items: { key: string; ok: boolean; yes: string; no: string; fix: string }[] = [];
-    if (s.mentionsFees != null) items.push({ key: 'fees', ok: s.mentionsFees, yes: 'Your site mentions fees or insurance.', no: 'Your site doesn\u2019t mention fees or insurance. Someone wondering whether they can afford counseling has to reach out just to find out, and some won\u2019t.', fix: 'fees or insurance' });
-    if (s.mentionsNewClients != null) items.push({ key: 'new', ok: s.mentionsNewClients, yes: 'Your site says you\u2019re taking new clients.', no: 'Nothing on your site says whether you\u2019re taking new clients. A simple \u201cNow accepting new clients\u201d answers a question people are often too nervous to ask.', fix: 'whether you\u2019re taking new clients' });
-    if (s.mentionsTelehealth != null) items.push({ key: 'online', ok: s.mentionsTelehealth, yes: 'Your site mentions online sessions.', no: 'If you offer online sessions, your site doesn\u2019t say so. Someone looking for therapy from home won\u2019t know it\u2019s an option.', fix: 'whether you offer online sessions' });
-    if (s.credentials != null) items.push({ key: 'creds', ok: s.credentials.length > 0, yes: `Your homepage shows your credentials (${s.credentials.join(', ')}).`, no: 'Your homepage doesn\u2019t show a license or credential (like LPC, LCSW, or PhD). Seeing one early tells people they\u2019re in qualified hands.', fix: 'your credentials' });
+    if (s.mentionsFees != null) items.push({ key: 'fees', ok: s.mentionsFees, yes: 'Your site mentions fees or insurance.', no: 'We didn\u2019t find fees or insurance on your site. Someone wondering whether they can afford counseling has to reach out just to find out, and some won\u2019t.', fix: 'fees or insurance' });
+    if (s.mentionsNewClients != null) items.push({ key: 'new', ok: s.mentionsNewClients, yes: 'Your site says you\u2019re taking new clients.', no: 'We didn\u2019t find anything on your site that says whether you\u2019re taking new clients. A simple \u201cNow accepting new clients\u201d answers a question people are often too nervous to ask.', fix: 'whether you\u2019re taking new clients' });
+    if (s.mentionsTelehealth != null) items.push({ key: 'online', ok: s.mentionsTelehealth, yes: 'Your site mentions online sessions.', no: 'We didn\u2019t find online sessions mentioned on your site. If you offer them, someone looking for therapy from home won\u2019t know it\u2019s an option.', fix: 'whether you offer online sessions' });
+    if (s.credentials != null) {
+      const elsewhere = s.credentials.length === 0 ? s.credentialsElsewhere : null;
+      items.push({
+        key: 'creds',
+        ok: s.credentials.length > 0,
+        yes: `Your homepage shows your license (${s.credentials.join(', ')}).`,
+        no: elsewhere
+          ? `Your license is on your ${elsewhere.page} page (${elsewhere.found.join(', ')}), but we didn\u2019t find it on your homepage. Showing it there too, near your name, tells people right away they\u2019re in qualified hands.`
+          : 'We didn\u2019t find a license or credential on your homepage (like LPC, LMFT, or Licensed Clinical Social Worker). Seeing one early tells people they\u2019re in qualified hands.',
+        fix: elsewhere ? 'your license on your homepage' : 'your credentials',
+      });
+    }
     if (s.reachable) items.push({ key: 'crisis', ok: !!s.crisisLine, yes: `Your site includes a crisis line (${s.crisisLine ?? ''}).`, no: 'We didn\u2019t find 988 or another crisis line on your site. This isn\u2019t a marketing point. It\u2019s there for the person who finds you at their worst moment and can\u2019t wait for a reply.', fix: 'a crisis line (988)' });
     if (items.length) {
       const gaps = items.filter((i) => !i.ok);
       const checklist = items.map((i) => ({ ok: i.ok, text: i.ok ? i.yes : i.no }));
-      const body = 'Before someone reaches out, they\u2019re quietly asking a few questions: Can I afford this? Are you taking anyone new? Can I do this from home? Are you qualified? And if things are bad right now, where do I turn? Here\u2019s what your site answers:';
+      const body = 'Before someone reaches out, they\u2019re quietly asking a few questions: Can I afford this? Are you taking anyone new? Can I do this from home? Are you qualified? And if things are bad right now, where do I turn? Here\u2019s what we found on your site (if something is there and we missed it, reply to the email and tell us):';
       if (!gaps.length) {
         add({ id: 'client-first', step: 'chosen', status: 'good', severity: 0, title: 'Your site answers the questions new clients ask first.', body, checklist });
       } else {
@@ -346,7 +357,7 @@ export function buildReport(d: AuditData): AuditReport {
     if (!d.site.phoneLink) {
       add({
         id: 'phone', step: 'booked', status: 'fix', severity: 2,
-        title: 'Your phone number isn’t tap-to-call.',
+        title: 'We didn’t find a tap-to-call phone number.',
         body: 'On a phone, a number that isn’t a link has to be copied by hand, and some people won’t. Making it tappable takes a few minutes.',
         action: 'Make your phone number tap-to-call.',
       });
@@ -354,7 +365,7 @@ export function buildReport(d: AuditData): AuditReport {
     if (!d.site.contactForm && !d.site.bookingPlatform) {
       add({
         id: 'form', step: 'booked', status: 'fix', severity: 2,
-        title: 'There’s no way to reach you from the site itself.',
+        title: 'We didn’t find a way to reach you from the site itself.',
         body: 'Some people aren’t ready to call. A short form lets them reach out at 11pm, when they finally decide to.',
         action: 'Add a short inquiry form to your site.',
       });
