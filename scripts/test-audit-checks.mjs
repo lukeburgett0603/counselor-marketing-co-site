@@ -6,6 +6,7 @@
 // first, then fix the check.
 import { findCredentials, firstCode, jsonLdCredentialText } from '../supabase/functions/request-audit/credentials.ts';
 import { buildReport } from '../src/lib/audit/findings.ts';
+import { pickStart, PAGES_FOR_BUILD } from '../src/lib/audit/startPick.ts';
 
 let failed = 0;
 const check = (name, got, want) => {
@@ -100,6 +101,26 @@ const aboutOnly = credLine({ credentials: [], credentialsElsewhere: { page: 'Abo
 check('license only on About: says where it is', /on your About page \(LMFT\)/.test(aboutOnly?.text ?? ''), true);
 check('never says a license is missing from the site', /doesn\u2019t show|no license/i.test(aboutOnly?.text ?? ''), false);
 check('none found: worded as "we didn\u2019t find"', /^We didn\u2019t find a license/.test(credLine({ credentials: [] })?.text ?? ''), true);
+
+// ---- Connect or build (startPick.ts).
+const startData = (over = {}, site = {}) => ({
+  id: 'test', createdAt: '2026-12-10T12:00:00Z', contactName: null,
+  practice: { name: 'Test Counseling', url: 'https://test.example', city: 'Louisville', state: 'KY' },
+  rankings: [], authority: null, specialties: [], speed: { score: 80, loadSeconds: 2.1, screenshot: null },
+  accessibility: null, site: { reachable: true, platform: 'Squarespace', contactForm: false, hasBusinessSchema: false, ...site },
+  ...over,
+});
+const sp = (n, has) => Array.from({ length: n }, (_, i) => ({ name: 's' + i, hasPage: has }));
+check('Connect pages-for-build threshold is 7', PAGES_FOR_BUILD, 7);
+check('no website: build', pickStart(startData({ practice: { name: 'X', url: null, city: null, state: null } }))?.pick, 'build');
+check('unreadable site: no suggestion', pickStart(startData({}, { reachable: false })), null);
+check('fast Squarespace site: connect', pickStart(startData())?.pick, 'connect');
+check('slow site (5.2s): build', pickStart(startData({ speed: { score: 30, loadSeconds: 5.2, screenshot: null } }))?.pick, 'build');
+check('4.0s is not slow enough for build', pickStart(startData({ speed: { score: 50, loadSeconds: 4.0, screenshot: null } }))?.pick, 'connect');
+check('6 missing specialty pages: connect', pickStart(startData({ specialties: sp(6, false) }))?.pick, 'connect');
+check('7 missing specialty pages: build', pickStart(startData({ specialties: sp(7, false) }))?.pick, 'build');
+check('untested builder: connect, confirm on a call', pickStart(startData({}, { platform: 'Showit' }))?.confirmBuilder, true);
+check('no speed data: still connect', pickStart(startData({ speed: null }))?.pick, 'connect');
 
 if (failed) {
   console.error(`\n${failed} audit check test(s) failed.`);

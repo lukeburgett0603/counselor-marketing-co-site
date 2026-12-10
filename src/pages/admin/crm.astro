@@ -308,6 +308,10 @@ import { LEAD_SOURCES } from '../../lib/leadSource';
             <select id="cmc-deal-plan"><option value="">Not discussed yet</option></select>
           </div>
           <div class="i-field">
+            <label for="cmc-deal-start">How they start</label>
+            <select id="cmc-deal-start"><option value="">Not decided yet</option></select>
+          </div>
+          <div class="i-field">
             <label for="cmc-deal-value">Monthly value ($)</label>
             <input id="cmc-deal-value" type="number" min="0" step="1" inputmode="numeric" />
           </div>
@@ -479,6 +483,10 @@ import { LEAD_SOURCES } from '../../lib/leadSource';
       <div class="i-field">
         <label for="cmc-won-plan">Plan</label>
         <select id="cmc-won-plan"><option value="">Not set</option></select>
+      </div>
+      <div class="i-field">
+        <label for="cmc-won-start-type">How they start</label>
+        <select id="cmc-won-start-type"><option value="">Not set</option></select>
       </div>
       <div class="i-field"><label for="cmc-won-price">Plan price per month ($)</label><input id="cmc-won-price" type="number" min="0" step="1" inputmode="numeric" /></div>
       <div class="i-field"><label for="cmc-won-start">Client since</label><input id="cmc-won-start" type="date" /></div>
@@ -1520,9 +1528,9 @@ import { LEAD_SOURCES } from '../../lib/leadSource';
      0102_cmc_pipeline_and_clients.sql), and the totals above the list. -->
 <script>
   import { supabase } from '../../lib/adminAuth';
-  import { PLANS, money } from '../../lib/cmcPlans';
+  import { PLANS, STARTS, money } from '../../lib/cmcPlans';
 
-  type Deal = { id: string; status: string | null; deal_plan: string | null; deal_value: number | null; scheduled_at: string | null; lead_magnet_id: string | null; archived_at: string | null };
+  type Deal = { id: string; status: string | null; deal_plan: string | null; deal_start: string | null; deal_value: number | null; scheduled_at: string | null; lead_magnet_id: string | null; archived_at: string | null };
   let deals: Deal[] = [];
   let current: string | null = null;
 
@@ -1530,6 +1538,8 @@ import { LEAD_SOURCES } from '../../lib/leadSource';
   const value = document.getElementById('cmc-deal-value') as HTMLInputElement;
   const status = document.getElementById('cmc-deal-status')!;
   plan.insertAdjacentHTML('beforeend', PLANS.map((p) => `<option value="${p.value}">${p.label}${p.price ? ` ($${p.price}/mo)` : ''}</option>`).join(''));
+  const start = document.getElementById('cmc-deal-start') as HTMLSelectElement;
+  start.insertAdjacentHTML('beforeend', STARTS.map((x) => `<option value="${x.value}">${x.label} (${money(x.fee)} one-time)</option>`).join(''));
 
   function renderTotals() {
     const live = deals.filter((d) => !d.lead_magnet_id && !d.archived_at);
@@ -1548,7 +1558,7 @@ import { LEAD_SOURCES } from '../../lib/leadSource';
   }
 
   async function loadDeals() {
-    const { data } = await supabase.from('leads').select('id, status, deal_plan, deal_value, scheduled_at, lead_magnet_id, archived_at');
+    const { data } = await supabase.from('leads').select('id, status, deal_plan, deal_start, deal_value, scheduled_at, lead_magnet_id, archived_at');
     deals = (data ?? []) as Deal[];
     renderTotals();
   }
@@ -1557,6 +1567,7 @@ import { LEAD_SOURCES } from '../../lib/leadSource';
     current = (e as CustomEvent<string>).detail;
     const d = deals.find((x) => x.id === current);
     plan.value = d?.deal_plan ?? '';
+    start.value = d?.deal_start ?? '';
     value.value = d?.deal_value != null ? String(d.deal_value) : '';
     status.textContent = '';
   });
@@ -1569,7 +1580,7 @@ import { LEAD_SOURCES } from '../../lib/leadSource';
 
   document.getElementById('cmc-deal-save')!.addEventListener('click', async () => {
     if (!current) return;
-    const update = { deal_plan: plan.value || null, deal_value: value.value ? Math.max(0, Math.round(Number(value.value))) : null };
+    const update = { deal_plan: plan.value || null, deal_start: start.value || null, deal_value: value.value ? Math.max(0, Math.round(Number(value.value))) : null };
     status.textContent = 'Saving...';
     status.className = 'i-hint';
     const { error } = await supabase.from('leads').update(update).eq('id', current);
@@ -2348,7 +2359,7 @@ import { LEAD_SOURCES } from '../../lib/leadSource';
 
 <script>
   import { supabase } from '../../lib/adminAuth';
-  import { PLANS, money } from '../../lib/cmcPlans';
+  import { PLANS, STARTS, money } from '../../lib/cmcPlans';
 
   const REASONS: Record<string, string> = {
     price: 'Price',
@@ -2367,6 +2378,7 @@ import { LEAD_SOURCES } from '../../lib/leadSource';
     lost_note: string | null;
     check_back_date: string | null;
     deal_plan: string | null;
+    deal_start: string | null;
     deal_value: number | null;
   };
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -2385,7 +2397,7 @@ import { LEAD_SOURCES } from '../../lib/leadSource';
   async function fetchLead(id: string): Promise<Lead | null> {
     const { data } = await supabase
       .from('leads')
-      .select('id, name, status, lost_reason, lost_note, check_back_date, deal_plan, deal_value')
+      .select('id, name, status, lost_reason, lost_note, check_back_date, deal_plan, deal_start, deal_value')
       .eq('id', id)
       .maybeSingle();
     return (data as Lead) ?? null;
@@ -2469,6 +2481,9 @@ import { LEAD_SOURCES } from '../../lib/leadSource';
     if (plan.options.length === 1) plan.insertAdjacentHTML('beforeend', PLANS.map((p) => `<option value="${p.value}">${p.label}${p.price ? ` (${money(p.price)}/mo)` : ''}</option>`).join(''));
     $<HTMLInputElement>('cmc-won-name').value = audit?.practice_name ?? audit?.practice_input ?? lead.name ?? '';
     plan.value = lead.deal_plan ?? '';
+    const startType = $<HTMLSelectElement>('cmc-won-start-type');
+    if (startType.options.length === 1) startType.insertAdjacentHTML('beforeend', STARTS.map((x) => `<option value="${x.value}">${x.label} (${money(x.fee)} one-time)</option>`).join(''));
+    startType.value = lead.deal_start ?? '';
     $<HTMLInputElement>('cmc-won-price').value = lead.deal_value != null ? String(lead.deal_value) : '';
     $<HTMLInputElement>('cmc-won-start').value = today();
     $<HTMLInputElement>('cmc-won-url').value = '';
@@ -2487,6 +2502,7 @@ import { LEAD_SOURCES } from '../../lib/leadSource';
       lead_id: target.id,
       name: $<HTMLInputElement>('cmc-won-name').value.trim(),
       plan: $<HTMLSelectElement>('cmc-won-plan').value || null,
+      start_type: $<HTMLSelectElement>('cmc-won-start-type').value || null,
       monthly_price: price ? Math.max(0, Math.round(Number(price))) : null,
       start_date: $<HTMLInputElement>('cmc-won-start').value || null,
       admin_url: $<HTMLInputElement>('cmc-won-url').value.trim() || null,

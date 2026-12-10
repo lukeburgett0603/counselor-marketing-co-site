@@ -4,6 +4,7 @@
 // at build time and hands in by name.
 import type { AuditData } from './types.ts';
 import { buildReport, type Comparison, type CheckValue, type Finding, type StepKey } from './findings.ts';
+import { CONNECT_IN_AUDIT, CONNECT_FEE, pickStart } from './startPick.ts';
 import { HELP, REFERRED_HOWTO, WATCH, dfyPrice, sgPrice, howTo, linkCards, templates, type Help, type HowTo } from './guide.ts';
 
 export type Icons = Record<string, string>;
@@ -159,7 +160,7 @@ function partners(list: string[], icons: Icons): string {
   </div>`;
 }
 
-export function renderAudit(d: AuditData, icons: Icons, opts: { contactHref: string; pricingHref: string; phone: string }): string {
+export function renderAudit(d: AuditData, icons: Icons, opts: { contactHref: string; pricingHref: string; phone: string; preview?: boolean }): string {
   const r = buildReport(d);
   const date = new Date(d.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   const hello = r.greetingName ? `${esc(r.greetingName)}, here's what we found.` : "Here's what we found.";
@@ -241,14 +242,26 @@ export function renderAudit(d: AuditData, icons: Icons, opts: { contactHref: str
 
   const price = dfyPrice(count);
   const sgp = sgPrice(count);
+  // Connect or build (startPick.ts). Prospects see it only once the pilot
+  // works; until then Luke's preview shows it, marked internal.
+  const start = pickStart(d);
+  const showStart = !!start && (CONNECT_IN_AUDIT || !!opts.preview);
+  const startList = start ? `<ul class="mt-2 list-disc space-y-1 pl-5 text-[15px] text-muted">${start.why.map((w) => `<li>${esc(w)}</li>`).join('')}</ul>` : '';
+  const startBlock = !showStart || !start ? '' : CONNECT_IN_AUDIT
+    ? `<div class="card mt-6 p-6"><p class="font-semibold text-ink">${start.pick === 'connect' ? 'You can keep the site you have' : 'A new site is the better start'}</p>${startList}${start.pick === 'connect' && start.confirmBuilder ? `<p class="mt-2 text-sm text-muted">We'll confirm ${esc(start.builder ?? 'your builder')} takes our form on a quick call.</p>` : ''}</div>`
+    : `<div class="card mt-6 border-dashed p-5"><p class="text-xs font-semibold uppercase tracking-wide text-muted">For Luke only (prospects don't see this yet)</p><p class="mt-1 font-semibold text-ink">Suggested start: ${start.pick === 'connect' ? `Connect their site ($${CONNECT_FEE})` : 'New website ($1,500)'}${start.builder ? ` · ${esc(start.builder)}` : ''}${start.confirmBuilder ? ' · builder not tested yet' : ''}</p>${startList}</div>`;
+  const sgFee = showStart && CONNECT_IN_AUDIT && start?.pick === 'connect'
+    ? `plus a one-time $${CONNECT_FEE} to connect your site, or $1,500 for a new one`
+    : 'plus a one-time $1,500 website build';
   const options = `<section id="options" class="wrap scroll-mt-28 py-12">
     <h2 class="h2">Your options</h2>
     <p class="lede mt-3 max-w-[58ch]">Everything in this audit is yours to use, however you choose to do it.</p>
     <div class="mt-8 grid gap-4 lg:grid-cols-3">
       <div class="card p-6"><p class="font-semibold text-ink">Do it yourself</p><p class="mt-1 text-sm font-medium text-accent">Free</p><p class="mt-3 text-[15px] text-muted">Start with the three changes at the top of this page, and work through each section's steps. Come back to this page anytime.</p></div>
-      <div class="card p-6"><p class="font-semibold text-ink">${esc(sgp.label)}</p><p class="mt-1 text-sm font-medium text-accent">${esc(sgp.price)}, plus a one-time $1,500 website build</p><p class="mt-3 text-[15px] text-muted">We build your new site and give you the platform; you take each step with a plan, tools, and tracking.</p></div>
+      <div class="card p-6"><p class="font-semibold text-ink">${esc(sgp.label)}</p><p class="mt-1 text-sm font-medium text-accent">${esc(sgp.price)}, ${sgFee}</p><p class="mt-3 text-[15px] text-muted">We build your new site and give you the platform; you take each step with a plan, tools, and tracking.</p></div>
       <div class="card border-accent p-6"><p class="font-semibold text-ink">${esc(price.label)}</p><p class="mt-1 text-sm font-medium text-accent">${esc(price.price)}</p><p class="mt-3 text-[15px] text-muted">We run the system; you see the clients. Everything in Self-Guided, plus we do the work in every step above.</p></div>
     </div>
+    ${startBlock}
     ${count != null ? `<p class="mt-4 text-sm text-muted">We counted about ${count} counselor${count === 1 ? '' : 's'} on your site, so we showed ${count >= 2 ? 'group' : 'solo'} pricing. If that's off, <a href="${esc(opts.pricingHref)}" class="link-arrow">see all plans and pricing</a></p>` : ''}
     <ul class="mt-6 max-w-[70ch] space-y-2 text-[15px] text-muted">
       <li>Month-to-month. No contract.</li>

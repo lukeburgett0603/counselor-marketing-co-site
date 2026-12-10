@@ -1,3 +1,5 @@
+import { BUILD_FEE } from './site';
+
 // CMC-only: CMC's plans and monthly add-ons, for the sales pipeline
 // (Inquiries) and the client list (Client directory). Prices match the
 // public pricing page (src/lib/site.ts TIERS and ADDONS); keep them in step.
@@ -11,6 +13,18 @@ export const PLANS = [
   { value: 'done-for-you-group-6', label: 'Done for You (group, 6 to 10)', price: 1500 },
   { value: 'other', label: 'Other / custom (11+ clinicians)', price: null },
 ] as const;
+
+// How a client starts (migration 0109): a new website we build, or their own
+// site connected to the platform. Same plans and monthly prices either way.
+// The Connect fee ($495, provisional until pilot hours are logged) counts in
+// full toward a later $1,500 build. Connect isn't on the public site until
+// the pilot, so its price lives here, not in site.ts.
+export const STARTS = [
+  { value: 'build', label: 'New website', short: 'New site', fee: BUILD_FEE },
+  { value: 'connect', label: 'Connect their site', short: 'Connect', fee: 495 },
+] as const;
+export const startLabel = (v: string | null) => STARTS.find((s) => s.value === v)?.label ?? '';
+export const startShort = (v: string | null) => STARTS.find((s) => s.value === v)?.short ?? '';
 
 // Recurring add-ons only (the $750 Referral Network Launch is one-time).
 export const MONTHLY_ADDONS = [
