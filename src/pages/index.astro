@@ -14,7 +14,7 @@ import ProductShot from '../components/site/ProductShot.astro';
 import Ph from '../components/site/Ph.astro';
 import { Image } from 'astro:assets';
 import headshot from '../assets/luke-burgett.webp';
-import { TIERS, BUILD_FEE, GROUP_MIN, money, FREEDOM_CONVERSION } from '../lib/site';
+import { TIERS, BUILD_FEE, CONNECT_FEE, GROUP_MIN, money, FREEDOM_CONVERSION } from '../lib/site';
 import { withBase } from '../lib/url';
 
 const faqs = [
@@ -267,7 +267,7 @@ const trust = [
         </div>
       ))}
     </div>
-    <p class="mt-5 text-muted">A group practice is {GROUP_MIN} or more clinicians. All plans start with a {money(BUILD_FEE)} website build.</p>
+    <p class="mt-5 text-muted">A group practice is {GROUP_MIN} or more clinicians. All plans start with a {money(BUILD_FEE)} website build, or {money(CONNECT_FEE)} to connect a site you already have.</p>
     <a href={withBase('/pricing')} class="link-arrow mt-3">Compare plans <Ph name="arrow-right" class="size-4" /></a>
   </Section>
 

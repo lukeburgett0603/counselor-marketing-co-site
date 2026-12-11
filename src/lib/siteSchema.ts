@@ -2,7 +2,7 @@
 // One @graph per page. Rules carried over from schema.ts: never invent a
 // value, FAQPage only from visible Q&A, no Review/AggregateRating markup
 // anywhere (we have no reviews of CMC, and Freedom's rating is theirs).
-import { SITE, TIERS, GROUP_PRICES, ADDONS, BUILD_FEE } from './site';
+import { SITE, TIERS, GROUP_PRICES, ADDONS, BUILD_FEE, CONNECT_FEE } from './site';
 
 export type Node = Record<string, unknown>;
 
@@ -118,6 +118,7 @@ export function pricingService(siteUrl: string, description: string): Node {
   }
   for (const g of GROUP_PRICES) offers.push(monthly(g.price, `${g.plan} (group practice, ${g.label})`));
   offers.push({ '@type': 'Offer', name: 'Website build (one time, every plan)', price: BUILD_FEE, priceCurrency: 'USD' });
+  offers.push({ '@type': 'Offer', name: 'Connect an existing website (one time, instead of the build)', price: CONNECT_FEE, priceCurrency: 'USD' });
   for (const a of ADDONS) {
     offers.push(
       a.unit === 'month'

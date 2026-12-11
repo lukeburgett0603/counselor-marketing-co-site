@@ -1,4 +1,4 @@
-import { BUILD_FEE } from './site';
+import { BUILD_FEE, CONNECT_FEE } from './site';
 
 // CMC-only: CMC's plans and monthly add-ons, for the sales pipeline
 // (Inquiries) and the client list (Client directory). Prices match the
@@ -16,12 +16,11 @@ export const PLANS = [
 
 // How a client starts (migration 0109): a new website we build, or their own
 // site connected to the platform. Same plans and monthly prices either way.
-// The Connect fee ($495, provisional until pilot hours are logged) counts in
-// full toward a later $1,500 build. Connect isn't on the public site until
-// the pilot, so its price lives here, not in site.ts.
+// The Connect fee counts in full toward a later $1,500 build. Both fees
+// live in site.ts (public since 2026-12-11).
 export const STARTS = [
   { value: 'build', label: 'New website', short: 'New site', fee: BUILD_FEE },
-  { value: 'connect', label: 'Connect their site', short: 'Connect', fee: 495 },
+  { value: 'connect', label: 'Connect their site', short: 'Connect', fee: CONNECT_FEE },
 ] as const;
 export const startLabel = (v: string | null) => STARTS.find((s) => s.value === v)?.label ?? '';
 export const startShort = (v: string | null) => STARTS.find((s) => s.value === v)?.short ?? '';

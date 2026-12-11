@@ -7,7 +7,7 @@ import StepsGrid from '../components/site/StepsGrid.astro';
 import Faq from '../components/site/Faq.astro';
 import CtaBand from '../components/site/CtaBand.astro';
 import Ph from '../components/site/Ph.astro';
-import { TIERS, BUILD_FEE, SITE, money } from '../lib/site';
+import { TIERS, BUILD_FEE, CONNECT_FEE, SITE, money } from '../lib/site';
 import { withBase } from '../lib/url';
 import { rootUrl, service } from '../lib/siteSchema';
 
@@ -78,7 +78,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
       ))}
     </div>
     <p class="mt-6 text-muted">
-      Both start with a {money(BUILD_FEE)} website build.
+      Both start with a {money(BUILD_FEE)} website build, or {money(CONNECT_FEE)} to connect a site you already have.
       <a href={withBase('/pricing')} class="link-arrow ml-2">Compare plans <Ph name="arrow-right" class="size-4" /></a>
     </p>
   </Section>

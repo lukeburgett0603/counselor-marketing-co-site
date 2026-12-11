@@ -12,16 +12,17 @@
 // Everything else (no form, no practice details for Google, no visit
 // counter) is exactly what Connect adds. No website at all means a build.
 //
-// CONNECT_IN_AUDIT: prospects see this only once the Connect pilot works
-// (Luke, 2026-12-10: public copy waits for the pilot). Until then the audit
-// shows it only in Luke's preview (?preview=1), marked as internal.
+// CONNECT_IN_AUDIT: on since 2026-12-11 (Luke launched Connect without a
+// pilot). Set it to false to show the pick only in Luke's preview
+// (?preview=1), marked as internal.
 import type { AuditData } from './types.ts';
+import { BUILD_FEE, CONNECT_FEE as FEE, CONNECT_PAGE_FEE } from '../site.ts';
 
-export const CONNECT_IN_AUDIT = false;
+export const CONNECT_IN_AUDIT = true;
 
-export const CONNECT_FEE = 495;
-export const PAGE_FEE = 150;
-const BUILD = 1500;
+export const CONNECT_FEE = FEE;
+export const PAGE_FEE = CONNECT_PAGE_FEE;
+const BUILD = BUILD_FEE;
 const SLOW_SECONDS = 4;
 // Pages that would cost more to add one by one than a new site.
 export const PAGES_FOR_BUILD = Math.ceil((BUILD - CONNECT_FEE) / PAGE_FEE); // 7

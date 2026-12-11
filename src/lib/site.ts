@@ -226,6 +226,33 @@ export const FOOTER: NavGroup[] = [
 
 export const BUILD_FEE = 1500;
 
+// "Connect your existing site" (Luke, 2026-12-10/11; plan:
+// connect-existing-site/plan.md). A second way to start either plan: the
+// practice keeps its own website and we connect it to the platform. Launched
+// without a pilot (Luke, 2026-12-11); the fee may rise once real hours are
+// known. The admin plan list (cmcPlans.ts) and the audit (audit/startPick.ts)
+// read these numbers. AI_INFO.connect repeats them in words.
+export const CONNECT_FEE = 495;
+export const CONNECT_PAGE_FEE = 150;
+export const CONNECT = {
+  title: 'Already have a website you like?',
+  summary: `Keep it. For a one-time $${CONNECT_FEE}, we connect your site to the platform instead of building a new one. Your plan and monthly price stay the same.`,
+  includes: [
+    'Our inquiry form on your site, so every request lands in your dashboard with an instant alert and an automatic reply.',
+    "The practice details Google reads (schema markup) and a visit counter, added to your site's settings (most builders allow this on paid plans).",
+    'Short "paste this in" steps for Squarespace, Wix, and WordPress, and a check that confirms each one is working.',
+    'Everything else in your plan: where you show up on Google, your Google profile, referral partners, and your next step each week.',
+  ],
+  tradeoffs: [
+    "Your site's speed and layout stay in your builder. We tell you what to change, and on Done for You we send the exact wording to paste in.",
+    `New pages, like one for each specialty, are $${CONNECT_PAGE_FEE} each, built in your site's own editor.`,
+    "A connected site usually moves more slowly on Google than one we build, because we can't change how it's built. We promise the same work, not the same results.",
+  ],
+  otherBuilders: "Using a different builder? Most can take our form, even if only as a button that opens it. We'll check yours on a call.",
+  credit: `If you decide on a new site later, the $${CONNECT_FEE} counts in full toward the $1,500 build.`,
+  keeps: 'Your website, its builder account, and your domain stay yours, exactly as they are. If you leave, you take our code out and put your own form back.',
+};
+
 export interface Tier {
   key: 'self-guided' | 'done-for-you';
   name: string;
@@ -268,7 +295,7 @@ export const TIERS: Tier[] = [
     forWho: "Counselors who'd rather run their own marketing, with a clear next step every time.",
     promise: 'The whole system. We show you the next step, you take it.',
     highlights: [
-      'Your new website, hosted and kept up to date.',
+      'Your new website, hosted and kept up to date (or your own site, connected).',
       'Your dashboard: every inquiry, where it came from, and how full you are.',
       'Always a clear next step, with guides and templates for each one.',
     ],
@@ -498,6 +525,8 @@ export const AI_INFO = {
   contract: 'Month-to-month, no annual contract',
   // Keep in step with BUILD_INCLUDES (the build covers up to 10 clinicians).
   buildCovers: 'up to 10 clinician pages; 11 or more get a custom quote',
+  connect:
+    'A practice that likes its current website (Squarespace, Wix, WordPress, and most other builders) can keep it instead: a one-time $495 connects the site to the platform (an inquiry form, the practice details Google reads, a visit counter), and the monthly plan and price are the same. New pages on a connected site are $150 each. The $495 counts in full toward a $1,500 build later. A connected site usually moves more slowly on Google than one Therapy Marketing Co. builds.',
   plans: 'Two plans, Self-Guided (the practice takes each step, with the platform showing the next one) and Done for You (Therapy Marketing Co. takes the steps). Each has a solo price and a group price; a group practice is 2 or more clinicians.',
   about:
     'helps counseling, therapy, and psychology practices fill their caseloads. The offer is called The Full Caseload System: five steps that take a practice from being found online to booked sessions, with a dashboard that shows where every new client came from. Practices don\'t have to become marketers: the platform shows what\'s working and the next step to take, or on Done for You, Therapy Marketing Co. takes the steps. It works with solo clinicians and group practices anywhere in the US.',

@@ -12,7 +12,7 @@
 //   there updates every comparison. Keep AI_INFO in step too.
 // - Cells starting with "✓" render a check, "✗" a cross; anything else is a note.
 import {
-  SITE, STEPS, TIERS, BUILD_FEE, GROUP_PRICES, ADDONS, BUILD_INCLUDES, TIER_MATRIX, planPriceLine,
+  SITE, STEPS, TIERS, BUILD_FEE, CONNECT_FEE, CONNECT, GROUP_PRICES, ADDONS, BUILD_INCLUDES, TIER_MATRIX, planPriceLine,
   DATA_PROMISE, HIPAA_ANSWER, AI_INFO, money,
 } from './site';
 
@@ -28,10 +28,10 @@ import {
 // until someone reviews every comparison against the new facts and pastes in
 // the new fingerprint printed in the error. Never update the fingerprint
 // without that review.
-export const REVIEWED_AGAINST = '1qebk5z';
+export const REVIEWED_AGAINST = '18ftaj2';
 const tmcFacts = JSON.stringify({
   SITE: { name: SITE.name, founder: SITE.founder, credential: SITE.credential, licenseState: SITE.licenseState },
-  STEPS, TIERS, BUILD_FEE, GROUP_PRICES, ADDONS, BUILD_INCLUDES, TIER_MATRIX, DATA_PROMISE, HIPAA_ANSWER, AI_INFO,
+  STEPS, TIERS, BUILD_FEE, CONNECT_FEE, CONNECT, GROUP_PRICES, ADDONS, BUILD_INCLUDES, TIER_MATRIX, DATA_PROMISE, HIPAA_ANSWER, AI_INFO,
 });
 let h = 5381;
 for (let i = 0; i < tmcFacts.length; i++) h = ((h * 33) ^ tmcFacts.charCodeAt(i)) >>> 0;
@@ -92,10 +92,10 @@ export const OUR_MONTHLY = `Self-Guided ${planPriceLine(tier('self-guided'))}; D
 const firstYear = (k: string) => money(BUILD_FEE + tier(k).price * 12);
 
 const US = {
-  setup: `${money(BUILD_FEE)} one-time website build`,
+  setup: `${money(BUILD_FEE)} one-time website build, or ${money(CONNECT_FEE)} to connect a site you already have`,
   monthly: OUR_MONTHLY,
   contract: '✓ Month-to-month',
-  leaving: '✓ You keep your website files, your domain (registered in your name), and a full data export anytime',
+  leaving: '✓ You keep your website (the files, or your own site if you connected it), your domain (registered in your name), and a full data export anytime',
   design: '✓ Designed for your practice, never a recolored template',
   seo: '✓ Done for you on Done for You; a step-by-step plan and tracking on Self-Guided',
   gbp: '✓ Managed on Done for You; checklist on Self-Guided',
@@ -185,7 +185,7 @@ function groups(them: Them): CompareGroup[] {
 const SWITCH = 'We move your content, keep your domain, and point your old page addresses to the new ones, so you keep your place on Google.';
 const DATA_FAQ = {
   q: 'What happens to my website and data if I leave Therapy Marketing Co.?',
-  a: "You keep your website files, your domain (registered in your name from day one), and a full export of your data: inquiries, notes, referral partners and review logs. Our platform (the dashboard and its tools) stays with us. There's no contract; plans are month-to-month.",
+  a: "You keep your website files (or your own site, if you connected it), your domain (registered in your name from day one), and a full export of your data: inquiries, notes, referral partners and review logs. Our platform (the dashboard and its tools) stays with us. There's no contract; plans are month-to-month.",
 };
 
 // ---------------------------------------------------------------- the pages
@@ -523,7 +523,7 @@ export const COMPARISONS: Comparison[] = [
     description:
       "Squarespace gives you a beautiful website from $19/mo, and the marketing is yours to do. An objective comparison for counseling practices: price, HIPAA, features and who each fits.",
     published: '2026-12-04',
-    modified: '2026-12-04',
+    modified: '2026-12-11',
     checked: 'December 4, 2026',
     sources: ['squarespace.com/pricing', "Squarespace's help center (HIPAA)"],
     lead:
@@ -539,6 +539,7 @@ export const COMPARISONS: Comparison[] = [
       'You want local search, your Google profile and referral partners worked every month.',
       'You want inquiries tracked and followed up, and new clients counted.',
       'You want guidance from a licensed counselor who knows your ethics code.',
+      `You like your Squarespace site and want the marketing around it (connecting it is ${money(CONNECT_FEE)}).`,
     ],
     groups: groups({
       setup: '✓ None; 14-day free trial',
@@ -569,7 +570,7 @@ export const COMPARISONS: Comparison[] = [
     price: [
       {
         h: 'Price',
-        p: `Squarespace is far cheaper in dollars: about $228 to $1,188 a year billed yearly. Our first year for a solo practice is ${firstYear('self-guided')} on Self-Guided (${money(BUILD_FEE)} build plus ${tier('self-guided').priceLabel} a month). The real cost of a do-it-yourself site is your time: writing, working on Google rankings, your Google profile and referral outreach take hours every month.`,
+        p: `Squarespace is far cheaper in dollars: about $228 to $1,188 a year billed yearly. Our first year for a solo practice is ${firstYear('self-guided')} on Self-Guided (${money(BUILD_FEE)} build plus ${tier('self-guided').priceLabel} a month), or ${money(CONNECT_FEE + tier('self-guided').price * 12)} if you keep your Squarespace site and connect it. The real cost of a do-it-yourself site is your time: writing, working on Google rankings, your Google profile and referral outreach take hours every month.`,
       },
       {
         h: 'HIPAA and forms',
@@ -579,7 +580,7 @@ export const COMPARISONS: Comparison[] = [
     faqs: [
       { q: 'Is Squarespace good for therapists?', a: "For design, yes. It's affordable, easy, and looks professional. What it doesn't do is the marketing: getting found in local search, your Google profile, referral partners and follow-up are up to you." },
       { q: 'Is Squarespace HIPAA compliant?', a: "Squarespace's help center says it does not sign a BAA for its website builder, and its form blocks can't be used as part of a HIPAA-compliant solution (checked December 4, 2026). Acuity Scheduling offers a BAA on its top tier." },
-      { q: 'Can I keep my Squarespace site and still work with you?', a: "Our plans include a website we build and host, so we'd move you off Squarespace. Your domain moves with you and we set up redirects so your rankings carry over." },
+      { q: 'Can I keep my Squarespace site and still work with you?', a: `Yes. ${CONNECT.summary} You'd keep paying Squarespace for the site. ${CONNECT.credit}` },
       { q: 'How much does Squarespace cost for a therapy practice?', a: 'Plans run $19 to $99 a month billed yearly, or $25 to $139 month to month (checked December 4, 2026). Scheduling through Acuity is separate.' },
       DATA_FAQ,
     ],
@@ -599,7 +600,7 @@ export const COMPARISONS: Comparison[] = [
     description:
       'Wix lets you build a website free or from $17/mo, with booking built in. An objective comparison for counseling practices: price, features, and who each fits.',
     published: '2026-12-04',
-    modified: '2026-12-04',
+    modified: '2026-12-11',
     checked: 'December 4, 2026',
     sources: ['wix.com/plans (US prices)', "Wix's security page"],
     lead:
@@ -615,6 +616,7 @@ export const COMPARISONS: Comparison[] = [
       'You want to show up in local Google search and Maps.',
       'You want inquiries tracked and followed up, and new clients counted.',
       'You want guidance from a licensed counselor who knows your ethics code.',
+      `You like your Wix site and want the marketing around it (connecting it is ${money(CONNECT_FEE)}).`,
     ],
     groups: groups({
       setup: '✓ None; a free plan is available',
@@ -645,7 +647,7 @@ export const COMPARISONS: Comparison[] = [
     price: [
       {
         h: 'Price',
-        p: `Wix costs much less in dollars: free, or $17 to $159 a month billed yearly and paid up front. Our first year for a solo practice is ${firstYear('self-guided')} on Self-Guided. The cost of a do-it-yourself site is the hours it takes each month to write, rank, and follow up.`,
+        p: `Wix costs much less in dollars: free, or $17 to $159 a month billed yearly and paid up front. Our first year for a solo practice is ${firstYear('self-guided')} on Self-Guided, or ${money(CONNECT_FEE + tier('self-guided').price * 12)} if you keep your Wix site and connect it. The cost of a do-it-yourself site is the hours it takes each month to write, rank, and follow up.`,
       },
       { h: 'Support', p: 'Wix offers 24/7 customer care for the platform. We support by email, with a monthly call with Luke on Done for You, about your marketing rather than the software.' },
     ],
@@ -654,6 +656,7 @@ export const COMPARISONS: Comparison[] = [
       { q: 'Is Wix HIPAA compliant?', a: "Wix's security page mentions a BAA for healthcare businesses, but doesn't say which products it covers (checked December 4, 2026). Ask Wix directly before collecting any health information, and keep clinical records in your EHR." },
       { q: 'How much does Wix cost?', a: 'There is a free plan, and paid plans from $17 to $159 a month, priced yearly and paid up front (US prices, checked December 4, 2026).' },
       { q: 'Can I move from Wix to Therapy Marketing Co.?', a: "Yes. We build your new site, move your content, keep your domain, and set up redirects so the rankings you have carry over." },
+      { q: 'Can I keep my Wix site and still work with you?', a: `Yes. ${CONNECT.summary} You'd keep paying Wix for the site. ${CONNECT.credit}` },
       DATA_FAQ,
     ],
     switching: SWITCH,

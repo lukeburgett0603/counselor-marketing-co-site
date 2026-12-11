@@ -1,6 +1,6 @@
 ---
 // The one-line plan summary used on audience pages. Prices from site.ts.
-import { TIERS, BUILD_FEE, money } from '../../lib/site';
+import { TIERS, BUILD_FEE, CONNECT_FEE, money } from '../../lib/site';
 
 interface Props { size?: 'solo' | 'group' }
 const { size = 'solo' } = Astro.props;
@@ -19,7 +19,7 @@ import Ph from './Ph.astro';
       ))}
     </ul>
     <p class="text-[15px] text-muted">
-      All start with a {money(BUILD_FEE)} build.
+      All start with a {money(BUILD_FEE)} build, or {money(CONNECT_FEE)} to connect a site you already have.
       <a href={withBase(size === 'group' ? '/pricing?size=group' : '/pricing')} class="link-arrow ml-2">Compare plans <Ph name="arrow-right" class="size-4" /></a>
     </p>
   </div>

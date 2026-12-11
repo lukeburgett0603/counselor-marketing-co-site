@@ -1,7 +1,7 @@
 // /pricing.md: every price in plain text for AI assistants
 // (rebuild/ai-seo-and-schema.md). Built from site.ts, same as /pricing.
 import type { APIRoute } from 'astro';
-import { SITE, TIERS, ADDONS, BUILD_FEE, BUILD_INCLUDES, TIER_MATRIX, DATA_PROMISE, HIPAA_ANSWER, GROUP_MIN, money } from '../lib/site';
+import { SITE, TIERS, ADDONS, BUILD_FEE, CONNECT_FEE, CONNECT, BUILD_INCLUDES, TIER_MATRIX, DATA_PROMISE, HIPAA_ANSWER, GROUP_MIN, money } from '../lib/site';
 import { withBase } from '../lib/url';
 
 export const GET: APIRoute = ({ site }) => {
@@ -10,7 +10,7 @@ export const GET: APIRoute = ({ site }) => {
     return `### ${t.name}${t.recommended ? ' (recommended)' : ''}
 - Solo practice: ${t.priceLabel}/mo
 - Group practice (${GROUP_MIN} or more clinicians): ${t.groupPriceLabel}/mo. ${t.groupNote ?? ''}
-- Plus a ${money(BUILD_FEE)} one-time website build
+- Plus a ${money(BUILD_FEE)} one-time website build, or ${money(CONNECT_FEE)} to connect a site you already have
 - For: ${t.forWho}
 ${t.lead ? `- ${t.lead}\n` : ''}${t.features.map((f) => `  - ${f}`).join('\n')}
 - Groups also get:
@@ -27,6 +27,18 @@ ${tiers}
 
 ## Every plan starts with a ${money(BUILD_FEE)} website build
 ${BUILD_INCLUDES.map((b) => `- ${b}`).join('\n')}
+
+## ${CONNECT.title}
+
+${CONNECT.summary}
+
+What connecting adds:
+${CONNECT.includes.map((b) => `- ${b}`).join('\n')}
+
+What to know first:
+${CONNECT.tradeoffs.map((b) => `- ${b}`).join('\n')}
+
+${CONNECT.otherBuilders} ${CONNECT.credit} ${CONNECT.keeps}
 
 ## What each plan includes, by step
 

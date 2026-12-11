@@ -9,7 +9,7 @@
 // the sitemap is missing here. So a new page either joins the menu/footer
 // (and appears automatically) or gets added to EXTRA below.
 import type { APIRoute } from 'astro';
-import { SITE, AI_INFO, TIERS, BUILD_FEE, planPriceLine, NAV, FOOTER, money, FREEDOM_CONVERSION, type NavLink } from '../lib/site';
+import { SITE, AI_INFO, TIERS, BUILD_FEE, CONNECT_FEE, planPriceLine, NAV, FOOTER, money, FREEDOM_CONVERSION, type NavLink } from '../lib/site';
 import { COMPARISONS } from '../lib/compare';
 import { getPublishedPages } from '../lib/pages';
 import { withBase } from '../lib/url';
@@ -61,7 +61,7 @@ export const GET: APIRoute = async ({ site }) => {
   const key = section('Key pages', [
     line({ label: 'AI info', href: '/ai-info' }),
     line({ label: 'How It Works', href: '/how-it-works' }),
-    line({ label: 'Pricing', href: '/pricing' }, `${tiers}, plus a ${money(BUILD_FEE)} build ([plain text](${u('/pricing.md')}))`),
+    line({ label: 'Pricing', href: '/pricing' }, `${tiers}, plus a ${money(BUILD_FEE)} build or ${money(CONNECT_FEE)} to connect an existing site ([plain text](${u('/pricing.md')}))`),
     ...EXTRA.map((l) => line(l)),
     line({ label: 'Results', href: '/results' }),
     line({ label: 'Your Data Is Yours', href: '/your-data' }),

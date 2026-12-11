@@ -10,15 +10,26 @@ import Faq from '../components/site/Faq.astro';
 import CtaBand from '../components/site/CtaBand.astro';
 import TestimonialSlot from '../components/site/TestimonialSlot.astro';
 import Ph from '../components/site/Ph.astro';
-import { TIERS, ADDONS, BUILD_FEE, BUILD_INCLUDES, BUILD_SUMMARY, TIER_MATRIX, GROUP_PRICES, GROUP_MIN, GROUP_MAX, SITE, HIPAA_ANSWER, money, FREEDOM_CONVERSION } from '../lib/site';
+import { TIERS, ADDONS, BUILD_FEE, CONNECT_FEE, CONNECT, BUILD_INCLUDES, BUILD_SUMMARY, TIER_MATRIX, GROUP_PRICES, GROUP_MIN, GROUP_MAX, SITE, HIPAA_ANSWER, money, FREEDOM_CONVERSION } from '../lib/site';
 import { withBase } from '../lib/url';
 import { rootUrl, pricingService } from '../lib/siteSchema';
 
 const path = '/pricing';
 const [sg, dfy] = TIERS;
 const description =
-  `Transparent pricing for counseling practices. Two plans, each for solo or group practices: Self-Guided ${sg.priceLabel} or ${sg.groupPriceLabel}/mo, Done for You ${dfy.priceLabel} or ${dfy.groupPriceLabel}/mo, plus a ${money(BUILD_FEE)} website build. Month-to-month.`;
+  `Transparent pricing for counseling practices. Two plans, each for solo or group practices: Self-Guided ${sg.priceLabel} or ${sg.groupPriceLabel}/mo, Done for You ${dfy.priceLabel} or ${dfy.groupPriceLabel}/mo, plus a ${money(BUILD_FEE)} website build (or ${money(CONNECT_FEE)} to connect your own site). Month-to-month.`;
 const top = GROUP_PRICES[GROUP_PRICES.length - 1];
+
+// "What one new client is worth" (illustrative, never a promise). Yearly costs
+// come from the solo plan prices, so a price change updates the math.
+const SESSION_FEE = 130;
+const SESSIONS = 20;
+const CLIENT_VALUE = SESSION_FEE * SESSIONS;
+// Whole clients needed to cover a year (rounded up, so the claim always holds).
+const clientsFor = (year: number) => Math.ceil(year / CLIENT_VALUE);
+const worth = (plan: string, month: number) => ({ plan, month, year: month * 12 });
+const worthSolo = [worth('Self-Guided', sg.price), worth('Done for You', dfy.price)];
+const worthGroup = [worth(`Self-Guided (up to ${GROUP_MAX} clinicians)`, sg.groupPrice), worth(`Done for You (${GROUP_PRICES[1].label})`, dfy.groupPrice)];
 
 const faqs = [
   {
@@ -30,6 +41,10 @@ const faqs = [
     a: 'You keep your website (as files you can host anywhere), your domain, and a full export of your data: inquiries, notes, referral partners, reviews, everything. The dashboard software stays with us. You can download your data any time, not only when you leave.',
   },
   { q: 'Is there a contract?', a: 'No. Every plan is month-to-month.' },
+  {
+    q: 'Do I have to replace my current website?',
+    a: `No. ${CONNECT.summary} ${CONNECT.credit}`,
+  },
   {
     q: 'How long until I get new clients?',
     a: 'Referrals and Google Ads can bring inquiries within weeks. Search builds over months. Your audit shows which to lean on first.',
@@ -95,12 +110,12 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
           <p class="mt-4 font-medium text-ink">{t.promise}</p>
           <div class="size-solo">
             <p class="mt-6 font-mono text-4xl font-medium tracking-tight text-ink">{t.priceLabel}<span class="text-lg text-muted">/mo</span></p>
-            <p class="mt-1 text-sm text-muted">One clinician. Plus a {money(BUILD_FEE)} website build.</p>
+            <p class="mt-1 text-sm text-muted">One clinician. Plus a {money(BUILD_FEE)} website build, or {money(CONNECT_FEE)} to connect your own site.</p>
           </div>
           <div class="size-group">
             <p class="mt-6 font-mono text-4xl font-medium tracking-tight text-ink">{t.groupPriceLabel}<span class="text-lg text-muted">/mo</span></p>
             <p class="mt-1 text-sm text-muted">{t.groupNote}</p>
-            <p class="text-sm text-muted">Plus a {money(BUILD_FEE)} website build.</p>
+            <p class="text-sm text-muted">Plus a {money(BUILD_FEE)} website build, or {money(CONNECT_FEE)} to connect your own site.</p>
           </div>
           <a href={withBase(`${SITE.auditPath}?plan=${t.key}`)} data-plan={t.key} class:list={['plan-cta mt-6', t.recommended ? 'btn-primary' : 'btn-secondary']}>{t.cta}</a>
           <div class="mt-7 flex flex-1 flex-col border-t border-line pt-6">
@@ -127,29 +142,47 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
     <TestimonialSlot slot="pricing" class="mt-8 max-w-2xl" />
   </section>
 
-  <Section>
-    <div class="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-16">
-      <div>
-        <h2 class="h2">What one new client is worth</h2>
-        <p class="mt-5 text-[17px] text-muted">
-          <em>Illustrative example, not a promise:</em> at $130 a session and 20 sessions over a course of treatment, one new client
-          is worth about $2,600. Done for You costs $9,600 a year, so about four new clients covers it. Most practices with open
-          spots need far more than four.
-        </p>
-        <a href={withBase('/caseload-calculator')} class="link-arrow mt-5">Run your own numbers in the Caseload Calculator <Ph name="arrow-right" class="size-4" /></a>
-      </div>
-      <dl class="card grid grid-cols-2 divide-x divide-line self-center">
-        <div class="p-6">
-          <dt class="text-sm text-muted">One new client (illustrative)</dt>
-          <dd class="mt-1 font-mono text-3xl font-medium tracking-tight text-ink">$2,600</dd>
-        </div>
-        <div class="p-6">
-          <dt class="text-sm text-muted">Done for You, per year</dt>
-          <dd class="mt-1 font-mono text-3xl font-medium tracking-tight text-ink">$9,600</dd>
-        </div>
-      </dl>
+  <section class="wrap py-14 lg:py-20" data-size="solo" id="worth">
+    <h2 class="h2">How many new clients pay for your plan</h2>
+    <p class="mt-4 max-w-[62ch] text-[17px] text-muted">
+      <em>Illustrative example, not a promise:</em> at ${SESSION_FEE} a session and {SESSIONS} sessions over a course of treatment, one new client
+      is worth about {money(CLIENT_VALUE)}.
+    </p>
+    <div class="mt-6 inline-flex rounded-control border border-line bg-surface p-1" role="group" aria-label="Practice size">
+      <button type="button" class="size-btn rounded-[6px] px-4 py-1.5 text-[15px] font-medium" data-size-btn="solo" aria-pressed="true">Solo</button>
+      <button type="button" class="size-btn rounded-[6px] px-4 py-1.5 text-[15px] font-medium" data-size-btn="group" aria-pressed="false">Group ({GROUP_MIN}+ clinicians)</button>
     </div>
-  </Section>
+    {[
+      { size: 'solo', label: 'For a solo practice', items: worthSolo },
+      { size: 'group', label: `For a group practice (${GROUP_MIN} or more clinicians)`, items: worthGroup },
+    ].map((v) => (
+      <div class={`size-${v.size}`}>
+        <p class="mt-6 text-sm font-medium uppercase tracking-wide text-muted">{v.label}</p>
+        <div class="mt-3 grid max-w-4xl gap-4 sm:grid-cols-2">
+          {v.items.map((w) => (
+            <div class="card p-6">
+              <p class="font-semibold text-ink">{w.plan}</p>
+              <p class="mt-3 flex items-baseline gap-2">
+                <span class="font-mono text-5xl font-medium tracking-tight text-ink">{clientsFor(w.year)}</span>
+                <span class="text-[17px] text-ink">new client{clientsFor(w.year) === 1 ? '' : 's'} a year {clientsFor(w.year) === 1 ? 'covers' : 'cover'} it</span>
+              </p>
+              <p class="mt-3 text-[15px] text-muted">{money(w.month)} a month is {money(w.year)} a year.</p>
+            </div>
+          ))}
+        </div>
+        {v.size === 'group' && (
+          <p class="mt-4 max-w-[62ch] text-[15px] text-muted">
+            That's new clients across your whole team, not per clinician. Done for You for {top.label} is {money(top.price)} a month:
+            {' '}{clientsFor(top.price * 12)} new clients a year cover it.
+          </p>
+        )}
+      </div>
+    ))}
+    <p class="mt-4 max-w-[62ch] text-[15px] text-muted">
+      Monthly plan only. The one-time {money(BUILD_FEE)} build (or {money(CONNECT_FEE)} to connect your own site) is separate.
+    </p>
+    <a href={withBase('/caseload-calculator')} class="link-arrow mt-5">Run your own numbers in the Caseload Calculator <Ph name="arrow-right" class="size-4" /></a>
+  </section>
 
   <Section title={`What's in the ${money(BUILD_FEE)} website build (every plan)`}>
     <Checks items={BUILD_SUMMARY} class="max-w-3xl" />
@@ -157,6 +190,23 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
       <summary class="cursor-pointer font-medium text-ink">The full build list</summary>
       <Checks items={BUILD_INCLUDES} class="mt-4" />
     </details>
+  </Section>
+
+  <Section title={CONNECT.title} id="connect">
+    <p class="max-w-3xl text-[17px] text-muted">{CONNECT.summary}</p>
+    <div class="mt-8 grid max-w-5xl gap-8 lg:grid-cols-2">
+      <div>
+        <h3 class="h3">What connecting adds</h3>
+        <Checks items={CONNECT.includes} class="mt-4" />
+      </div>
+      <div>
+        <h3 class="h3">What to know first</h3>
+        <ul class="mt-4 space-y-3 text-[15px] text-muted">
+          {CONNECT.tradeoffs.map((t) => <li class="flex gap-2.5"><Ph name="info" class="mt-1 size-4 shrink-0 text-muted" />{t}</li>)}
+        </ul>
+      </div>
+    </div>
+    <p class="mt-6 max-w-3xl text-[15px] text-muted">{CONNECT.otherBuilders} {CONNECT.credit} {CONNECT.keeps}</p>
   </Section>
 
   <Section title="Everything each plan includes, by step" id="included">
@@ -229,18 +279,20 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
     }
   </style>
   <script>
+    // One Solo | Group choice for the whole page: the plan cards and the
+    // "How many new clients" section switch together.
     const root = document.getElementById('plans');
     if (root) {
       const set = (size: string) => {
-        root.dataset.size = size;
-        root.querySelectorAll<HTMLButtonElement>('[data-size-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sizeBtn === size)));
+        document.querySelectorAll<HTMLElement>('#plans, #worth').forEach((el) => (el.dataset.size = size));
+        document.querySelectorAll<HTMLButtonElement>('[data-size-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sizeBtn === size)));
         root.querySelectorAll<HTMLAnchorElement>('.plan-cta').forEach((a) => {
           const url = new URL(a.href);
           url.searchParams.set('plan', size === 'group' ? `${a.dataset.plan}-group` : a.dataset.plan!);
           a.href = url.toString();
         });
       };
-      root.querySelectorAll<HTMLButtonElement>('[data-size-btn]').forEach((b) => b.addEventListener('click', () => set(b.dataset.sizeBtn!)));
+      document.querySelectorAll<HTMLButtonElement>('[data-size-btn]').forEach((b) => b.addEventListener('click', () => set(b.dataset.sizeBtn!)));
       if (new URLSearchParams(location.search).get('size') === 'group') set('group');
     }
   </script>

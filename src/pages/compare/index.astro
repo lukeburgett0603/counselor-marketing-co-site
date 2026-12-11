@@ -8,7 +8,7 @@ import Checks from '../../components/site/Checks.astro';
 import CtaBand from '../../components/site/CtaBand.astro';
 import Ph from '../../components/site/Ph.astro';
 import { COMPARISONS, OUR_MONTHLY } from '../../lib/compare';
-import { BUILD_FEE, money } from '../../lib/site';
+import { BUILD_FEE, CONNECT_FEE, money } from '../../lib/site';
 import { withBase } from '../../lib/url';
 import { rootUrl, itemList } from '../../lib/siteSchema';
 
@@ -51,7 +51,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
       head={['', 'Best for', 'Price (checked)', 'Who does the work', 'What it reports']}
       rows={[
         ...COMPARISONS.map((c) => [`<a href="${withBase(`/compare/${c.slug}`)}" class="hover:text-accent">${c.kind === 'other' ? c.name : c.name.replace(/'s website builder$/, ' website')}</a>`, c.hub.bestFor, c.hub.price, c.hub.who, c.hub.measures]),
-        ['<span class="text-accent">Therapy Marketing Co.</span>', 'Practices with open spots that want the whole system', `${OUR_MONTHLY} + ${money(BUILD_FEE)} build`, 'You or us', 'New clients and caseload'],
+        ['<span class="text-accent">Therapy Marketing Co.</span>', 'Practices with open spots that want the whole system', `${OUR_MONTHLY} + ${money(BUILD_FEE)} build (or ${money(CONNECT_FEE)} to connect your own site)`, 'You or us', 'New clients and caseload'],
       ]}
     />
     <p class="mt-4 text-sm text-muted">Each company's prices were checked on its own website on the date shown on its comparison page. Check their sites for current pricing.</p>
