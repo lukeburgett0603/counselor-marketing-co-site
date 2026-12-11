@@ -253,20 +253,24 @@ export function renderAudit(d: AuditData, icons: Icons, opts: { contactHref: str
   const sgFee = showStart && CONNECT_IN_AUDIT && start?.pick === 'connect'
     ? `plus a one-time $${CONNECT_FEE} to connect your site, or $1,500 for a new one`
     : 'plus a one-time $1,500 website build';
+  const dfyFee = sgFee.startsWith('plus a one-time $' + CONNECT_FEE) ? `, ${sgFee}` : '';
+  const sgBody = dfyFee
+    ? 'We connect the platform to your site (or build a new one); you take each step with a plan, tools, and tracking.'
+    : 'We build your new site and give you the platform; you take each step with a plan, tools, and tracking.';
   const options = `<section id="options" class="wrap scroll-mt-28 py-12">
     <h2 class="h2">Your options</h2>
     <p class="lede mt-3 max-w-[58ch]">Everything in this audit is yours to use, however you choose to do it.</p>
     <div class="mt-8 grid gap-4 lg:grid-cols-3">
       <div class="card p-6"><p class="font-semibold text-ink">Do it yourself</p><p class="mt-1 text-sm font-medium text-accent">Free</p><p class="mt-3 text-[15px] text-muted">Start with the three changes at the top of this page, and work through each section's steps. Come back to this page anytime.</p></div>
-      <div class="card p-6"><p class="font-semibold text-ink">${esc(sgp.label)}</p><p class="mt-1 text-sm font-medium text-accent">${esc(sgp.price)}, ${sgFee}</p><p class="mt-3 text-[15px] text-muted">We build your new site and give you the platform; you take each step with a plan, tools, and tracking.</p></div>
-      <div class="card border-accent p-6"><p class="font-semibold text-ink">${esc(price.label)}</p><p class="mt-1 text-sm font-medium text-accent">${esc(price.price)}</p><p class="mt-3 text-[15px] text-muted">We run the system; you see the clients. Everything in Self-Guided, plus we do the work in every step above.</p></div>
+      <div class="card p-6"><p class="font-semibold text-ink">${esc(sgp.label)}</p><p class="mt-1 text-sm font-medium text-accent">${esc(sgp.price)}, ${sgFee}</p><p class="mt-3 text-[15px] text-muted">${sgBody}</p></div>
+      <div class="card border-accent p-6"><p class="font-semibold text-ink">${esc(price.label)}</p><p class="mt-1 text-sm font-medium text-accent">${esc(price.price)}${dfyFee}</p><p class="mt-3 text-[15px] text-muted">We run the system; you see the clients. Everything in Self-Guided, plus we do the work in every step above.</p></div>
     </div>
     ${startBlock}
     ${count != null ? `<p class="mt-4 text-sm text-muted">We counted about ${count} counselor${count === 1 ? '' : 's'} on your site, so we showed ${count >= 2 ? 'group' : 'solo'} pricing. If that's off, <a href="${esc(opts.pricingHref)}" class="link-arrow">see all plans and pricing</a></p>` : ''}
     <ul class="mt-6 max-w-[70ch] space-y-2 text-[15px] text-muted">
       <li>Month-to-month. No contract.</li>
       <li>Your data is yours: download it anytime, and it always goes with you. If you leave, you keep your website and domain; our platform (dashboard, CRM, automations) stays with us.</li>
-      <li>Keeping your domain: your new site uses the domain you already have, registered in your name, and we set up redirects from your old pages so you keep what you've built in Google.</li>
+      <li>${dfyFee ? 'Keeping your site: your website, its builder account and your domain stay yours, exactly as they are. We add our inquiry form and a few lines of code. If you leave, you take those out and put your own form back.' : 'Keeping your domain: your new site uses the domain you already have, registered in your name, and we set up redirects from your old pages so you keep what you&#39;ve built in Google.'}</li>
     </ul>
     <div class="mt-6 flex flex-col gap-3 sm:flex-row">
       <a href="${esc(opts.contactHref)}" class="btn-primary">Talk it through with Luke</a>
