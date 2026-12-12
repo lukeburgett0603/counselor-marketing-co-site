@@ -10,7 +10,7 @@ import Faq from '../components/site/Faq.astro';
 import CtaBand from '../components/site/CtaBand.astro';
 import TestimonialSlot from '../components/site/TestimonialSlot.astro';
 import Ph from '../components/site/Ph.astro';
-import { TIERS, ADDONS, BUILD_FEE, CONNECT_FEE, CONNECT, BUILD_INCLUDES, BUILD_SUMMARY, TIER_MATRIX, GROUP_PRICES, GROUP_MIN, GROUP_MAX, SITE, HIPAA_ANSWER, money, FREEDOM_CONVERSION } from '../lib/site';
+import { TIERS, ADDONS, BUILD_FEE, CONNECT_FEE, CONNECT, BUILD_INCLUDES, BUILD_SUMMARY, TIER_MATRIX, GROUP_PRICES, GROUP_MIN, GROUP_MAX, SITE, HIPAA_ANSWER, money, FREEDOM_CONVERSION, FREEDOM_DISCLOSURE } from '../lib/site';
 import { withBase } from '../lib/url';
 import { rootUrl, pricingService } from '../lib/siteSchema';
 
@@ -137,7 +137,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
     </p>
     <ul class="mt-8 flex flex-col gap-3 border-y border-line py-5 text-[15px] text-muted md:flex-row md:gap-10">
       <li class="flex gap-2"><Ph name="certificate" class="mt-0.5 size-5 text-accent" />Built by a licensed counselor.</li>
-      <li class="flex gap-2"><Ph name="chart-line-up" class="mt-0.5 size-5 text-accent" />Freedom Counseling Services: {FREEDOM_CONVERSION.rate} of inquiries became clients.</li>
+      <li class="flex gap-2"><Ph name="chart-line-up" class="mt-0.5 size-5 text-accent" />Freedom Counseling Services: {FREEDOM_CONVERSION.rate} of inquiries became clients. {FREEDOM_DISCLOSURE}</li>
     </ul>
     <TestimonialSlot slot="pricing" class="mt-8 max-w-2xl" />
   </section>

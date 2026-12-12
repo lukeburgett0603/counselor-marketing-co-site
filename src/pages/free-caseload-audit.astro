@@ -7,7 +7,7 @@ import Section from '../components/site/Section.astro';
 import Faq from '../components/site/Faq.astro';
 import TestimonialSlot from '../components/site/TestimonialSlot.astro';
 import Ph from '../components/site/Ph.astro';
-import { STEPS, SITE, FREEDOM_CONVERSION } from '../lib/site';
+import { STEPS, SITE, FREEDOM_CONVERSION, FREEDOM_DISCLOSURE } from '../lib/site';
 import { rootUrl, service } from '../lib/siteSchema';
 
 const path = '/free-caseload-audit';
@@ -24,7 +24,7 @@ const covers = [
 const faqs = [
   { q: 'Is it really free?', a: 'Yes. No card, no obligation, and no pressure call unless you ask for one.' },
   { q: 'What do you need from me?', a: 'Just the form. We research everything else from public information.' },
-  { q: 'Will you contact me afterward?', a: "We'll send your audit and one follow-up. That's it." },
+  { q: 'Will you contact me afterward?', a: "We'll send your audit, then a few short emails, each walking through one step of your plan. Every one has an unsubscribe link, and a reply goes straight to Luke." },
   {
     q: "What if I don't have a website yet?",
     a: 'Put your practice name and city in that field instead. The audit covers where you rank on Google, who holds the top spots near you, and your referral options.',
@@ -97,7 +97,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
           { i: 'magnifying-glass', t: 'Every finding is checked, never guessed.', d: "Rankings come from a live Google check and real search data. Speed comes from Google's own test. Everything about your site comes from its own code." },
           { i: 'scales', t: 'Built on a counselor\'s method.', d: "Luke, a licensed counselor, wrote every finding with your ethics code in mind, so the advice never puts your license at risk." },
           { i: 'hand-heart', t: 'Yours to keep.', d: 'Use the plan with us, on your own, or with someone else.' },
-          { i: 'chart-line-up', t: 'Proof, not promises.', d: `Freedom Counseling Services: ${FREEDOM_CONVERSION.rate} of inquiries became clients (${FREEDOM_CONVERSION.detail}).` },
+          { i: 'chart-line-up', t: 'Proof, not promises.', d: `Freedom Counseling Services: ${FREEDOM_CONVERSION.rate} of inquiries became clients (${FREEDOM_CONVERSION.detail}). ${FREEDOM_DISCLOSURE}` },
         ].map((b) => (
           <li class="flex gap-4 py-6">
             <Ph name={b.i} class="mt-0.5 size-6 text-accent" />

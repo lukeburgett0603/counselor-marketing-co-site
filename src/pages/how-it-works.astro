@@ -9,7 +9,7 @@ import Faq from '../components/site/Faq.astro';
 import CtaBand from '../components/site/CtaBand.astro';
 import ProductShot from '../components/site/ProductShot.astro';
 import Ph from '../components/site/Ph.astro';
-import { STEPS, FREEDOM_CONVERSION } from '../lib/site';
+import { STEPS, FREEDOM_CONVERSION, FREEDOM_DISCLOSURE } from '../lib/site';
 import { withBase } from '../lib/url';
 import { rootUrl, service } from '../lib/siteSchema';
 
@@ -38,7 +38,7 @@ const detail = [
       'Keep every page fast on any phone.',
     ],
     see: 'How many visits turn into inquiries, and which pages bring them.',
-    note: ['Proof', `Freedom Counseling Services: ${FREEDOM_CONVERSION.rate} of inquiries became clients (${FREEDOM_CONVERSION.detail}).`],
+    note: ['Proof', `Freedom Counseling Services: ${FREEDOM_CONVERSION.rate} of inquiries became clients (${FREEDOM_CONVERSION.detail}). ${FREEDOM_DISCLOSURE}`],
     shot: 'freedom-home',
   },
   {

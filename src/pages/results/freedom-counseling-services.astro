@@ -14,7 +14,7 @@ import DataTable from '../../components/site/DataTable.astro';
 import TestimonialSlot from '../../components/site/TestimonialSlot.astro';
 import CtaBand from '../../components/site/CtaBand.astro';
 import { rootUrl, article } from '../../lib/siteSchema';
-import { FREEDOM_CONVERSION, FREEDOM_COUNSELORS, FREEDOM_RESULTS as R } from '../../lib/site';
+import { FREEDOM_CONVERSION, FREEDOM_COUNSELORS, FREEDOM_RESULTS as R, FREEDOM_DISCLOSURE } from '../../lib/site';
 
 const path = '/results/freedom-counseling-services';
 const pct = R.inquiries.change.slice(1);
@@ -95,7 +95,7 @@ const inquiries = [
         <p class="mt-3 text-[17px] text-muted">
           Freedom Counseling Services is a Christian counseling practice in Louisville, Kentucky, with {FREEDOM_COUNSELORS} counselors. They see adults,
           couples, families and teens for anxiety, depression, grief, trauma and EMDR, OCD, and faith questions, in person and by
-          telehealth.
+          telehealth. {FREEDOM_DISCLOSURE}
         </p>
       </div>
       <div>

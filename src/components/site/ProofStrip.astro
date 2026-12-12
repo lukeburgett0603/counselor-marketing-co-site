@@ -1,5 +1,5 @@
 ---
-import { SITE, FREEDOM_CONVERSION } from '../../lib/site';
+import { SITE, FREEDOM_CONVERSION, FREEDOM_DISCLOSURE } from '../../lib/site';
 import Ph from './Ph.astro';
 ---
 
@@ -11,7 +11,7 @@ import Ph from './Ph.astro';
     </li>
     <li class="flex gap-3 border-t border-line py-5 text-[15px] text-muted md:border-r md:border-t-0 md:px-6">
       <Ph name="chart-line-up" class="mt-0.5 size-5 text-accent" />
-      <span><b class="font-medium text-ink">Freedom Counseling Services:</b> {FREEDOM_CONVERSION.rate} of inquiries became clients.</span>
+      <span><b class="font-medium text-ink">Freedom Counseling Services:</b> {FREEDOM_CONVERSION.rate} of inquiries became clients. {FREEDOM_DISCLOSURE}</span>
     </li>
     <li class="flex gap-3 border-t border-line py-5 text-[15px] text-muted md:border-t-0 md:pl-6">
       <Ph name="download-simple" class="mt-0.5 size-5 text-accent" />

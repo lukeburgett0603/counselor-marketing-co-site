@@ -9,8 +9,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Section from '../components/site/Section.astro';
 import {
   SITE, STEPS, TIERS, BUILD_FEE, GROUP_PRICES, planPriceLine, ADDONS, DATA_PROMISE, HIPAA_ANSWER,
-  FREEDOM_RESULTS, FREEDOM_CONVERSION, AI_INFO, money,
-} from '../lib/site';
+  FREEDOM_RESULTS, FREEDOM_CONVERSION, AI_INFO, money, FREEDOM_DISCLOSURE } from '../lib/site';
 import { withBase } from '../lib/url';
 import { rootUrl, webPage } from '../lib/siteSchema';
 
@@ -103,7 +102,7 @@ const guidance = [
       Four weeks after its new site launched (as of {r.asOf}): first-page Google rankings went from {r.firstPage.before} to
       {r.firstPage.now} of {r.firstPage.of} tracked searches ({r.topThree.now} in the top 3), and inquiries were {r.inquiries.change}
       against its January to July 2026 monthly average. {FREEDOM_CONVERSION.rate} of its inquiries became clients ({FREEDOM_CONVERSION.detail}).
-      These are one practice's results, not a promise. <a href={withBase('/results')}>Results</a>
+      These are one practice's results, not a promise. {FREEDOM_DISCLOSURE} <a href={withBase('/results')}>Results</a>
     </p>
 
     <h2>What {SITE.name} does not do</h2>

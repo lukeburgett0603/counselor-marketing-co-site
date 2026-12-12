@@ -44,6 +44,10 @@ export const FREEDOM_CONVERSION = {
 // (five since Sophie Bowman left, 2026-11-25).
 export const FREEDOM_COUNSELORS = 'five';
 
+// Shown wherever Freedom's results appear (Luke, 2026-12-11): Luke is one of
+// Freedom's counselors, and buyers should hear that from us first.
+export const FREEDOM_DISCLOSURE = 'Our founder, Luke Burgett, is also a counselor at Freedom.';
+
 export const FREEDOM_RESULTS = {
   asOf: 'November 10, 2026',
   firstPage: { before: 3, now: 19, of: 76 },

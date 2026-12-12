@@ -13,7 +13,7 @@ import Faq from '../components/site/Faq.astro';
 import CtaBand from '../components/site/CtaBand.astro';
 import Ph from '../components/site/Ph.astro';
 import { withBase } from '../lib/url';
-import { FREEDOM_CONVERSION, FREEDOM_COUNSELORS } from '../lib/site';
+import { FREEDOM_CONVERSION, FREEDOM_COUNSELORS, FREEDOM_DISCLOSURE } from '../lib/site';
 import { rootUrl, service } from '../lib/siteSchema';
 
 const path = '/therapist-website-copywriting';
@@ -82,7 +82,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
         <p class="mt-3 text-[17px] text-muted">
           Each of Freedom's {FREEDOM_COUNSELORS} counselors has a page written around the clients they see, and each specialty has a page written for
           the person searching for that help. Getting more inquiries matters, but so does who they are: the right people, who already
-          know Freedom is a fit when they reach out.
+          know Freedom is a fit when they reach out. {FREEDOM_DISCLOSURE}
         </p>
         <a href={withBase('/results/freedom-counseling-services')} class="link-arrow mt-5">See Freedom's story <Ph name="arrow-right" class="size-4" /></a>
       </div>

@@ -13,7 +13,7 @@ import Ph from '../components/site/Ph.astro';
 import { Image } from 'astro:assets';
 import headshot from '../assets/luke-burgett.webp';
 import { withBase } from '../lib/url';
-import { SITE, FREEDOM_CONVERSION, FREEDOM_COUNSELORS } from '../lib/site';
+import { SITE, FREEDOM_CONVERSION, FREEDOM_COUNSELORS, FREEDOM_DISCLOSURE } from '../lib/site';
 import { rootUrl, service } from '../lib/siteSchema';
 
 const path = '/christian-counseling-marketing';
@@ -89,7 +89,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
         <p class="mt-5 text-[17px] text-muted">
           A Christian counseling practice in Louisville with {FREEDOM_COUNSELORS} counselors. Their new site presents faith-integrated care alongside
           each counselor's clinical specialties. {FREEDOM_CONVERSION.rate} of their inquiries have become clients
-          ({FREEDOM_CONVERSION.detail}).
+          ({FREEDOM_CONVERSION.detail}). {FREEDOM_DISCLOSURE}
         </p>
         <a href={withBase('/results/freedom-counseling-services')} class="link-arrow mt-5">Read Freedom's story <Ph name="arrow-right" class="size-4" /></a>
       </div>

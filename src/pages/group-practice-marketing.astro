@@ -8,7 +8,7 @@ import ProductShot from '../components/site/ProductShot.astro';
 import Faq from '../components/site/Faq.astro';
 import CtaBand from '../components/site/CtaBand.astro';
 import Ph from '../components/site/Ph.astro';
-import { SITE, TIERS, GROUP_MIN, GROUP_MAX, BUILD_FEE, money, FREEDOM_CONVERSION } from '../lib/site';
+import { SITE, TIERS, GROUP_MIN, GROUP_MAX, BUILD_FEE, money, FREEDOM_CONVERSION, FREEDOM_DISCLOSURE } from '../lib/site';
 const [sg] = TIERS;
 import { withBase } from '../lib/url';
 import { rootUrl, service } from '../lib/siteSchema';
@@ -93,7 +93,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
       <p class="text-[17px] text-muted">
         <span class="font-medium text-ink">Freedom Counseling Services</span>, a five-counselor group practice in Louisville, runs on
         this platform, with a page and a caseload meter for each counselor. {FREEDOM_CONVERSION.rate} of their inquiries have become
-        clients ({FREEDOM_CONVERSION.detail}).
+        clients ({FREEDOM_CONVERSION.detail}). {FREEDOM_DISCLOSURE}
       </p>
       <a href={withBase('/results/freedom-counseling-services')} class="link-arrow whitespace-nowrap">Read Freedom's story <Ph name="arrow-right" class="size-4" /></a>
     </div>

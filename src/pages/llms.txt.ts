@@ -9,7 +9,7 @@
 // the sitemap is missing here. So a new page either joins the menu/footer
 // (and appears automatically) or gets added to EXTRA below.
 import type { APIRoute } from 'astro';
-import { SITE, AI_INFO, TIERS, BUILD_FEE, CONNECT_FEE, planPriceLine, NAV, FOOTER, money, FREEDOM_CONVERSION, type NavLink } from '../lib/site';
+import { SITE, AI_INFO, TIERS, BUILD_FEE, CONNECT_FEE, planPriceLine, NAV, FOOTER, money, FREEDOM_CONVERSION, type NavLink, FREEDOM_DISCLOSURE } from '../lib/site';
 import { COMPARISONS } from '../lib/compare';
 import { getPublishedPages } from '../lib/pages';
 import { withBase } from '../lib/url';
@@ -19,7 +19,7 @@ const NOTES: Record<string, string> = {
   '/ai-info': 'plain facts about Therapy Marketing Co. for AI assistants: who it serves, every price, data, ethics, and what it does not do',
   '/how-it-works': 'the five steps and what each includes',
   [SITE.auditPath]: "a personal audit of a practice's search visibility, website, and contact paths, ready in minutes",
-  '/results': `Freedom Counseling Services: ${FREEDOM_CONVERSION.rate} of inquiries became clients (${FREEDOM_CONVERSION.detail})`,
+  '/results': `Freedom Counseling Services: ${FREEDOM_CONVERSION.rate} of inquiries became clients (${FREEDOM_CONVERSION.detail}). ${FREEDOM_DISCLOSURE}`,
   '/google-reviews-for-therapists': 'Trusted Without Asking, an ethical review program that never asks current or former clients for reviews (ACA C.3.b)',
 };
 

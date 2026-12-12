@@ -1,6 +1,6 @@
 ---
 // rebuild/copy/17-results-and-freedom.md (hub).
-import { FREEDOM_CONVERSION, FREEDOM_RESULTS } from '../../lib/site';
+import { FREEDOM_CONVERSION, FREEDOM_RESULTS, FREEDOM_COUNSELORS, FREEDOM_DISCLOSURE } from '../../lib/site';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import PageHero from '../../components/site/PageHero.astro';
 import TestimonialSlot from '../../components/site/TestimonialSlot.astro';
@@ -29,7 +29,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
   <section class="wrap">
     <div class="grid gap-6 lg:has-[figure]:grid-cols-[1.4fr_1fr]">
       <a href={withBase('/results/freedom-counseling-services')} class="card group block p-8 transition-colors only:max-w-3xl hover:border-accent">
-        <p class="text-sm text-muted">Louisville, Kentucky · Six counselors</p>
+        <p class="text-sm text-muted">Louisville, Kentucky · {FREEDOM_COUNSELORS} counselors</p>
         <h2 class="mt-2 text-2xl font-semibold tracking-[-0.02em] text-ink">Freedom Counseling Services</h2>
         <div class="mt-6 flex flex-wrap gap-x-12 gap-y-4">
           <div>
@@ -51,7 +51,7 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
     </div>
     <p class="mt-8 flex max-w-3xl gap-3 text-[15px] text-muted">
       <Ph name="lock-simple" class="mt-0.5 size-5 text-accent" />
-      Every result here is shared with the practice's permission. We never publish client details or anything that could identify a
+      Every result here is shared with the practice's permission. {FREEDOM_DISCLOSURE} We never publish client details or anything that could identify a
       practice's clients.
     </p>
   </section>
