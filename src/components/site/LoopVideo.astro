@@ -1,0 +1,69 @@
+---
+// The silent platform tour (made in ../launch-video, "homepage loop"). The
+// video file ships with this site (public/video), never from Supabase.
+// Visitors get the still picture first; the video loads only when it scrolls
+// near the screen. Reduced motion, data saver or no JavaScript: still picture.
+// When the film changes, give the file a new name so nobody sees a cached one.
+import { Image } from 'astro:assets';
+import poster from '../../assets/platform-tour-poster.jpg';
+import { withBase } from '../../lib/url';
+import Ph from './Ph.astro';
+const alt =
+  'A short tour of the platform: your next marketing step, where you show up on Google, the partners who send you clients, every inquiry in one place, and how full your caseload is';
+---
+
+<figure>
+  <div class="relative overflow-hidden rounded-card border border-line bg-surface shadow-card" data-loop-video data-src={withBase('/video/platform-tour-2026-12.mp4')}>
+    <Image src={poster} alt={alt} widths={[640, 960, 1440]} sizes="(min-width: 1024px) 700px, 100vw" class="block h-auto w-full" />
+    <button
+      type="button"
+      hidden
+      class="absolute bottom-3 left-3 grid size-11 place-items-center rounded-full border border-line bg-surface/90 text-ink hover:border-ink"
+      aria-label="Pause the video"
+    >
+      <span data-pause><Ph name="pause" class="size-5" /></span>
+      <span data-play hidden><Ph name="play" class="size-5" /></span>
+    </button>
+  </div>
+  <figcaption class="mt-3 text-sm text-muted">A quick look at the platform. Sample practice, illustrative data.</figcaption>
+</figure>
+
+<script>
+  const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || saver;
+  document.querySelectorAll<HTMLElement>('[data-loop-video]').forEach((box) => {
+    if (still) return;
+    const button = box.querySelector('button')!;
+    let video: HTMLVideoElement | null = null;
+    let stopped = false; // the visitor pressed pause
+
+    const start = () => {
+      video = document.createElement('video');
+      Object.assign(video, { muted: true, loop: true, playsInline: true, src: box.dataset.src });
+      video.setAttribute('aria-hidden', 'true'); // the picture underneath carries the description
+      video.className = 'absolute inset-0 size-full object-cover';
+      video.style.opacity = '0';
+      video.addEventListener('playing', () => { video!.style.opacity = '1'; button.hidden = false; }, { once: true });
+      button.before(video);
+    };
+
+    button.addEventListener('click', () => {
+      stopped = !stopped;
+      if (stopped) video?.pause();
+      else video?.play().catch(() => {});
+      button.setAttribute('aria-label', stopped ? 'Play the video' : 'Pause the video');
+      button.querySelector<HTMLElement>('[data-pause]')!.hidden = stopped;
+      button.querySelector<HTMLElement>('[data-play]')!.hidden = !stopped;
+    });
+
+    new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          if (!video) start();
+          if (!stopped) video!.play().catch(() => {});
+        } else video?.pause();
+      },
+      { rootMargin: '200px' },
+    ).observe(box);
+  });
+</script>
