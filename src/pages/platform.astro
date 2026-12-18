@@ -20,6 +20,7 @@ const description =
 const crumbs = [{ name: 'Services', path: '/services' }, { name: 'The Platform', path }];
 const faqs = [
   { q: 'Is the platform included?', a: 'Yes, on every plan, from Self-Guided at $149/mo.' },
+  { q: 'What is the Fill Plan?', a: 'It answers "how many inquiries do I need?" You pick when you would like to be full. It counts your open spots, the clients who usually finish each month, and how many of your inquiries become clients, then shows how many inquiries a month to aim for and how that compares with what you get now. It is your goal and your own numbers, never a prediction, and the next step on your Today screen is picked to help you reach it.' },
   { q: 'Can my whole team use it?', a: 'Yes. Counselors can manage their own settings and caseload; owners see everything.' },
   { q: 'Is it HIPAA compliant?', a: HIPAA_ANSWER },
   { q: 'Does it replace my EHR?', a: 'No. It handles everything before someone becomes a client. Your EHR handles everything after.' },
@@ -75,13 +76,14 @@ const siteUrl = rootUrl(Astro.site, Astro.url);
         items={[
           { t: 'New clients this month', d: 'And where they came from: search, Maps, referrals, or ads.', icon: 'users-three' },
           { t: 'Your caseload meter', d: 'Current clients against a full caseload, for the practice and for each counselor.', icon: 'gauge' },
+          { t: 'Your Fill Plan', d: 'How many inquiries a month to aim for to fill your open spots by the time you pick, how that compares with what you get now, and the next step that helps most. Built from your own numbers, not a prediction.', icon: 'target' },
           { t: 'Every step at a glance', d: 'Visits, rankings, reviews, referral partners, and response times.', icon: 'squares-four' },
           { t: 'Needs attention', d: 'Inquiries waiting too long, follow-ups overdue, and anything else to act on this week.', icon: 'warning-circle' },
           { t: 'A printable monthly report', d: "So you never wait on an agency's summary.", icon: 'printer' },
         ]}
       />
     </div>
-    <ProductShot shot="caseload" class="mt-10" />
+    <ProductShot shot="fill-plan" class="mt-10" />
   </Section>
 
   <Section>

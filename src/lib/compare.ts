@@ -28,7 +28,8 @@ import {
 // until someone reviews every comparison against the new facts and pastes in
 // the new fingerprint printed in the error. Never update the fingerprint
 // without that review.
-export const REVIEWED_AGAINST = '18ftaj2';
+export const REVIEWED_AGAINST = '1m63q0o';
+// 1m63q0o (2026-12-18): Fill Plan added to our column and AI info; every page reviewed, no contradictions.
 const tmcFacts = JSON.stringify({
   SITE: { name: SITE.name, founder: SITE.founder, credential: SITE.credential, licenseState: SITE.licenseState },
   STEPS, TIERS, BUILD_FEE, CONNECT_FEE, CONNECT, GROUP_PRICES, ADDONS, BUILD_INCLUDES, TIER_MATRIX, DATA_PROMISE, HIPAA_ANSWER, AI_INFO,
@@ -112,7 +113,7 @@ const US = {
   crm: '✓ Every inquiry, with follow-up reminders',
   booking: 'Appointment request form on your site; scheduling stays in your EHR',
   reports: '✓ New clients and where they came from',
-  caseload: '✓ Caseload meter (one per clinician for groups)',
+  caseload: '✓ Caseload meter (one per clinician for groups), plus a Fill Plan: how many inquiries to aim for to fill your open spots, and the steps to take to get there',
   support: 'Email; plus a monthly call with Luke on Done for You',
   counselor: `✓ ${SITE.founder}, ${SITE.credential} (${SITE.licenseState})`,
   records: 'Clinical records stay in your EHR; the platform handles inquiries only',

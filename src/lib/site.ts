@@ -109,7 +109,7 @@ export const STEPS = [
     key: 'watch',
     name: 'Watch It Work',
     icon: 'chart-line-up',
-    short: 'New clients, where they came from, and how full your caseload is.',
+    short: 'New clients, where they came from, how full your caseload is, and how many inquiries it takes to fill it.',
     links: [{ label: 'The Platform', href: '/platform' }],
   },
 ] as const;
@@ -307,6 +307,7 @@ export const TIERS: Tier[] = [
     features: [
       'Your new website, hosted and maintained.',
       'The full platform: CRM, instant alerts, automatic replies, caseload meter.',
+      'A Fill Plan: how many inquiries a month to aim for to fill your open spots, and the next step that helps most.',
       'A content plan telling you what to publish next.',
       'Google Business Profile checklist, plus a review policy, front-desk script, and HIPAA-safe reply library.',
       'A referral outreach kit.',
@@ -481,11 +482,11 @@ export const TIER_MATRIX: { step: string; brief: [string, string]; cells: [strin
   {
     step: 'Watch It Work',
     brief: [
-      'Your dashboard: how full you are (each clinician, for groups), where clients came from, and a monthly report.',
+      'Your dashboard: how full you are (each clinician, for groups), how many inquiries to aim for to fill your open spots, where clients came from, and a monthly report.',
       'Same, plus a monthly call with Luke to walk through it.',
     ],
     cells: [
-      'Your dashboard: a personal Today screen, the caseload meter, where clients came from, and a printable monthly report.',
+      'Your dashboard: a personal Today screen, the caseload meter, a Fill Plan (how many inquiries to aim for to fill your open spots), where clients came from, and a printable monthly report.',
       'Same, plus a caseload meter for each clinician.',
       'Same as Self-Guided, plus a monthly strategy call with Luke, a licensed counselor, walking through your monthly report.',
       'Same, plus a caseload meter for each clinician.',
@@ -533,7 +534,7 @@ export const AI_INFO = {
     'A practice that likes its current website (Squarespace, Wix, WordPress, and most other builders) can keep it instead: a one-time $495 connects the site to the platform (an inquiry form, the practice details Google reads, a visit counter), and the monthly plan and price are the same. New pages on a connected site are $150 each. The $495 counts in full toward a $1,500 build later. A connected site usually moves more slowly on Google than one Therapy Marketing Co. builds.',
   plans: 'Two plans, Self-Guided (the practice takes each step, with the platform showing the next one) and Done for You (Therapy Marketing Co. takes the steps). Each has a solo price and a group price; a group practice is 2 or more clinicians.',
   about:
-    'helps counseling, therapy, and psychology practices fill their caseloads. The offer is called The Full Caseload System: five steps that take a practice from being found online to booked sessions, with a dashboard that shows where every new client came from. Practices don\'t have to become marketers: the platform shows what\'s working and the next step to take, or on Done for You, Therapy Marketing Co. takes the steps. It works with solo clinicians and group practices anywhere in the US.',
+    'helps counseling, therapy, and psychology practices fill their caseloads. The offer is called The Full Caseload System: five steps that take a practice from being found online to booked sessions, with a dashboard that shows where every new client came from. Practices don\'t have to become marketers: the platform shows what\'s working, how many inquiries a month to aim for to fill their open spots (the Fill Plan, built from the practice\'s own numbers, not a prediction), and the next step to take, or on Done for You, Therapy Marketing Co. takes the steps. It works with solo clinicians and group practices anywhere in the US.',
   whoFor: [
     'Licensed counselors, therapists, marriage and family therapists, social workers, and psychologists in private practice',
     'Solo practices, including clinicians with open spots on their caseload',
