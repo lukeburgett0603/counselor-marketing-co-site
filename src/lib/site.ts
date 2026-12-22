@@ -301,16 +301,17 @@ export const TIERS: Tier[] = [
     highlights: [
       'Your new website, hosted and kept up to date (or your own site, connected).',
       'Your dashboard: every inquiry, where it came from, and how full you are.',
-      'Always a clear next step, with guides and templates for each one.',
+      'Always a clear next step, and the bigger ones come with a first draft to finish.',
     ],
     groupHighlight: 'A page for each clinician, and how full each one is, side by side.',
     features: [
       'Your new website, hosted and maintained.',
       'The full platform: CRM, instant alerts, automatic replies, caseload meter.',
       'A Fill Plan: how many inquiries a month to aim for to fill your open spots, and the next step that helps most.',
-      'A content plan telling you what to publish next.',
+      'A content plan telling you what to publish next, with five questions for each article. Your answers become the first draft.',
       'Google Business Profile checklist, plus a review policy, front-desk script, and HIPAA-safe reply library.',
-      'A referral outreach kit.',
+      "Ready-to-edit Google profile posts for every month, filled in with your practice's details.",
+      'A referral outreach kit: who to look for near you, a first email for each kind of partner, and emails to book a community talk.',
       'A Psychology Today profile guide and fill-in template.',
       'Ranking tracking for 10 searches.',
     ],
@@ -534,7 +535,7 @@ export const AI_INFO = {
     'A practice that likes its current website (Squarespace, Wix, WordPress, and most other builders) can keep it instead: a one-time $495 connects the site to the platform (an inquiry form, the practice details Google reads, a visit counter), and the monthly plan and price are the same. New pages on a connected site are $150 each. The $495 counts in full toward a $1,500 build later. A connected site usually moves more slowly on Google than one Therapy Marketing Co. builds.',
   plans: 'Two plans, Self-Guided (the practice takes each step, with the platform showing the next one) and Done for You (Therapy Marketing Co. takes the steps). Each has a solo price and a group price; a group practice is 2 or more clinicians.',
   about:
-    'helps counseling, therapy, and psychology practices fill their caseloads. The offer is called The Full Caseload System: five steps that take a practice from being found online to booked sessions, with a dashboard that shows where every new client came from. Practices don\'t have to become marketers: the platform shows what\'s working, how many inquiries a month to aim for to fill their open spots (the Fill Plan, built from the practice\'s own numbers, not a prediction), and the next step to take, or on Done for You, Therapy Marketing Co. takes the steps. It works with solo clinicians and group practices anywhere in the US.',
+    'helps counseling, therapy, and psychology practices fill their caseloads. The offer is called The Full Caseload System: five steps that take a practice from being found online to booked sessions, with a dashboard that shows where every new client came from. Practices don\'t have to become marketers: the platform shows what\'s working, how many inquiries a month to aim for to fill their open spots (the Fill Plan, built from the practice\'s own numbers, not a prediction), and the next step to take, with a first draft for the bigger ones, or on Done for You, Therapy Marketing Co. takes the steps. It works with solo clinicians and group practices anywhere in the US.',
   whoFor: [
     'Licensed counselors, therapists, marriage and family therapists, social workers, and psychologists in private practice',
     'Solo practices, including clinicians with open spots on their caseload',

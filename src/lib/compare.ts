@@ -28,7 +28,7 @@ import {
 // until someone reviews every comparison against the new facts and pastes in
 // the new fingerprint printed in the error. Never update the fingerprint
 // without that review.
-export const REVIEWED_AGAINST = '1m63q0o';
+export const REVIEWED_AGAINST = 'vphe93';
 // 1m63q0o (2026-12-18): Fill Plan added to our column and AI info; every page reviewed, no contradictions.
 const tmcFacts = JSON.stringify({
   SITE: { name: SITE.name, founder: SITE.founder, credential: SITE.credential, licenseState: SITE.licenseState },
@@ -99,8 +99,8 @@ const US = {
   leaving: '✓ You keep your website (the files, or your own site if you connected it), your domain (registered in your name), and a full data export anytime',
   design: '✓ Designed for your practice, never a recolored template',
   seo: '✓ Done for you on Done for You; a step-by-step plan and tracking on Self-Guided',
-  gbp: '✓ Managed on Done for You; checklist on Self-Guided',
-  articles: '✓ 2 a month on Done for You (4 for groups); a content plan on Self-Guided',
+  gbp: '✓ Managed on Done for You; checklist and ready-to-edit monthly posts on Self-Guided',
+  articles: '✓ 2 a month on Done for You (4 for groups); a content plan on Self-Guided, with five questions per article that become your first draft',
   ai: '✓ Written so AI assistants can quote it, plus an AI info page',
   pt: '✓ Profile guide on Self-Guided; rewritten for you on Done for You',
   ads: `✓ ${adsAddon.priceLabel} add-on; your budget goes straight to Google from your own account`,
@@ -108,7 +108,7 @@ const US = {
   ranking: '✓ 10, 30 or 60 searches, by plan',
   copy: '✓ Written for you in the build',
   reviews: '✓ Trusted Without Asking: never asks current or former clients (ACA C.3.b)',
-  referral: `✓ Partner tracker, outreach kit and coaching; done-for-you launch ${launchAddon.priceLabel}`,
+  referral: `✓ Partner tracker, who to look for near you, outreach kit and coaching; done-for-you launch ${launchAddon.priceLabel}`,
   alerts: '✓ Instant alerts and an automatic reply',
   crm: '✓ Every inquiry, with follow-up reminders',
   booking: 'Appointment request form on your site; scheduling stays in your EHR',
@@ -899,7 +899,7 @@ export const COMPARISONS: Comparison[] = [
     ],
     sections: [
       { h: 'Where Walker Strategy Co. is strong', p: 'Copy expertise, published prices, a clear ladder from free resources and courses to done-for-you, a large community (17k+ in its free group, per Walker), and sites that stay in your own Squarespace account.' },
-      { h: 'Where we go further', p: 'Everything after launch: showing up on Google nearby, your Google profile, articles, referral partners, follow-up on every inquiry, and a dashboard that counts new clients.' },
+      { h: 'Where we go further', p: 'Everything after launch: showing up on Google nearby, your Google profile, articles, referral partners, follow-up on every inquiry, and a dashboard that counts new clients. If you do it yourself on Self-Guided, the bigger steps come with a first draft built from your practice\'s details, so you never start from a blank page.' },
     ],
     faqs: [
       { q: 'Is Therapy Marketing Co. a good Walker Strategy Co. alternative?', a: 'It is if you want the marketing done every month after your site launches, not only a one-time writing or design project. If you want strong website writing or a template and plan to market the practice yourself, Walker is a good fit.' },
