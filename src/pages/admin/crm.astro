@@ -12,7 +12,7 @@
 // source and partner edits) are hidden for them.
 import AdminLayout from '../../layouts/AdminLayout.astro';
 import { LEAD_STATUSES, STATUS_LABELS } from '../../lib/leadStatus';
-import { LEAD_SOURCES } from '../../lib/leadSource';
+import { TMC_AUDIT_SOURCES as LEAD_SOURCES } from '../../lib/leadSource'; // CMC-ONLY: TMC's own source list
 ---
 
 <AdminLayout title="Inquiries | Admin" current="crm">

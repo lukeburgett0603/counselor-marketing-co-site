@@ -6,6 +6,7 @@
 // only when the practice's site doesn't say. Class selectors only: this
 // form can appear twice on a page.
 import { SITE } from '../../lib/site';
+import { TMC_AUDIT_SOURCES } from '../../lib/leadSource';
 import Ph from './Ph.astro';
 
 interface Props {
@@ -36,6 +37,17 @@ const { sourcePage, heading = 'Get your free Caseload Audit', lead = 'A personal
       <label class="block">
         <span class="mb-1.5 block text-sm font-medium text-ink">Your practice's website, or its name and city</span>
         <input name="practice" required autocomplete="url" class="field" />
+      </label>
+      <label class="block">
+        <span class="mb-1.5 block text-sm font-medium text-ink">How did you hear about us? <span class="font-normal text-muted">(optional)</span></span>
+        <select name="lead_source" class="field">
+          <option value="">Choose one</option>
+          {TMC_AUDIT_SOURCES.map((o) => <option value={o.value}>{o.label}</option>)}
+        </select>
+      </label>
+      <label class="block source-detail" hidden>
+        <span class="mb-1.5 block text-sm font-medium text-ink">Who or where? <span class="font-normal text-muted">(optional)</span></span>
+        <input name="lead_source_detail" maxlength="120" class="field" />
       </label>
     </div>
     <div class="mt-4">{SITE.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={SITE.turnstileSiteKey} data-appearance="interaction-only"></div>}</div>
@@ -133,6 +145,15 @@ const { sourcePage, heading = 'Get your free Caseload Audit', lead = 'A personal
     outline-offset: 1px;
     border-color: transparent;
   }
+  select.field {
+    appearance: none;
+    padding-right: 38px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238d8f97' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 14px 14px;
+    cursor: pointer;
+  }
   .field[aria-invalid='true'] {
     border-color: #dc2626;
   }
@@ -140,6 +161,7 @@ const { sourcePage, heading = 'Get your free Caseload Audit', lead = 'A personal
 
 <script>
   import { loadTurnstileWhenNeeded, waitForTurnstileToken } from '../../lib/turnstile';
+  import { TMC_DETAIL_SOURCES } from '../../lib/leadSource';
   const SUPABASE_URL = import.meta.env.PUBLIC_SUPABASE_URL;
   const SUPABASE_ANON_KEY = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
   const PLAN_LABELS: Record<string, string> = {
@@ -168,6 +190,10 @@ const { sourcePage, heading = 'Get your free Caseload Audit', lead = 'A personal
 
   document.querySelectorAll<HTMLElement>('.audit-form').forEach((root) => {
     const step1 = root.querySelector<HTMLFormElement>('.audit-step1')!;
+    // "Who or where?" only for sources where a name helps (a colleague, a group).
+    const sourceSelect = step1.querySelector<HTMLSelectElement>('[name="lead_source"]')!;
+    const sourceDetail = step1.querySelector<HTMLElement>('.source-detail')!;
+    sourceSelect.addEventListener('change', () => (sourceDetail.hidden = !TMC_DETAIL_SOURCES.includes(sourceSelect.value)));
     const cityForm = root.querySelector<HTMLFormElement>('.audit-city')!;
     const step2 = root.querySelector<HTMLFormElement>('.audit-step2')!;
     const done = root.querySelector<HTMLElement>('.audit-done')!;
@@ -219,6 +245,8 @@ const { sourcePage, heading = 'Get your free Caseload Audit', lead = 'A personal
         existing_website_url: fd.get('practice'),
         message: fd.get('plan') ? `Plan interest: ${fd.get('plan')}` : null,
         source_page: root.dataset.sourcePage,
+        lead_source: fd.get('lead_source') || null,
+        lead_source_detail: TMC_DETAIL_SOURCES.includes(String(fd.get('lead_source'))) ? fd.get('lead_source_detail') || null : null,
         hp_website: fd.get('hp_leave_blank') || '',
         turnstile_token: turnstileToken,
       });

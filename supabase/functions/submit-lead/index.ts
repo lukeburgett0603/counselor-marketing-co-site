@@ -89,6 +89,15 @@ const LEAD_SOURCE_LABELS: Record<string, string> = {
   friend_family: 'A friend or family member',
   social_media: 'Social media',
   other: 'Other',
+  // CMC-ONLY (keep when syncing): TMC audit form sources, matching
+  // TMC_AUDIT_SOURCES in src/lib/leadSource.ts.
+  luke_reached_out: 'Luke emailed me',
+  colleague: 'A colleague or friend',
+  supervisor_consultant: 'My supervisor or a practice consultant',
+  workshop: 'A workshop or talk',
+  linkedin: 'LinkedIn',
+  online_group: 'An online group or forum',
+  freedom: 'Freedom Counseling Services',
 };
 
 Deno.serve(async (req: Request) => {

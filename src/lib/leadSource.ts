@@ -26,7 +26,27 @@ export const LEAD_SOURCES = [
 // be linked to a tracked referral partner.
 export const REFERRAL_LEAD_SOURCES: readonly string[] = ['doctor', 'professional', 'church'];
 
-const LABELS = new Map<string, string>(LEAD_SOURCES.map((s) => [s.value, s.label]));
+// CMC-ONLY (keep when syncing from the template): "How did you hear about
+// us?" on TMC's audit form asks practice owners, not counseling clients, so
+// it has its own list (Luke, 12/23/2026, to measure the go-to-market sprint's
+// channels). submit-lead keeps a matching copy. Values are new, so they never
+// collide with the client-side list above.
+export const TMC_AUDIT_SOURCES = [
+  { value: 'google_search', label: 'Google search' },
+  { value: 'ai_assistant', label: 'ChatGPT or another AI assistant' },
+  { value: 'luke_reached_out', label: 'Luke emailed me' },
+  { value: 'colleague', label: 'A colleague or friend' },
+  { value: 'supervisor_consultant', label: 'My supervisor or a practice consultant' },
+  { value: 'workshop', label: 'A workshop or talk' },
+  { value: 'linkedin', label: 'LinkedIn' },
+  { value: 'online_group', label: 'An online group or forum' },
+  { value: 'freedom', label: 'Freedom Counseling Services' },
+  { value: 'other', label: 'Other' },
+] as const;
+// Sources where "who or where?" is worth asking.
+export const TMC_DETAIL_SOURCES: readonly string[] = ['colleague', 'supervisor_consultant', 'workshop', 'online_group', 'other'];
+
+const LABELS = new Map<string, string>([...TMC_AUDIT_SOURCES, ...LEAD_SOURCES].map((s) => [s.value, s.label]));
 
 export function leadSourceLabel(value: string | null | undefined): string {
   if (!value) return 'Not answered';
@@ -47,6 +67,14 @@ const SHORT_LABELS: Record<string, string> = {
   friend_family: 'Friend or family',
   social_media: 'Social media',
   other: 'Other',
+  // CMC-ONLY: TMC audit sources
+  luke_reached_out: 'Luke emailed',
+  colleague: 'Colleague or friend',
+  supervisor_consultant: 'Supervisor / consultant',
+  workshop: 'Workshop or talk',
+  linkedin: 'LinkedIn',
+  online_group: 'Online group',
+  freedom: 'Freedom',
 };
 
 export function leadSourceShortLabel(value: string | null | undefined): string {
